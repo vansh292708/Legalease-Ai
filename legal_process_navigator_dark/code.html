@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Legal Process Navigator - LegalEase AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "surface-container": "#152031",
+                "on-primary": "#472a00",
+                "on-secondary-container": "#00302e",
+                "on-tertiary-fixed": "#001e2d",
+                "primary-fixed": "#ffddb8",
+                "surface-container-highest": "#2a3548",
+                "inverse-surface": "#d8e3fb",
+                "secondary-fixed-dim": "#66d8d2",
+                "outline-variant": "#534434",
+                "on-surface-variant": "#d8c3ad",
+                "error-container": "#93000a",
+                "primary-container": "#f59e0b",
+                "on-tertiary-fixed-variant": "#004c6a",
+                "primary-fixed-dim": "#ffb95f",
+                "surface-dim": "#081425",
+                "on-background": "#d8e3fb",
+                "secondary-container": "#1ca19b",
+                "surface-container-lowest": "#040e1f",
+                "on-secondary-fixed": "#00201e",
+                "on-tertiary": "#00344a",
+                "inverse-on-surface": "#263143",
+                "secondary": "#66d8d2",
+                "surface-container-low": "#111c2d",
+                "surface-container-high": "#1f2a3c",
+                "on-error-container": "#ffdad6",
+                "secondary-fixed": "#84f5ee",
+                "inverse-primary": "#855300",
+                "on-surface": "#d8e3fb",
+                "tertiary-fixed-dim": "#7fd0ff",
+                "surface-variant": "#2a3548",
+                "primary": "#ffc174",
+                "on-primary-fixed": "#2a1700",
+                "surface": "#081425",
+                "on-secondary-fixed-variant": "#00504d",
+                "on-primary-fixed-variant": "#653e00",
+                "tertiary": "#8fd5ff",
+                "on-tertiary-container": "#004966",
+                "on-error": "#690005",
+                "on-primary-container": "#613b00",
+                "surface-tint": "#ffb95f",
+                "outline": "#a08e7a",
+                "tertiary-fixed": "#c5e7ff",
+                "error": "#ffb4ab",
+                "on-secondary": "#003735",
+                "background": "#081425",
+                "surface-bright": "#2f3a4c",
+                "tertiary-container": "#1abdff"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.125rem",
+                "lg": "0.25rem",
+                "xl": "0.5rem",
+                "full": "0.75rem"
+        },
+        "spacing": {
+                "sm": "8px",
+                "base": "4px",
+                "xl": "40px",
+                "xs": "4px",
+                "container-max": "1280px",
+                "lg": "24px",
+                "md": "16px",
+                "gutter": "24px"
+        },
+        "fontFamily": {
+                "headline-lg-mobile": [
+                        "Domine"
+                ],
+                "display-lg": [
+                        "Domine"
+                ],
+                "label-md": [
+                        "JetBrains Mono"
+                ],
+                "body-lg": [
+                        "Work Sans"
+                ],
+                "body-md": [
+                        "Work Sans"
+                ],
+                "label-sm": [
+                        "JetBrains Mono"
+                ],
+                "headline-md": [
+                        "Domine"
+                ],
+                "headline-lg": [
+                        "Domine"
+                ]
+        },
+        "fontSize": {
+                "headline-lg-mobile": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "600"
+                        }
+                ],
+                "display-lg": [
+                        "48px",
+                        {
+                                "lineHeight": "56px",
+                                "letterSpacing": "-0.02em",
+                                "fontWeight": "700"
+                        }
+                ],
+                "label-md": [
+                        "14px",
+                        {
+                                "lineHeight": "20px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "body-lg": [
+                        "18px",
+                        {
+                                "lineHeight": "28px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "body-md": [
+                        "16px",
+                        {
+                                "lineHeight": "24px",
+                                "fontWeight": "400"
+                        }
+                ],
+                "label-sm": [
+                        "12px",
+                        {
+                                "lineHeight": "16px",
+                                "letterSpacing": "0.05em",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-md": [
+                        "24px",
+                        {
+                                "lineHeight": "32px",
+                                "fontWeight": "500"
+                        }
+                ],
+                "headline-lg": [
+                        "32px",
+                        {
+                                "lineHeight": "40px",
+                                "fontWeight": "600"
+                        }
+                ]
+        }
+},
+    },
+  }
+</script>
+<style>
+        body { background-color: #081425; }
+        .glass-panel {
+            background: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md bg-background antialiased min-h-screen flex flex-col">
+<!-- Top Navigation Bar -->
+<header class="bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm max-w-container-max mx-auto hidden md:flex">
+<div class="flex items-center gap-md">
+<span class="font-headline-lg font-bold text-primary">LegalEase AI</span>
+</div>
+<nav class="flex gap-lg">
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low/50 transition-colors font-body-md px-sm py-xs rounded" href="#">Assistant</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low/50 transition-colors font-body-md px-sm py-xs rounded" href="#">Analyzer</a>
+<a class="text-primary border-b-2 border-primary pb-1 font-bold font-body-md px-sm py-xs hover:bg-surface-container-low/50 transition-colors opacity-80 duration-200" href="#">Navigator</a>
+<a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low/50 transition-colors font-body-md px-sm py-xs rounded" href="#">Rights Dashboard</a>
+</nav>
+<div class="flex items-center gap-sm">
+<button class="p-2 rounded-full hover:bg-surface-container-low/50 transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+</button>
+<img alt="User profile" class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a user against a neutral corporate background. The lighting is soft and flattering, creating a polished look. The image embodies a clean, modern aesthetic with high resolution and precise focus. The overall mood is confident and accessible." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKq_0vbzELK8vQvhQCzZcHbPUW16XlG6sFzrT3VtNckEnwAOyv7k-mGbUgNZSrj3OARsFLBg-0catzNlOLZ5Rc1Ql4PhrsO5-DL7HJU8bOCw4gAWhWJovc8lsXN6OghCRwEi2henskWd-VEql-fwwbX2krP6YhUnfX_6biXchJRJ_T9Bf9RQc1CzV9eknR3Brc9BctAhYT07fLDXGxOQmT_ADs7IsXKulcQOEUVxUzrgV4AmcEgIa_MXSuJU9UO8BaIMho35JuENvh"/>
+</div>
+</header>
+<!-- Main Content Area -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-4 md:px-xl py-xl flex flex-col gap-2xl">
+<!-- Header Section -->
+<section class="flex flex-col gap-sm text-center md:text-left">
+<h1 class="font-display-lg text-primary tracking-tight">Process Navigator</h1>
+<p class="font-body-lg text-on-surface-variant max-w-3xl">Interactive, step-by-step guidance for complex legal procedures. Select a category below to view the standardized workflow, required documentation, and estimated timelines.</p>
+</section>
+<!-- Navigation Tabs for Process Types -->
+<div class="flex flex-wrap gap-sm justify-center md:justify-start border-b border-outline-variant pb-sm">
+<button class="px-lg py-sm rounded-t-lg bg-surface-container font-label-md text-on-surface font-bold border-b-2 border-primary">FIR Registration</button>
+<button class="px-lg py-sm rounded-t-lg hover:bg-surface-container-low text-on-surface-variant font-label-md transition-colors">Consumer Court</button>
+<button class="px-lg py-sm rounded-t-lg hover:bg-surface-container-low text-on-surface-variant font-label-md transition-colors">Marriage Registration</button>
+<button class="px-lg py-sm rounded-t-lg hover:bg-surface-container-low text-on-surface-variant font-label-md transition-colors">Property Transfer</button>
+</div>
+<!-- Layout Grid for Content -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+<!-- Left Column: Process Tracker (Bento Grid Style) -->
+<div class="lg:col-span-8 flex flex-col gap-lg">
+<!-- Active Process Header Card -->
+<div class="glass-panel rounded-xl p-lg flex flex-col gap-md">
+<div class="flex justify-between items-start">
+<div>
+<h2 class="font-headline-md text-primary mb-xs">First Information Report (FIR) Registration</h2>
+<p class="font-body-md text-on-surface-variant">Standard procedure for reporting a cognizable offense to the police.</p>
+</div>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-sm py-xs rounded font-label-md flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">schedule</span> 1-2 Days
+                        </span>
+</div>
+</div>
+<!-- Vertical Step Tracker -->
+<div class="glass-panel rounded-xl p-xl relative">
+<!-- Progress Line (Background) -->
+<div class="absolute left-xl top-xl bottom-xl w-[2px] bg-surface-container-high ml-[15px]"></div>
+<div class="flex flex-col gap-xl relative z-10">
+<!-- Step 1: Completed -->
+<div class="flex gap-lg items-start group">
+<div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border-4 border-surface shadow-sm mt-1 z-10 relative">
+<span class="material-symbols-outlined text-on-primary text-[18px]">check</span>
+</div>
+<div class="flex-grow pb-xl border-b border-outline-variant/30">
+<h3 class="font-headline-md text-on-surface mb-sm">1. Incident Documentation</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Draft a formal written complaint detailing the incident. Ensure all critical facts (time, place, sequence of events) are clearly stated without emotional language.</p>
+<!-- AI Suggestion Card -->
+<div class="bg-surface border-l-4 border-secondary-container p-md rounded-r-lg mt-md">
+<div class="flex items-center gap-sm mb-xs text-secondary-container">
+<span class="material-symbols-outlined text-[18px]">smart_toy</span>
+<span class="font-label-md font-bold">AI Assistant Suggestion</span>
+</div>
+<p class="font-body-md text-on-surface-variant text-sm">Use the 'Analyzer' tool to review your drafted complaint for missing legal elements before submission.</p>
+</div>
+</div>
+</div>
+<!-- Step 2: Active -->
+<div class="flex gap-lg items-start group">
+<div class="w-8 h-8 rounded-full bg-surface border-2 border-primary flex items-center justify-center shrink-0 shadow-sm mt-1 z-10 relative">
+<div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+</div>
+<div class="flex-grow pb-xl border-b border-outline-variant/30">
+<h3 class="font-headline-md text-primary mb-sm">2. Visit Police Station</h3>
+<p class="font-body-md text-on-surface-variant mb-md">Proceed to the police station having jurisdiction over the area where the incident occurred. Present the written complaint to the Duty Officer.</p>
+<div class="flex gap-sm mt-md">
+<button class="bg-primary-container text-on-primary-container font-label-md px-md py-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-sm">
+<span class="material-symbols-outlined text-[18px]">location_on</span> Find Nearest Station
+                                    </button>
+</div>
+</div>
+</div>
+<!-- Step 3: Pending -->
+<div class="flex gap-lg items-start group opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center shrink-0 mt-1 z-10 relative">
+<span class="font-label-md text-outline">3</span>
+</div>
+<div class="flex-grow pb-xl border-b border-outline-variant/30">
+<h3 class="font-headline-md text-on-surface-variant mb-sm">3. FIR Registration &amp; Copy</h3>
+<p class="font-body-md text-on-surface-variant">The officer records the FIR based on your complaint. You must sign the register. **Crucial:** Always demand a free copy of the registered FIR immediately.</p>
+</div>
+</div>
+<!-- Step 4: Pending -->
+<div class="flex gap-lg items-start group opacity-60">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center shrink-0 mt-1 z-10 relative">
+<span class="font-label-md text-outline">4</span>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-on-surface-variant mb-sm">4. Follow-up / Investigation</h3>
+<p class="font-body-md text-on-surface-variant">The police begin their investigation. You may be called for further statements or to identify evidence/suspects.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Contextual Widgets -->
+<div class="lg:col-span-4 flex flex-col gap-lg">
+<!-- Required Documents Checklist Widget -->
+<div class="glass-panel rounded-xl p-lg">
+<div class="flex items-center gap-sm border-b border-outline-variant/30 pb-sm mb-md">
+<span class="material-symbols-outlined text-primary">description</span>
+<h3 class="font-headline-md text-primary">Required Documents</h3>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-start gap-sm">
+<input checked="" class="mt-1 rounded bg-surface border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Valid ID Proof (Aadhar/PAN)</span>
+</li>
+<li class="flex items-start gap-sm">
+<input class="mt-1 rounded bg-surface border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Written Complaint Draft</span>
+</li>
+<li class="flex items-start gap-sm">
+<input class="mt-1 rounded bg-surface border-outline-variant text-primary focus:ring-primary" type="checkbox"/>
+<span class="font-body-md text-on-surface">Supporting Evidence (Photos, medical reports if applicable)</span>
+</li>
+</ul>
+</div>
+<!-- Quick Facts Widget -->
+<div class="glass-panel rounded-xl p-lg">
+<div class="flex items-center gap-sm border-b border-outline-variant/30 pb-sm mb-md">
+<span class="material-symbols-outlined text-secondary-container">info</span>
+<h3 class="font-headline-md text-on-surface">Quick Facts</h3>
+</div>
+<div class="space-y-md">
+<div>
+<span class="font-label-md text-outline block mb-xs uppercase tracking-wider">Estimated Fee</span>
+<span class="font-headline-md text-on-surface block">Free</span>
+<span class="font-label-sm text-on-surface-variant">FIR registration is a public service. No fees are required.</span>
+</div>
+<div>
+<span class="font-label-md text-outline block mb-xs uppercase tracking-wider">Alternative Route</span>
+<span class="font-body-md text-on-surface block">Zero FIR</span>
+<span class="font-label-sm text-on-surface-variant">Can be filed at any police station regardless of jurisdiction limits.</span>
+</div>
+</div>
+</div>
+<!-- Promotional Image Context -->
+<div class="rounded-xl overflow-hidden shadow-sm relative h-48 border border-outline-variant/30">
+<div class="bg-cover bg-center w-full h-full absolute inset-0" data-alt="A clean, modern workspace featuring legal documents neatly arranged next to a glowing laptop screen displaying data analytics. The lighting is bright and cool, emphasizing a professional, high-tech legal environment. Soft shadows and a minimalist aesthetic dominate the scene, utilizing a color palette of whites, cool grays, and subtle blues." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCI-V7ZFXZjteDrvaLZmrtV6NbKL0YRUjgPggj6wqWB2CxMp9o4E5p4Q74AiaOLboC2NZsL1kOIr9kta2HTG6L5JqrUWaib-y4yQp6VFH9dlZXOcN4UNUVpS-vgQ_tUx8rUaPexsjT5Nt9nQ62pmdC81xudCG0e8n9nOobOuOinU4vCjKmzzvZL8ffPfonkm6-RpAGkB1yZF0R_yUyfZdx0x3u696BvekSMfIZ9nrLPnwDaGG3YEhFhc8Y8I4S9Cs7aOOJ2Hy2Tn9O0')"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-black/20 flex flex-col justify-end p-md">
+<span class="font-label-md text-white font-bold">Need Help Drafting?</span>
+<span class="font-label-sm text-white/80">Use our AI Assistant for precision.</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md mt-2xl">
+<span class="font-headline-md font-black text-on-surface">LegalEase AI</span>
+<div class="flex gap-lg font-label-sm text-on-surface-variant">
+<a class="hover:text-primary hover:underline transition-all" href="#">Resources</a>
+<a class="hover:text-primary hover:underline transition-all" href="#">Disclaimers</a>
+<a class="hover:text-primary hover:underline transition-all" href="#">Contact Support</a>
+<a class="hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+</div>
+<span class="font-label-sm text-on-surface-variant">© 2024 LegalEase AI. Professional Legal Intelligence.</span>
+</footer>
+</body></html>

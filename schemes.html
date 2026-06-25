@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Government Schemes - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Work+Sans:wght@400&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#152031",
+                    "on-primary": "#472a00",
+                    "on-secondary-container": "#00302e",
+                    "on-tertiary-fixed": "#001e2d",
+                    "primary-fixed": "#ffddb8",
+                    "surface-container-highest": "#2a3548",
+                    "inverse-surface": "#d8e3fb",
+                    "secondary-fixed-dim": "#66d8d2",
+                    "outline-variant": "#534434",
+                    "on-surface-variant": "#d8c3ad",
+                    "error-container": "#93000a",
+                    "primary-container": "#f59e0b",
+                    "on-tertiary-fixed-variant": "#004c6a",
+                    "primary-fixed-dim": "#ffb95f",
+                    "surface-dim": "#081425",
+                    "on-background": "#d8e3fb",
+                    "secondary-container": "#1ca19b",
+                    "surface-container-lowest": "#040e1f",
+                    "on-secondary-fixed": "#00201e",
+                    "on-tertiary": "#00344a",
+                    "inverse-on-surface": "#263143",
+                    "secondary": "#66d8d2",
+                    "surface-container-low": "#111c2d",
+                    "surface-container-high": "#1f2a3c",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#84f5ee",
+                    "inverse-primary": "#855300",
+                    "on-surface": "#d8e3fb",
+                    "tertiary-fixed-dim": "#7fd0ff",
+                    "surface-variant": "#2a3548",
+                    "primary": "#ffc174",
+                    "on-primary-fixed": "#2a1700",
+                    "surface": "#081425",
+                    "on-secondary-fixed-variant": "#00504d",
+                    "on-primary-fixed-variant": "#653e00",
+                    "tertiary": "#8fd5ff",
+                    "on-tertiary-container": "#004966",
+                    "on-error": "#690005",
+                    "on-primary-container": "#613b00",
+                    "surface-tint": "#ffb95f",
+                    "outline": "#a08e7a",
+                    "tertiary-fixed": "#c5e7ff",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#003735",
+                    "background": "#081425",
+                    "surface-bright": "#2f3a4c",
+                    "tertiary-container": "#1abdff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "container-max": "1280px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Domine"],
+                    "display-lg": ["Domine"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Domine"],
+                    "headline-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .glass-card {
+            background-color: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col md:flex-row">
+
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen p-md space-y-md bg-surface-container backdrop-blur-xl border-r border-outline-variant shadow-md w-64 fixed left-0 top-0 z-40">
+    <div class="flex items-center gap-sm mb-lg">
+        <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1;">gavel</span>
+        <div>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary"><a href="index.html">LegalEase AI</a></h1>
+            <p class="font-label-md text-label-md text-on-surface-variant">Intelligence Suite</p>
+        </div>
+    </div>
+    <a href="analyzer.html" class="bg-primary text-on-primary font-label-md text-label-md py-sm px-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-colors w-full text-center mb-md block font-bold">
+        New Analysis
+    </a>
+    <ul class="flex-1 space-y-sm">
+        <li>
+            <a class="flex items-center gap-md py-sm px-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="assistant.html">
+                <span class="material-symbols-outlined">smart_toy</span>
+                Assistant
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-md py-sm px-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="dashboard.html">
+                <span class="material-symbols-outlined">history</span>
+                Dashboard
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-md py-sm px-md font-label-md text-label-md bg-primary text-on-primary rounded-lg font-bold transition-all scale-95 duration-150" href="schemes.html">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu_book</span>
+                Library
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-md py-sm px-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                Admin Panel
+            </a>
+        </li>
+    </ul>
+    <ul class="space-y-sm border-t border-outline-variant pt-md">
+        <li>
+            <a class="flex items-center gap-md py-sm px-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="emergency.html">
+                <span class="material-symbols-outlined">warning</span>
+                Emergency Help
+            </a>
+        </li>
+        <li>
+            <a class="flex items-center gap-md py-sm px-md font-label-md text-label-md text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="index.html">
+                <span class="material-symbols-outlined">logout</span>
+                Exit Suite
+            </a>
+        </li>
+    </ul>
+</nav>
+
+<!-- Mobile Navigation Trigger -->
+<header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm max-w-container-max mx-auto shrink-0">
+    <div class="flex items-center gap-sm">
+        <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary"><a href="index.html">LegalEase AI</a></span>
+    </div>
+    <button class="text-on-surface-variant" id="mobile-menu-toggle">
+        <span class="material-symbols-outlined">menu</span>
+    </button>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col" id="mobile-drawer">
+    <div class="w-64 h-full bg-surface-container border-r border-outline-variant p-md flex flex-col space-y-md">
+        <div class="flex justify-between items-center px-sm">
+            <span class="font-headline-md font-bold text-primary">LegalEase AI</span>
+            <button class="text-on-surface-variant" id="mobile-drawer-close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-2 mt-lg">
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="assistant.html">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span>Assistant</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="dashboard.html">
+                <span class="material-symbols-outlined">history</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md" href="schemes.html">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span>Library</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Admin Panel</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="emergency.html">
+                <span class="material-symbols-outlined">warning</span>
+                <span>Emergency Help</span>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content Canvas -->
+<div class="flex-1 md:ml-64 flex flex-col min-h-screen">
+    <!-- TopNavBar -->
+    <header class="sticky top-0 w-full z-30 flex justify-between items-center px-lg py-sm bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm transition-colors duration-200 max-w-container-max mx-auto shrink-0">
+        <div class="hidden md:block">
+            <h2 class="font-headline-md text-headline-md text-on-surface">Government Legal Schemes</h2>
+        </div>
+        <div class="flex items-center gap-md">
+            <!-- Secondary Navigation for Library sub-categories -->
+            <div class="flex gap-sm text-xs font-label-md">
+                <a href="rights.html" class="px-3 py-1 border border-outline-variant text-on-surface-variant hover:border-primary rounded-full transition-colors">Fundamental Rights</a>
+                <a href="schemes.html" class="px-3 py-1 bg-primary text-on-primary rounded-full font-bold">Social Legal Schemes</a>
+                <a href="locator.html" class="px-3 py-1 border border-outline-variant text-on-surface-variant hover:border-primary rounded-full transition-colors">Office Locator</a>
+            </div>
+        </div>
+    </header>
+    
+    <main class="flex-1 p-md md:p-xl lg:p-2xl max-w-container-max mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-xl">
+        <!-- Left Column: Eligibility Checker & Dashboard Header -->
+        <div class="lg:col-span-4 space-y-lg">
+            <div class="mb-xl">
+                <h1 class="font-display-lg text-display-lg text-on-surface mb-sm">Discover Schemes</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">Find relevant government legal aid and social schemes tailored to your profile.</p>
+            </div>
+            <!-- Eligibility Widget -->
+            <div class="glass-card rounded-xl p-lg">
+                <div class="flex items-center gap-sm border-l-4 border-secondary-container pl-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container">fact_check</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface">Eligibility Checker</h3>
+                </div>
+                <form class="space-y-md" id="eligibility-form">
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-base">Age Group</label>
+                        <select id="select-age" class="w-full bg-surface-container border-outline-variant text-on-surface rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-shadow">
+                            <option value="all">Select Age (All)</option>
+                            <option value="young">18-25</option>
+                            <option value="adult">26-45</option>
+                            <option value="senior-dim">46-60</option>
+                            <option value="senior">60+</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-base">Income Bracket (Annual)</label>
+                        <select id="select-income" class="w-full bg-surface-container border-outline-variant text-on-surface rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-shadow">
+                            <option value="all">Select Income (All)</option>
+                            <option value="low">Below $20k</option>
+                            <option value="mid">$20k - $50k</option>
+                            <option value="high">Above $50k</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-label-md text-label-md text-on-surface-variant mb-base">Demographic Status</label>
+                        <div class="space-y-sm mt-sm">
+                            <label class="flex items-center gap-sm">
+                                <input id="check-veteran" class="rounded text-primary focus:ring-primary border-outline-variant bg-surface-container" type="checkbox"/>
+                                <span class="font-body-md text-body-md text-on-surface">Veteran</span>
+                            </label>
+                            <label class="flex items-center gap-sm">
+                                <input id="check-owner" class="rounded text-primary focus:ring-primary border-outline-variant bg-surface-container" type="checkbox"/>
+                                <span class="font-body-md text-body-md text-on-surface">Small Business Owner</span>
+                            </label>
+                            <label class="flex items-center gap-sm">
+                                <input id="check-disability" class="rounded text-primary focus:ring-primary border-outline-variant bg-surface-container" type="checkbox"/>
+                                <span class="font-body-md text-body-md text-on-surface">Disability Registered</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button id="check-eligibility-btn" class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors flex justify-center items-center gap-sm" type="button">
+                        <span class="material-symbols-outlined text-sm">search</span>
+                        <span id="btn-text">Check Eligibility</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+        <!-- Right Column: Recommendation Cards Grid -->
+        <div class="lg:col-span-8">
+            <div class="flex justify-between items-end mb-md">
+                <h3 class="font-headline-md text-headline-md text-on-surface">Recommended for You</h3>
+                <div class="flex gap-sm">
+                    <span id="match-count-chip" class="bg-surface-container text-on-surface font-label-sm text-label-sm px-sm py-base rounded-full border border-outline-variant">Showing 3 matches</span>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-md" id="schemes-grid">
+                <!-- Card 1 (Seniors) -->
+                <div class="scheme-card glass-card rounded-xl p-lg flex flex-col justify-between h-full relative overflow-hidden group" data-age="senior" data-income="all" data-demographic="none">
+                    <div class="absolute top-0 right-0 p-md opacity-20 group-hover:opacity-40 transition-opacity">
+                        <span class="material-symbols-outlined text-6xl text-primary">elderly</span>
+                    </div>
+                    <div>
+                        <div class="flex gap-sm mb-sm flex-wrap">
+                            <span class="bg-primary-container text-on-primary-container font-label-sm text-label-sm px-sm py-base rounded-full flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[14px]">elderly</span>
+                                For Seniors
+                            </span>
+                            <span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-sm py-base rounded-full">Federal</span>
+                        </div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-sm pr-lg scheme-title">Elderly Legal Assistance Program</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-3">Provides free legal representation and advice to individuals over 60, focusing on housing, healthcare access, and financial exploitation.</p>
+                    </div>
+                    <div class="flex gap-sm mt-auto pt-md border-t border-outline-variant/30">
+                        <button class="flex-1 bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors text-center apply-btn">
+                            Apply Now
+                        </button>
+                        <button class="flex-none px-md border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center bookmark-btn">
+                            <span class="material-symbols-outlined">bookmark_border</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Card 2 (Business Owners) -->
+                <div class="scheme-card glass-card rounded-xl p-lg flex flex-col justify-between h-full relative overflow-hidden group border-l-4 border-l-secondary-container" data-age="all" data-income="all" data-demographic="owner">
+                    <div class="absolute top-0 right-0 p-md opacity-20 group-hover:opacity-40 transition-opacity">
+                        <span class="material-symbols-outlined text-6xl text-secondary-container">storefront</span>
+                    </div>
+                    <div>
+                        <div class="flex gap-sm mb-sm flex-wrap">
+                            <span class="bg-secondary-container text-on-secondary-container font-label-sm text-label-sm px-sm py-base rounded-full flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-[14px]">store</span>
+                                Small Business
+                            </span>
+                            <span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-sm py-base rounded-full">State</span>
+                        </div>
+                        <h4 class="font-headline-md text-headline-md text-on-surface mb-sm pr-lg scheme-title">Micro-Enterprise Compliance Relief</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant mb-md line-clamp-3">Grants and legal consulting aimed at helping businesses under 10 employees meet new state regulatory compliances without incurring heavy legal fees.</p>
+                    </div>
+                    <div class="flex gap-sm mt-auto pt-md border-t border-outline-variant/30">
+                        <button class="flex-1 bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors text-center apply-btn">
+                            Apply Now
+                        </button>
+                        <button class="flex-none px-md border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center bookmark-btn">
+                            <span class="material-symbols-outlined">bookmark_border</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Card 3 (Low Income) -->
+                <div class="scheme-card glass-card rounded-xl p-lg flex flex-col justify-between h-full relative overflow-hidden group md:col-span-2" data-age="all" data-income="low" data-demographic="none">
+                    <div class="absolute top-0 right-0 p-md opacity-20 group-hover:opacity-40 transition-opacity">
+                        <span class="material-symbols-outlined text-6xl text-primary">balance</span>
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-lg">
+                        <div class="flex-1">
+                            <div class="flex gap-sm mb-sm flex-wrap">
+                                <span class="bg-tertiary-container text-on-tertiary-container font-label-sm text-label-sm px-sm py-base rounded-full flex items-center gap-xs">
+                                    <span class="material-symbols-outlined text-[14px]">group</span>
+                                    Low Income
+                                </span>
+                                <span class="bg-surface-container-high text-on-surface-variant font-label-sm text-label-sm px-sm py-base rounded-full">Federal</span>
+                            </div>
+                            <h4 class="font-headline-md text-headline-md text-on-surface mb-sm scheme-title">Comprehensive Civil Legal Aid</h4>
+                            <p class="font-body-md text-body-md text-on-surface-variant mb-md">A broad spectrum federal initiative providing counsel for civil disputes, including eviction defense, debt collection harassment, and family law matters for individuals below 125% of the poverty line.</p>
+                        </div>
+                        <div class="flex flex-col gap-sm md:w-48 justify-end pt-md md:pt-0 md:border-l md:border-t-0 border-t border-outline-variant/30 md:pl-md">
+                            <button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors text-center apply-btn">
+                                Apply Now
+                            </button>
+                            <button class="w-full border border-outline-variant text-on-surface-variant font-label-md text-label-md py-sm rounded-lg hover:bg-surface-container transition-colors flex items-center justify-center gap-sm bookmark-btn">
+                                <span class="material-symbols-outlined text-sm">bookmark_border</span>
+                                <span class="bookmark-text">Save Scheme</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div id="no-schemes-matched" class="glass-card rounded-xl p-lg text-center hidden mt-md">
+                <span class="material-symbols-outlined text-outline text-5xl mb-sm">search_off</span>
+                <h4 class="font-headline-md text-on-surface font-semibold">No Matching Schemes Found</h4>
+                <p class="font-body-md text-on-surface-variant mt-xs">Try clearing some filters on the left to see all public aid programs.</p>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- Simulated Application Modal -->
+<div id="app-modal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center hidden">
+    <div class="bg-surface-container border border-outline-variant p-xl rounded-2xl max-w-md w-full text-center relative">
+        <button class="absolute top-md right-md text-on-surface-variant hover:text-primary" id="app-modal-close">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        
+        <h3 class="font-headline-md text-primary mb-sm font-bold" id="app-scheme-title">Elderly Legal Assistance Program</h3>
+        <p class="font-label-sm text-outline uppercase tracking-wider mb-lg">Application Portal</p>
+        
+        <div class="space-y-md text-left bg-surface-container-lowest p-md rounded-xl border border-outline-variant/30 mb-lg">
+            <div class="flex gap-sm items-center text-secondary font-bold text-sm">
+                <span class="material-symbols-outlined text-sm">check_circle</span> Step 1: Pre-qualification Check
+            </div>
+            <div class="flex gap-sm items-center text-on-surface font-semibold text-sm">
+                <span class="w-4 h-4 rounded-full border-2 border-primary flex items-center justify-center text-[10px] shrink-0 font-bold">2</span> Step 2: Upload Identification Document
+            </div>
+            <div class="flex gap-sm items-center text-outline text-sm">
+                <span class="w-4 h-4 rounded-full border-2 border-outline-variant flex items-center justify-center text-[10px] shrink-0 font-bold">3</span> Step 3: Income Verification Details
+            </div>
+        </div>
+        
+        <div class="flex gap-sm">
+            <button class="flex-1 bg-surface-container-high border border-outline-variant text-on-surface py-2 rounded-lg" id="app-cancel-btn">Cancel</button>
+            <button class="flex-1 bg-primary text-on-primary py-2 rounded-lg font-bold hover:bg-primary-container hover:text-on-primary-container transition-colors" id="app-continue-btn">Upload ID &amp; Continue</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Mobile Sidebar Drawer
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+        const drawerClose = document.getElementById('mobile-drawer-close');
+        
+        if (menuBtn && drawer && drawerClose) {
+            menuBtn.addEventListener('click', () => drawer.classList.remove('hidden'));
+            drawerClose.addEventListener('click', () => drawer.classList.add('hidden'));
+            drawer.addEventListener('click', (e) => {
+                if (e.target === drawer) drawer.classList.add('hidden');
+            });
+        }
+
+        // Eligibility Filter Logic
+        const checkBtn = document.getElementById('check-eligibility-btn');
+        const btnText = document.getElementById('btn-text');
+        const selectAge = document.getElementById('select-age');
+        const selectIncome = document.getElementById('select-income');
+        const checkVeteran = document.getElementById('check-veteran');
+        const checkOwner = document.getElementById('check-owner');
+        const checkDisability = document.getElementById('check-disability');
+        
+        const schemeCards = document.querySelectorAll('.scheme-card');
+        const countChip = document.getElementById('match-count-chip');
+        const noMatchPanel = document.getElementById('no-schemes-matched');
+
+        if (checkBtn) {
+            checkBtn.addEventListener('click', () => {
+                // Show loading animation on button
+                checkBtn.disabled = true;
+                btnText.innerHTML = '<span class="material-symbols-outlined animate-spin text-sm mr-xs">autorenew</span> Checking...';
+                
+                setTimeout(() => {
+                    checkBtn.disabled = false;
+                    btnText.innerHTML = 'Check Eligibility';
+                    
+                    const ageVal = selectAge.value;
+                    const incomeVal = selectIncome.value;
+                    const isVeteran = checkVeteran.checked;
+                    const isOwner = checkOwner.checked;
+                    const isDisability = checkDisability.checked;
+                    
+                    let matchedCount = 0;
+                    
+                    schemeCards.forEach(card => {
+                        const cardAge = card.getAttribute('data-age');
+                        const cardIncome = card.getAttribute('data-income');
+                        const cardDemographic = card.getAttribute('data-demographic');
+                        
+                        let ageMatch = (ageVal === 'all' || cardAge === 'all' || cardAge === ageVal);
+                        let incomeMatch = (incomeVal === 'all' || cardIncome === 'all' || cardIncome === incomeVal);
+                        
+                        let demoMatch = true;
+                        if (cardDemographic === 'owner' && !isOwner && (ageVal !== 'all' || incomeVal !== 'all' || isVeteran || isDisability)) {
+                            demoMatch = false;
+                        }
+                        
+                        if (ageMatch && incomeMatch && demoMatch) {
+                            card.style.display = 'flex';
+                            matchedCount++;
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                    
+                    countChip.innerText = `Showing ${matchedCount} match${matchedCount === 1 ? '' : 'es'}`;
+                    
+                    if (matchedCount === 0) {
+                        noMatchPanel.classList.remove('hidden');
+                    } else {
+                        noMatchPanel.classList.add('hidden');
+                    }
+                    
+                    showToast("Eligibility checker update complete!");
+                }, 1000);
+            });
+        }
+
+        // Bookmark buttons toggle
+        document.querySelectorAll('.bookmark-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const icon = btn.querySelector('.material-symbols-outlined');
+                const textSpan = btn.querySelector('.bookmark-text');
+                
+                if (icon.innerText === 'bookmark_border') {
+                    icon.innerText = 'bookmark';
+                    icon.style.variationSettings = "'FILL' 1";
+                    if (textSpan) textSpan.innerText = "Saved";
+                    showToast("Scheme bookmarked!");
+                } else {
+                    icon.innerText = 'bookmark_border';
+                    icon.style.variationSettings = "'FILL' 0";
+                    if (textSpan) textSpan.innerText = "Save Scheme";
+                    showToast("Scheme bookmark removed.");
+                }
+            });
+        });
+
+        // Application Modal
+        const appModal = document.getElementById('app-modal');
+        const appModalClose = document.getElementById('app-modal-close');
+        const appCancel = document.getElementById('app-cancel-btn');
+        const appContinue = document.getElementById('app-continue-btn');
+        const appTitle = document.getElementById('app-scheme-title');
+
+        document.querySelectorAll('.apply-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const card = btn.closest('.scheme-card');
+                const title = card.querySelector('.scheme-title').innerText;
+                appTitle.innerText = title;
+                appModal.classList.remove('hidden');
+            });
+        });
+
+        if (appModalClose && appCancel && appContinue) {
+            const closeModal = () => appModal.classList.add('hidden');
+            appModalClose.addEventListener('click', closeModal);
+            appCancel.addEventListener('click', closeModal);
+            appContinue.addEventListener('click', () => {
+                closeModal();
+                showToast("Application redirecting: routing profile records to state database.");
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary border border-outline-variant font-label-md text-xs py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 2500);
+        }
+    });
+</script>
+</body>
+</html>

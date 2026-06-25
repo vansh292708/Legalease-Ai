@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>LegalEase AI - Professional Legal Intelligence</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .animate-on-scroll.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        .legal-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .legal-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.5rem;
+            width: 6px;
+            height: 6px;
+            background-color: #f59e0b;
+            border-radius: 1px;
+        }
+        
+        /* Custom styles for mini chat widget */
+        .chat-widget {
+            display: none;
+            position: fixed;
+            bottom: 80px;
+            right: 24px;
+            width: 360px;
+            max-height: 480px;
+            z-index: 1000;
+            background-color: rgba(21, 32, 49, 0.95);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 193, 116, 0.2);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+            border-radius: 16px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.9);
+            opacity: 0;
+            pointer-events: none;
+            transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s linear;
+        }
+        .chat-widget.active {
+            transform: scale(1);
+            opacity: 1;
+            pointer-events: auto;
+            display: flex;
+        }
+    </style>
+    <script src="api.js"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#152031",
+                    "on-primary": "#472a00",
+                    "on-secondary-container": "#00302e",
+                    "on-tertiary-fixed": "#001e2d",
+                    "primary-fixed": "#ffddb8",
+                    "surface-container-highest": "#2a3548",
+                    "inverse-surface": "#d8e3fb",
+                    "secondary-fixed-dim": "#66d8d2",
+                    "outline-variant": "#534434",
+                    "on-surface-variant": "#d8c3ad",
+                    "error-container": "#93000a",
+                    "primary-container": "#f59e0b",
+                    "on-tertiary-fixed-variant": "#004c6a",
+                    "primary-fixed-dim": "#ffb95f",
+                    "surface-dim": "#081425",
+                    "on-background": "#d8e3fb",
+                    "secondary-container": "#1ca19b",
+                    "surface-container-lowest": "#040e1f",
+                    "on-secondary-fixed": "#00201e",
+                    "on-tertiary": "#00344a",
+                    "inverse-on-surface": "#263143",
+                    "secondary": "#66d8d2",
+                    "surface-container-low": "#111c2d",
+                    "surface-container-high": "#1f2a3c",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#84f5ee",
+                    "inverse-primary": "#855300",
+                    "on-surface": "#d8e3fb",
+                    "tertiary-fixed-dim": "#7fd0ff",
+                    "surface-variant": "#2a3548",
+                    "primary": "#ffc174",
+                    "on-primary-fixed": "#2a1700",
+                    "surface": "#081425",
+                    "on-secondary-fixed-variant": "#00504d",
+                    "on-primary-fixed-variant": "#653e00",
+                    "tertiary": "#8fd5ff",
+                    "on-tertiary-container": "#004966",
+                    "on-error": "#690005",
+                    "on-primary-container": "#613b00",
+                    "surface-tint": "#ffb95f",
+                    "outline": "#a08e7a",
+                    "tertiary-fixed": "#c5e7ff",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#003735",
+                    "background": "#081425",
+                    "surface-bright": "#2f3a4c",
+                    "tertiary-container": "#1abdff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "container-max": "1280px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Domine"],
+                    "display-lg": ["Domine"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Domine"],
+                    "headline-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md antialiased overflow-x-hidden relative selection:bg-primary-fixed selection:text-on-primary-fixed">
+
+<!-- TopNavBar -->
+<header class="bg-surface-dim/80 backdrop-blur-xl sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm max-w-container-max mx-auto border-b border-outline-variant shadow-sm transition-all duration-200">
+    <div class="flex items-center gap-md">
+        <a href="index.html" class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">LegalEase AI</a>
+    </div>
+    <nav class="hidden md:flex items-center gap-lg">
+        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-surface-container-low/50 transition-colors px-sm py-xs rounded-md" href="assistant.html">Assistant</a>
+        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-surface-container-low/50 transition-colors px-sm py-xs rounded-md" href="analyzer.html">Analyzer</a>
+        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-surface-container-low/50 transition-colors px-sm py-xs rounded-md" href="navigator.html">Navigator</a>
+        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-surface-container-low/50 transition-colors px-sm py-xs rounded-md" href="rights.html">Rights Dashboard</a>
+        <a class="text-on-surface-variant hover:text-primary font-label-md text-label-md hover:bg-surface-container-low/50 transition-colors px-sm py-xs rounded-md" href="dashboard.html">My Dashboard</a>
+    </nav>
+    <div class="flex items-center gap-sm">
+        <a href="admin.html" class="text-xs bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface-variant font-label-md px-3 py-1.5 rounded transition-all">Admin Panel</a>
+        <button class="md:hidden text-on-surface-variant p-sm" id="mobile-menu-btn">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Menu (Hidden by default) -->
+<div class="md:hidden fixed inset-0 bg-background/95 backdrop-blur-lg z-40 flex flex-col items-center justify-center gap-lg transition-transform duration-300 translate-x-full" id="mobile-menu">
+    <button class="absolute top-lg right-lg text-on-surface-variant" id="mobile-menu-close">
+        <span class="material-symbols-outlined text-3xl">close</span>
+    </button>
+    <a class="text-2xl text-on-surface hover:text-primary font-headline-md" href="assistant.html">AI Assistant</a>
+    <a class="text-2xl text-on-surface hover:text-primary font-headline-md" href="analyzer.html">Document Analyzer</a>
+    <a class="text-2xl text-on-surface hover:text-primary font-headline-md" href="navigator.html">Process Navigator</a>
+    <a class="text-2xl text-on-surface hover:text-primary font-headline-md" href="rights.html">Rights Dashboard</a>
+    <a class="text-2xl text-on-surface hover:text-primary font-headline-md" href="dashboard.html">My Dashboard</a>
+    <a class="text-xl text-primary font-label-md mt-lg" href="admin.html">Admin Panel</a>
+</div>
+
+<main>
+    <!-- Hero Section -->
+    <section class="relative pt-2xl pb-xl px-lg max-w-container-max mx-auto flex flex-col items-center text-center overflow-hidden">
+        <!-- Subtle atmospheric gradient background -->
+        <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-primary-fixed/10 via-background to-background"></div>
+        <h1 class="font-display-lg text-display-lg text-primary max-w-4xl tracking-tight animate-on-scroll is-visible">
+            Understand Legal Procedures in Simple Language
+        </h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-3xl mt-md animate-on-scroll delay-100 is-visible">
+            Your trusted AI-powered legal information assistant for citizens, students, and business owners. Navigate complexity with clarity and confidence.
+        </p>
+        
+        <!-- Large Search Bar -->
+        <div class="w-full max-w-2xl mt-xl relative animate-on-scroll delay-200 is-visible">
+            <div class="absolute inset-y-0 left-0 pl-lg flex items-center pointer-events-none text-on-surface-variant">
+                <span class="material-symbols-outlined">search</span>
+            </div>
+            <form id="hero-search-form">
+                <input id="hero-search-input" class="w-full bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-2 focus:ring-primary-fixed rounded-full py-md pl-[56px] pr-lg font-body-md text-on-surface shadow-sm transition-all outline-none" placeholder="Ask your legal question..." type="text"/>
+            </form>
+        </div>
+        
+        <!-- Primary CTAs -->
+        <div class="flex flex-col sm:flex-row gap-md mt-lg animate-on-scroll delay-300 is-visible">
+            <a href="navigator.html" class="bg-primary-container text-on-primary-container font-label-md text-label-md px-xl py-sm rounded-full shadow-sm hover:brightness-95 transition-all flex items-center justify-center gap-xs font-semibold">
+                <span class="material-symbols-outlined text-[20px]">explore</span>
+                Get Legal Guidance
+            </a>
+            <a href="analyzer.html" class="bg-transparent border border-outline text-primary font-label-md text-label-md px-xl py-sm rounded-full hover:bg-surface-container-low transition-all flex items-center justify-center gap-xs font-semibold">
+                <span class="material-symbols-outlined text-[20px]">upload_file</span>
+                Upload a Document
+            </a>
+        </div>
+        
+        <!-- AI Chatbot Preview (Glassmorphism) -->
+        <div class="w-full max-w-3xl mt-2xl animate-on-scroll delay-300 is-visible relative">
+            <div class="absolute -inset-4 bg-primary/5 blur-3xl rounded-full -z-10"></div>
+            <div class="bg-surface-container/70 backdrop-blur-[12px] border border-outline-variant/50 shadow-[0_8px_32px_rgba(0,0,0,0.2)] rounded-xl p-lg text-left">
+                <div class="flex items-center gap-sm border-b border-outline-variant/30 pb-sm mb-md">
+                    <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                        <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+                    </div>
+                    <div>
+                        <p class="font-label-md text-label-md text-on-surface">LegalEase Assistant</p>
+                        <p class="font-label-sm text-label-sm text-on-surface-variant">Active Session</p>
+                    </div>
+                </div>
+                <div class="space-y-md">
+                    <!-- User Message -->
+                    <div class="flex justify-end">
+                        <div class="bg-surface-container-high text-on-surface rounded-2xl rounded-tr-sm px-md py-sm max-w-[85%] shadow-sm border border-outline-variant/30">
+                            <p class="font-body-md text-body-md">What are the key steps to register an LLC in Delaware?</p>
+                        </div>
+                    </div>
+                    <!-- AI Message -->
+                    <div class="flex justify-start">
+                        <div class="bg-surface-container-lowest border-l-4 border-primary-container text-on-surface rounded-2xl rounded-tl-sm px-md py-sm max-w-[90%] shadow-sm border-y border-r border-outline-variant/30">
+                            <p class="font-body-md text-body-md mb-sm">Registering an LLC in Delaware involves several straightforward steps. Here is a simplified breakdown:</p>
+                            <ul class="legal-list font-body-md text-body-md text-on-surface-variant">
+                                <li>Choose a unique entity name that complies with Delaware naming rules.</li>
+                                <li>File a Certificate of Formation with the Delaware Division of Corporations.</li>
+                                <li>Appoint a Registered Agent located within the state.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="border-y border-outline-variant/30 bg-surface-container py-xl mt-xl">
+        <div class="max-w-container-max mx-auto px-lg grid grid-cols-1 md:grid-cols-3 gap-lg text-center divide-y md:divide-y-0 md:divide-x divide-outline-variant/30">
+            <div class="p-md animate-on-scroll is-visible">
+                <p class="font-display-lg text-display-lg text-primary tracking-tight">50k+</p>
+                <p class="font-label-md text-label-md text-on-surface-variant mt-xs uppercase tracking-widest">Queries Resolved</p>
+            </div>
+            <div class="p-md animate-on-scroll delay-100 is-visible">
+                <p class="font-display-lg text-display-lg text-primary tracking-tight">100+</p>
+                <p class="font-label-md text-label-md text-on-surface-variant mt-xs uppercase tracking-widest">Procedures Simplified</p>
+            </div>
+            <div class="p-md animate-on-scroll delay-200 is-visible">
+                <p class="font-display-lg text-display-lg text-primary tracking-tight">99%</p>
+                <p class="font-label-md text-label-md text-on-surface-variant mt-xs uppercase tracking-widest">Accuracy Rate</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section (Bento Grid) -->
+    <section class="py-2xl px-lg max-w-container-max mx-auto">
+        <div class="text-center mb-xl animate-on-scroll is-visible">
+            <h2 class="font-headline-lg text-headline-lg text-on-surface">Intelligent Capabilities</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mt-sm max-w-2xl mx-auto">Tools designed to demystify legal complexities without sacrificing accuracy.</p>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+            <!-- Feature 1 -->
+            <div class="bg-surface-container/70 backdrop-blur-[12px] border border-outline-variant/50 shadow-[0_8px_32px_rgba(0,0,0,0.2)] rounded-xl p-lg flex flex-col animate-on-scroll is-visible">
+                <div class="w-12 h-12 rounded-lg bg-primary-fixed flex items-center justify-center text-on-primary-fixed mb-md">
+                    <span class="material-symbols-outlined">translate</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Simplified Language</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant flex-grow">Transforms dense legalese into clear, actionable plain English. Understand contracts and clauses instantly.</p>
+            </div>
+            <!-- Feature 2 -->
+            <div class="bg-surface-container/70 backdrop-blur-[12px] border border-outline-variant/50 shadow-[0_8px_32px_rgba(0,0,0,0.2)] rounded-xl p-lg flex flex-col md:col-span-2 animate-on-scroll delay-100 is-visible">
+                <div class="w-12 h-12 rounded-lg bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed mb-md">
+                    <span class="material-symbols-outlined">document_scanner</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Deep Document Analysis</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Upload any PDF or document. Our AI scans for liabilities, extracts key dates, and highlights unusual clauses with a high degree of precision.</p>
+                <div class="mt-md bg-surface-container-lowest border-l-2 border-primary-container p-md rounded-r-lg text-sm text-on-surface-variant italic">
+                    "Clause 4.2 identified as non-standard. Suggest reviewing indemnification terms."
+                </div>
+            </div>
+            <!-- Feature 3 -->
+            <div class="bg-surface-container/70 backdrop-blur-[12px] border border-outline-variant/50 shadow-[0_8px_32px_rgba(0,0,0,0.2)] rounded-xl p-lg flex flex-col md:col-span-3 lg:col-span-1 animate-on-scroll delay-200 is-visible">
+                <div class="w-12 h-12 rounded-lg bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed mb-md">
+                    <span class="material-symbols-outlined">route</span>
+                </div>
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-sm">Interactive Navigator</h3>
+                <p class="font-body-md text-body-md text-on-surface-variant">Step-by-step guided flows for common legal procedures, from drafting NDAs to understanding tenant rights.</p>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- Floating AI Assistant Button -->
+<button id="floating-chat-trigger" aria-label="Open AI Assistant" class="fixed bottom-lg right-lg w-14 h-14 bg-primary-container text-on-primary-container rounded-full shadow-[0_8px_32px_rgba(0,0,0,0.3)] flex items-center justify-center hover:scale-105 transition-transform z-50">
+    <span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">forum</span>
+</button>
+
+<!-- Mini Floating Chat Widget -->
+<div class="chat-widget" id="mini-chat-popup">
+    <!-- Chat Header -->
+    <div class="bg-surface-container-highest px-md py-sm border-b border-outline-variant/30 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-sm">
+            <div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container">
+                <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+            </div>
+            <div>
+                <p class="font-label-md text-label-md text-on-surface font-bold">LegalEase Mini Chat</p>
+                <p class="text-[10px] text-secondary font-semibold">Online &amp; Ready</p>
+            </div>
+        </div>
+        <button class="text-on-surface-variant hover:text-primary" id="mini-chat-close">
+            <span class="material-symbols-outlined text-lg">close</span>
+        </button>
+    </div>
+    
+    <!-- Chat Content -->
+    <div class="flex-1 p-md overflow-y-auto space-y-md max-h-[300px] custom-scrollbar" id="mini-chat-messages">
+        <div class="flex justify-start">
+            <div class="bg-surface-container-lowest text-on-surface rounded-xl rounded-tl-sm p-sm text-sm max-w-[85%] border border-outline-variant/30">
+                Hi! Ask me any quick legal question or type `/help` to see shortcuts.
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Input -->
+    <form class="p-sm bg-surface-container border-t border-outline-variant/30 flex gap-xs" id="mini-chat-form">
+        <input class="flex-1 bg-surface-container-lowest border border-outline-variant focus:border-primary-container focus:ring-0 rounded-lg py-1 px-sm text-sm outline-none text-on-surface" id="mini-chat-input" placeholder="Type a message..." type="text" autocomplete="off"/>
+        <button class="bg-primary text-on-primary p-2 rounded-lg hover:bg-primary-container transition-colors flex items-center justify-center shadow-sm" type="submit">
+            <span class="material-symbols-outlined text-sm">send</span>
+        </button>
+    </form>
+</div>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md relative z-10 mt-2xl">
+    <div class="flex items-center gap-sm">
+        <span class="font-headline-md text-headline-md font-black text-on-surface">LegalEase AI</span>
+    </div>
+    <p class="font-label-sm text-label-sm text-on-surface-variant text-center md:text-left order-3 md:order-2">
+        © 2026 LegalEase AI. Professional Legal Intelligence.
+    </p>
+    <nav class="flex flex-wrap justify-center gap-md order-2 md:order-3">
+        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="rights.html">Resources</a>
+        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="emergency.html">Emergency Contacts</a>
+        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="schemes.html">Government Schemes</a>
+        <a class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary hover:underline transition-all" href="locator.html">Locator Map</a>
+    </nav>
+</footer>
+
+<!-- ─── Login / Register Modal ──────────────────────────────────────────── -->
+<div id="auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-md hidden">
+    <div class="bg-surface-container border border-outline-variant rounded-2xl w-full max-w-md p-xl relative shadow-2xl">
+        <!-- Tabs -->
+        <div class="flex border-b border-outline-variant mb-lg">
+            <button id="tab-login" class="flex-1 py-sm font-label-md text-label-md text-primary border-b-2 border-primary font-bold">Sign In</button>
+            <button id="tab-register" class="flex-1 py-sm font-label-md text-label-md text-on-surface-variant hover:text-primary transition-colors">Create Account</button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form">
+            <h2 class="font-headline-md text-primary font-bold mb-md">Welcome back</h2>
+            <div class="space-y-md">
+                <div>
+                    <label class="font-label-sm text-label-sm text-on-surface-variant block mb-xs">Email</label>
+                    <input id="login-email" type="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="you@example.com"/>
+                </div>
+                <div>
+                    <label class="font-label-sm text-label-sm text-on-surface-variant block mb-xs">Password</label>
+                    <input id="login-password" type="password" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary focus:ring-1 focus:ring-primary outline-none" placeholder="••••••••"/>
+                </div>
+                <p id="login-error" class="text-error font-label-sm text-label-sm hidden"></p>
+                <button id="login-submit" class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:opacity-90 transition-opacity font-bold">Sign In</button>
+            </div>
+        </div>
+
+        <!-- Register Form (hidden by default) -->
+        <div id="register-form" class="hidden">
+            <h2 class="font-headline-md text-primary font-bold mb-md">Create your account</h2>
+            <div class="space-y-md">
+                <div>
+                    <label class="font-label-sm text-label-sm text-on-surface-variant block mb-xs">Full Name</label>
+                    <input id="reg-name" type="text" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary outline-none" placeholder="Alex Carter"/>
+                </div>
+                <div>
+                    <label class="font-label-sm text-label-sm text-on-surface-variant block mb-xs">Email</label>
+                    <input id="reg-email" type="email" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary outline-none" placeholder="you@example.com"/>
+                </div>
+                <div>
+                    <label class="font-label-sm text-label-sm text-on-surface-variant block mb-xs">Password (min 6 characters)</label>
+                    <input id="reg-password" type="password" class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg px-md py-sm text-on-surface font-body-md focus:border-primary outline-none" placeholder="••••••••"/>
+                </div>
+                <p id="reg-error" class="text-error font-label-sm text-label-sm hidden"></p>
+                <button id="reg-submit" class="w-full bg-primary text-on-primary font-label-md text-label-md py-sm rounded-lg hover:opacity-90 transition-opacity font-bold">Create Account</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        // ── Auth Modal ──────────────────────────────────────────────────────
+        const authModal    = document.getElementById('auth-modal');
+        const tabLogin     = document.getElementById('tab-login');
+        const tabRegister  = document.getElementById('tab-register');
+        const loginForm    = document.getElementById('login-form');
+        const registerForm = document.getElementById('register-form');
+
+        function showTab(tab) {
+            if (tab === 'login') {
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+                tabLogin.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+                tabRegister.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+            } else {
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+                tabRegister.classList.add('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+                tabLogin.classList.remove('text-primary', 'border-b-2', 'border-primary', 'font-bold');
+            }
+        }
+        tabLogin.addEventListener('click', () => showTab('login'));
+        tabRegister.addEventListener('click', () => showTab('register'));
+
+        // Show auth modal if not logged in (on index.html only)
+        if (!API.getToken()) {
+            authModal.classList.remove('hidden');
+        }
+
+        // Login submit
+        document.getElementById('login-submit').addEventListener('click', async () => {
+            const email    = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+            const errEl    = document.getElementById('login-error');
+            errEl.classList.add('hidden');
+            try {
+                await API.login(email, password);
+                authModal.classList.add('hidden');
+                showToastMsg('Logged in successfully! Welcome back.');
+                updateUserDisplay();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        // Register submit
+        document.getElementById('reg-submit').addEventListener('click', async () => {
+            const name     = document.getElementById('reg-name').value.trim();
+            const email    = document.getElementById('reg-email').value.trim();
+            const password = document.getElementById('reg-password').value;
+            const errEl    = document.getElementById('reg-error');
+            errEl.classList.add('hidden');
+            try {
+                await API.register(name, email, password);
+                authModal.classList.add('hidden');
+                showToastMsg(`Welcome, ${name}! Your account is ready.`);
+                updateUserDisplay();
+            } catch (err) {
+                errEl.textContent = err.message;
+                errEl.classList.remove('hidden');
+            }
+        });
+
+        function updateUserDisplay() {
+            const user = API.getUser();
+            if (!user) return;
+            // Update nav if a user display element exists
+            const userNameEl = document.getElementById('nav-user-name');
+            if (userNameEl) userNameEl.textContent = user.name;
+        }
+        updateUserDisplay();
+
+        // ── Intersection Observer for scroll animations ──────────────────────
+        const observerOptions = { root: null, rootMargin: '0px', threshold: 0.1 };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+        document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+
+        // ── Mobile menu ──────────────────────────────────────────────────────
+        const mobileBtn   = document.getElementById('mobile-menu-btn');
+        const mobileMenu  = document.getElementById('mobile-menu');
+        const mobileClose = document.getElementById('mobile-menu-close');
+        if (mobileBtn && mobileMenu && mobileClose) {
+            mobileBtn.addEventListener('click',   () => mobileMenu.classList.remove('translate-x-full'));
+            mobileClose.addEventListener('click', () => mobileMenu.classList.add('translate-x-full'));
+        }
+
+        // ── Hero Search ──────────────────────────────────────────────────────
+        const heroForm  = document.getElementById('hero-search-form');
+        const heroInput = document.getElementById('hero-search-input');
+        if (heroForm && heroInput) {
+            heroForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const q = heroInput.value.trim();
+                if (q) window.location.href = `assistant.html?q=${encodeURIComponent(q)}`;
+            });
+        }
+
+        // ── Mini Chat (calls real backend if logged in) ──────────────────────
+        const chatTrigger    = document.getElementById('floating-chat-trigger');
+        const chatPopup      = document.getElementById('mini-chat-popup');
+        const chatClose      = document.getElementById('mini-chat-close');
+        const miniChatForm   = document.getElementById('mini-chat-form');
+        const miniChatInput  = document.getElementById('mini-chat-input');
+        const miniChatMsgs   = document.getElementById('mini-chat-messages');
+        let miniChatSessionId = null;
+
+        if (chatTrigger && chatPopup) {
+            chatTrigger.addEventListener('click', () => {
+                chatPopup.classList.toggle('active');
+                if (chatPopup.classList.contains('active')) miniChatInput.focus();
+            });
+            chatClose.addEventListener('click', () => chatPopup.classList.remove('active'));
+        }
+
+        if (miniChatForm) {
+            miniChatForm.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const msg = miniChatInput.value.trim();
+                if (!msg) return;
+
+                appendMiniMsg(msg, 'user');
+                miniChatInput.value = '';
+
+                // Typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'flex justify-start';
+                typingDiv.id = 'mini-typing';
+                typingDiv.innerHTML = `<div class="bg-surface-container-lowest text-on-surface rounded-xl rounded-tl-sm p-sm text-sm max-w-[85%] border border-outline-variant/30 italic text-on-surface-variant">Thinking...</div>`;
+                miniChatMsgs.appendChild(typingDiv);
+                miniChatMsgs.scrollTop = miniChatMsgs.scrollHeight;
+
+                try {
+                    // If logged in use real backend, else use mock
+                    let replyText;
+                    if (API.getToken()) {
+                        const data = await API.sendMessage(msg, miniChatSessionId);
+                        miniChatSessionId = data.chatId;
+                        replyText = data.reply;
+                    } else {
+                        await new Promise(r => setTimeout(r, 1200));
+                        replyText = getMockReply(msg);
+                    }
+                    document.getElementById('mini-typing')?.remove();
+                    appendMiniMsg(replyText, 'ai');
+                } catch (err) {
+                    document.getElementById('mini-typing')?.remove();
+                    appendMiniMsg('Sorry, I had trouble connecting. Please try again.', 'ai');
+                }
+            });
+        }
+
+        function appendMiniMsg(text, sender) {
+            const div = document.createElement('div');
+            div.className = `flex ${sender === 'user' ? 'justify-end' : 'justify-start'}`;
+            const bubble = sender === 'user'
+                ? `<div class="bg-primary text-on-primary rounded-xl rounded-tr-sm p-sm text-sm max-w-[85%] shadow-sm">${escapeHtml(text)}</div>`
+                : `<div class="bg-surface-container-lowest text-on-surface border-l-2 border-primary-container rounded-xl rounded-tl-sm p-sm text-sm max-w-[85%] border-y border-r border-outline-variant/30">${text}</div>`;
+            div.innerHTML = bubble;
+            miniChatMsgs.appendChild(div);
+            miniChatMsgs.scrollTop = miniChatMsgs.scrollHeight;
+        }
+
+        function escapeHtml(text) {
+            return text.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#039;");
+        }
+
+        function showToastMsg(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary border border-outline-variant font-label-md text-xs py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 300); }, 2500);
+        }
+
+        function getMockReply(q) {
+            const query = q.toLowerCase();
+            if (query.includes('fir'))
+                return 'Filing an FIR must be done under Section 154 of CrPC. Use our <a href="navigator.html" class="text-primary font-bold hover:underline">Process Navigator</a> for a step-by-step checklist.';
+            if (query.includes('rent') || query.includes('deposit'))
+                return 'Landlords must return deposits within 30 days. See your tenant rights in the <a href="rights.html" class="text-primary font-bold hover:underline">Rights Dashboard</a>.';
+            if (query.includes('document') || query.includes('pdf'))
+                return 'Drop your PDF into the <a href="analyzer.html" class="text-primary font-bold hover:underline">Document Analyzer</a> for instant AI analysis.';
+            return `For a full answer, visit the <a href="assistant.html?q=${encodeURIComponent(q)}" class="text-primary font-bold hover:underline">AI Legal Assistant</a>.`;
+        }
+    });
+</script>
+</body>
+</html>
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach((element) => {
+            observer.observe(element);
+        });
+
+        // Mobile menu toggle
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileClose = document.getElementById('mobile-menu-close');
+
+        if (mobileBtn && mobileMenu && mobileClose) {
+            mobileBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+            mobileClose.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        }
+
+        // Hero Search Form submission
+        const heroForm = document.getElementById('hero-search-form');
+        const heroInput = document.getElementById('hero-search-input');
+        if (heroForm && heroInput) {
+            heroForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const q = heroInput.value.trim();
+                if (q) {
+                    window.location.href = `assistant.html?q=${encodeURIComponent(q)}`;
+                }
+            });
+        }
+
+        // Mini Chat trigger
+        const chatTrigger = document.getElementById('floating-chat-trigger');
+        const chatPopup = document.getElementById('mini-chat-popup');
+        const chatClose = document.getElementById('mini-chat-close');
+        
+        if (chatTrigger && chatPopup) {
+            chatTrigger.addEventListener('click', () => {
+                chatPopup.classList.toggle('active');
+                if (chatPopup.classList.contains('active')) {
+                    document.getElementById('mini-chat-input').focus();
+                }
+            });
+            
+            chatClose.addEventListener('click', () => {
+                chatPopup.classList.remove('active');
+            });
+        }
+
+        // Mini Chat Form response
+        const miniChatForm = document.getElementById('mini-chat-form');
+        const miniChatInput = document.getElementById('mini-chat-input');
+        const miniChatMessages = document.getElementById('mini-chat-messages');
+
+        if (miniChatForm && miniChatInput && miniChatMessages) {
+            miniChatForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const msg = miniChatInput.value.trim();
+                if (!msg) return;
+
+                // Append user message
+                const userDiv = document.createElement('div');
+                userDiv.className = 'flex justify-end';
+                userDiv.innerHTML = `
+                    <div class="bg-primary text-on-primary rounded-xl rounded-tr-sm p-sm text-sm max-w-[85%] shadow-sm">
+                        ${escapeHtml(msg)}
+                    </div>
+                `;
+                miniChatMessages.appendChild(userDiv);
+                miniChatInput.value = '';
+                miniChatMessages.scrollTop = miniChatMessages.scrollHeight;
+
+                // Simulated AI Response
+                setTimeout(() => {
+                    const typingDiv = document.createElement('div');
+                    typingDiv.className = 'flex justify-start';
+                    typingDiv.innerHTML = `
+                        <div class="bg-surface-container-lowest text-on-surface rounded-xl rounded-tl-sm p-sm text-sm max-w-[85%] border border-outline-variant/30 italic text-on-surface-variant">
+                            Assistant is typing...
+                        </div>
+                    `;
+                    miniChatMessages.appendChild(typingDiv);
+                    miniChatMessages.scrollTop = miniChatMessages.scrollHeight;
+
+                    setTimeout(() => {
+                        miniChatMessages.removeChild(typingDiv);
+                        const aiDiv = document.createElement('div');
+                        aiDiv.className = 'flex justify-start';
+                        let replyText = getMockReply(msg);
+                        aiDiv.innerHTML = `
+                            <div class="bg-surface-container-lowest text-on-surface border-l-2 border-primary-container rounded-xl rounded-tl-sm p-sm text-sm max-w-[85%] border-y border-r border-outline-variant/30">
+                                ${replyText}
+                            </div>
+                        `;
+                        miniChatMessages.appendChild(aiDiv);
+                        miniChatMessages.scrollTop = miniChatMessages.scrollHeight;
+                    }, 1200);
+
+                }, 400);
+            });
+        }
+
+        function escapeHtml(text) {
+            return text
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        function getMockReply(q) {
+            const query = q.toLowerCase();
+            if (query.includes('fir')) {
+                return 'Filing an FIR must be done under Section 154 of CrPC. You can visit the nearest police station or use our <a href="navigator.html" class="text-primary hover:underline font-bold">Process Navigator</a> for a step-by-step checklist.';
+            } else if (query.includes('rent') || query.includes('deposit') || query.includes('landlord')) {
+                return 'Landlord disputes regarding security deposits are common. Usually, landlords must return deposits within 30 days. Read details on your tenant rights in the <a href="rights.html" class="text-primary hover:underline font-bold">Rights Dashboard</a>.';
+            } else if (query.includes('document') || query.includes('pdf') || query.includes('upload')) {
+                return 'You can analyze any agreement or contract instantly! Try dragging and dropping it into the <a href="analyzer.html" class="text-primary hover:underline font-bold">Document Analyzer</a>.';
+            } else if (query.includes('court') || query.includes('lawyer') || query.includes('station')) {
+                return 'To locate legal professionals, courts, or police stations near you, use our searchable map on the <a href="locator.html" class="text-primary hover:underline font-bold">Legal Office Locator</a>.';
+            } else if (query.includes('scheme') || query.includes('help') || query.includes('eligibility')) {
+                return 'You can check government aid programs by matching your age and income in the <a href="schemes.html" class="text-primary hover:underline font-bold">Government Schemes Checker</a>.';
+            } else {
+                return `That's an interesting question about "${escapeHtml(q)}". For a detailed, comprehensive consultation, please consult our dedicated <a href="assistant.html?q=${encodeURIComponent(q)}" class="text-primary hover:underline font-bold">AI Legal Assistant</a> panel.`;
+            }
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html class="h-full dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Legal Office Locator - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+    <!-- Leaflet JS -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-container": "#152031",
+                        "on-primary": "#472a00",
+                        "primary-fixed": "#ffddb8",
+                        "surface-container-highest": "#2a3548",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "primary-container": "#f59e0b",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#081425",
+                        "on-background": "#d8e3fb",
+                        "secondary-container": "#1ca19b",
+                        "surface-container-lowest": "#040e1f",
+                        "inverse-on-surface": "#263143",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary": "#66d8d2",
+                        "surface-container-low": "#111c2d",
+                        "surface-container-high": "#1f2a3c",
+                        "secondary-fixed": "#84f5ee",
+                        "inverse-primary": "#855300",
+                        "on-surface": "#d8e3fb",
+                        "surface-variant": "#2a3548",
+                        "primary": "#ffc174",
+                        "on-primary-fixed": "#2a1700",
+                        "surface": "#081425",
+                        "on-primary-fixed-variant": "#653e00",
+                        "tertiary": "#8fd5ff",
+                        "on-tertiary-container": "#004966",
+                        "on-primary-container": "#613b00",
+                        "outline": "#a08e7a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003735",
+                        "background": "#081425",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-container": "#1abdff",
+                        "on-tertiary-container-dark": "#004966",
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.125rem",
+                        lg: "0.25rem",
+                        xl: "0.5rem",
+                        full: "0.75rem"
+                    },
+                    fontFamily: {
+                        "label-md": ["JetBrains Mono"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Domine"],
+                        "headline-lg": ["Domine"]
+                    },
+                    fontSize: {
+                        "label-md": ["14px", {
+                            lineHeight: "20px",
+                            letterSpacing: "0.05em",
+                            fontWeight: "500"
+                        }],
+                        "body-md": ["16px", {
+                            lineHeight: "24px",
+                            fontWeight: "400"
+                        }],
+                        "label-sm": ["12px", {
+                            lineHeight: "16px",
+                            letterSpacing: "0.05em",
+                            fontWeight: "500"
+                        }],
+                        "headline-md": ["24px", {
+                            lineHeight: "32px",
+                            fontWeight: "500"
+                        }],
+                        "headline-lg": ["32px", {
+                            lineHeight: "40px",
+                            fontWeight: "600"
+                        }]
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+        }
+        
+        body {
+            background-color: #081425;
+            color: #d8e3fb;
+            font-family: 'Work Sans', sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+        /* ── LAYOUT SHELL ── */
+        
+        .layout-shell {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+        /* ── SIDEBAR ── */
+        
+        .sidebar {
+            width: 256px;
+            min-width: 256px;
+            background: #152031;
+            border-right: 1px solid rgba(83, 68, 52, 0.6);
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            gap: 8px;
+            overflow-y: auto;
+            z-index: 40;
+        }
+        /* ── CONTENT (list + map) ── */
+        
+        .content-shell {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+            min-width: 0;
+        }
+        /* List panel */
+        
+        .list-panel {
+            width: 360px;
+            min-width: 320px;
+            max-width: 400px;
+            background: rgba(21, 32, 49, 0.92);
+            backdrop-filter: blur(12px);
+            border-right: 1px solid rgba(83, 68, 52, 0.5);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 20;
+        }
+        /* Map panel */
+        
+        .map-panel {
+            flex: 1;
+            position: relative;
+            min-width: 0;
+            background: #1a2535;
+        }
+        
+        #map {
+            width: 100%;
+            height: 100%;
+        }
+        /* Custom Leaflet dark tile filter */
+        
+        .leaflet-tile {
+            filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.7);
+        }
+        
+        .leaflet-container {
+            background: #0d1b2e;
+        }
+        /* Custom marker */
+        
+        .custom-marker {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #081425;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            cursor: pointer;
+            transition: transform 0.2s;
+            font-family: 'Material Symbols Outlined';
+            font-size: 20px;
+            font-variation-settings: 'FILL' 1;
+        }
+        
+        .custom-marker:hover {
+            transform: scale(1.15);
+        }
+        
+        .custom-marker.police {
+            background: #ffc174;
+            color: #472a00;
+        }
+        
+        .custom-marker.court {
+            background: #84f5ee;
+            color: #003735;
+        }
+        
+        .custom-marker.aid {
+            background: #8fd5ff;
+            color: #001e2d;
+        }
+        /* Leaflet popup */
+        
+        .leaflet-popup-content-wrapper {
+            background: #152031 !important;
+            color: #d8e3fb !important;
+            border: 1px solid rgba(83, 68, 52, 0.6) !important;
+            border-radius: 8px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+            font-family: 'Work Sans', sans-serif !important;
+        }
+        
+        .leaflet-popup-tip {
+            background: #152031 !important;
+        }
+        
+        .leaflet-popup-close-button {
+            color: #a08e7a !important;
+        }
+        
+        .leaflet-popup-close-button:hover {
+            color: #ffc174 !important;
+        }
+        /* Scrollbar */
+        
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #534434;
+            border-radius: 4px;
+        }
+        
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #a08e7a;
+        }
+        /* Active card */
+        
+        .active-card {
+            border-color: #ffc174 !important;
+            background-color: rgba(255, 193, 116, 0.06) !important;
+            box-shadow: 0 0 0 1px rgba(255, 193, 116, 0.3);
+        }
+        /* Filter chip active */
+        
+        .chip-active {
+            background: #1abdff !important;
+            color: #004966 !important;
+            font-weight: 700;
+        }
+        /* Sidebar nav link */
+        
+        .nav-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            color: #d8c3ad;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 14px;
+            text-decoration: none;
+            transition: background 0.15s, color 0.15s;
+        }
+        
+        .nav-link:hover {
+            background: #1f2a3c;
+            color: #ffc174;
+        }
+        
+        .nav-link.active {
+            background: #ffc174;
+            color: #472a00;
+            font-weight: 700;
+        }
+        /* Mobile topbar */
+        
+        .mobile-topbar {
+            display: none;
+            background: rgba(8, 20, 37, 0.9);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(83, 68, 52, 0.5);
+            padding: 10px 16px;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+        /* Responsive */
+        
+        @media (max-width: 768px) {
+            body {
+                overflow: auto;
+            }
+            .sidebar {
+                display: none;
+            }
+            .mobile-topbar {
+                display: flex;
+            }
+            .layout-shell {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .content-shell {
+                flex-direction: column;
+                height: auto;
+                overflow: visible;
+            }
+            .list-panel {
+                width: 100%;
+                max-width: 100%;
+                min-width: 0;
+                border-right: none;
+                border-bottom: 1px solid rgba(83, 68, 52, 0.5);
+                max-height: 50vh;
+            }
+            .map-panel {
+                height: 60vh;
+            }
+            #map {
+                height: 60vh;
+            }
+        }
+        /* Map zoom controls (custom) */
+        
+        .map-controls {
+            position: absolute;
+            bottom: 24px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            z-index: 999;
+        }
+        
+        .map-ctrl-btn {
+            width: 40px;
+            height: 40px;
+            background: #152031;
+            border: 1px solid rgba(83, 68, 52, 0.6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d8e3fb;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+            transition: background 0.15s;
+            font-family: 'Material Symbols Outlined';
+            font-size: 20px;
+        }
+        
+        .map-ctrl-btn:hover {
+            background: #1f2a3c;
+            color: #ffc174;
+        }
+        
+        .map-ctrl-btn.gps {
+            color: #ffc174;
+            margin-top: 4px;
+        }
+        /* Toast */
+        
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2a3548;
+            color: #ffc174;
+            border: 1px solid rgba(83, 68, 52, 0.6);
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 12px;
+            padding: 8px 18px;
+            border-radius: 999px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+            z-index: 9999;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ── MOBILE TOPBAR ── -->
+    <div class="mobile-topbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+            <span class="material-symbols-outlined" style="color:#ffc174;font-size:26px;font-variation-settings:'FILL' 1;">balance</span>
+            <span style="font-family:Domine;font-size:20px;font-weight:700;color:#ffc174;"><a href="index.html" style="color:inherit;text-decoration:none;">LegalEase AI</a></span>
+        </div>
+        <button id="mobile-menu-toggle" style="color:#d8c3ad;background:none;border:none;cursor:pointer;">
+    <span class="material-symbols-outlined" style="font-size:26px;">menu</span>
+  </button>
+    </div>
+
+    <!-- ── MOBILE DRAWER ── -->
+    <div id="mobile-drawer" style="display:none;position:fixed;inset:0;z-index:100;background:rgba(0,0,0,0.6);">
+        <div style="width:260px;height:100%;background:#152031;border-right:1px solid rgba(83,68,52,0.6);padding:16px;display:flex;flex-direction:column;gap:8px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-family:Domine;font-size:18px;font-weight:700;color:#ffc174;">LegalEase AI</span>
+                <button id="mobile-drawer-close" style="background:none;border:none;color:#d8c3ad;cursor:pointer;"><span class="material-symbols-outlined">close</span></button>
+            </div>
+            <a href="assistant.html" class="nav-link"><span class="material-symbols-outlined">smart_toy</span>Assistant</a>
+            <a href="dashboard.html" class="nav-link"><span class="material-symbols-outlined">history</span>Dashboard</a>
+            <a href="rights.html" class="nav-link"><span class="material-symbols-outlined">menu_book</span>Library</a>
+            <a href="locator.html" class="nav-link active"><span class="material-symbols-outlined">location_on</span>Office Locator</a>
+            <a href="admin.html" class="nav-link"><span class="material-symbols-outlined">settings</span>Admin Panel</a>
+            <a href="emergency.html" class="nav-link" style="margin-top:auto;"><span class="material-symbols-outlined">warning</span>Emergency Help</a>
+        </div>
+    </div>
+
+    <!-- ── LAYOUT SHELL ── -->
+    <div class="layout-shell">
+
+        <!-- SIDEBAR (Desktop) -->
+        <aside class="sidebar">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;padding:4px 8px;">
+                <span class="material-symbols-outlined" style="color:#ffc174;font-size:30px;font-variation-settings:'FILL' 1;">balance</span>
+                <div>
+                    <div style="font-family:Domine;font-size:18px;font-weight:700;color:#ffc174;"><a href="index.html" style="color:inherit;text-decoration:none;">LegalEase AI</a></div>
+                    <div style="font-family:'JetBrains Mono';font-size:11px;color:#d8c3ad;">Intelligence Suite</div>
+                </div>
+            </div>
+
+            <a href="analyzer.html" style="display:flex;align-items:center;justify-content:center;gap:8px;background:#f59e0b;color:#472a00;font-family:'JetBrains Mono';font-size:13px;font-weight:700;padding:9px 12px;border-radius:8px;text-decoration:none;margin-bottom:8px;">
+                <span class="material-symbols-outlined" style="font-size:18px;">add</span> New Analysis
+            </a>
+
+            <a href="assistant.html" class="nav-link"><span class="material-symbols-outlined">smart_toy</span>Assistant</a>
+            <a href="dashboard.html" class="nav-link"><span class="material-symbols-outlined">history</span>Dashboard</a>
+            <a href="rights.html" class="nav-link"><span class="material-symbols-outlined">menu_book</span>Library</a>
+            <a href="locator.html" class="nav-link active"><span class="material-symbols-outlined">location_on</span>Office Locator</a>
+            <a href="admin.html" class="nav-link"><span class="material-symbols-outlined">settings</span>Admin Panel</a>
+
+            <div style="margin-top:auto;padding-top:12px;border-top:1px solid rgba(83,68,52,0.4);">
+                <a href="emergency.html" class="nav-link"><span class="material-symbols-outlined">warning</span>Emergency Help</a>
+                <a href="index.html" class="nav-link"><span class="material-symbols-outlined">logout</span>Exit Suite</a>
+            </div>
+        </aside>
+
+        <!-- CONTENT SHELL -->
+        <div class="content-shell">
+
+            <!-- LIST PANEL -->
+            <div class="list-panel">
+
+                <!-- Header + Search + Chips -->
+                <div style="padding:16px;border-bottom:1px solid rgba(83,68,52,0.5);background:rgba(21,32,49,0.6);flex-shrink:0;">
+                    <h1 style="font-family:Domine;font-size:22px;font-weight:700;color:#d8e3fb;margin:0 0 12px 0;">Nearby Legal Resources</h1>
+
+                    <!-- Search -->
+                    <div style="position:relative;margin-bottom:12px;">
+                        <span class="material-symbols-outlined" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#a08e7a;font-size:18px;">search</span>
+                        <input id="search-input" type="text" placeholder="Search locations..." style="width:100%;padding:8px 12px 8px 36px;background:#111c2d;border:1px solid rgba(83,68,52,0.5);border-radius:8px;color:#d8e3fb;font-family:'Work Sans';font-size:14px;outline:none;transition:border 0.2s;"
+                            onfocus="this.style.borderColor='#ffc174'" onblur="this.style.borderColor='rgba(83,68,52,0.5)'" />
+                    </div>
+
+                    <!-- Filter chips -->
+                    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+                        <button class="filter-chip chip-active" data-type="all" style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono';font-size:11px;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;">
+            <span class="material-symbols-outlined" style="font-size:13px;">apps</span> Show All
+          </button>
+                        <button class="filter-chip" data-type="police" style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono';font-size:11px;border:none;cursor:pointer;background:#2a3548;color:#d8c3ad;display:flex;align-items:center;gap:4px;">
+            <span class="material-symbols-outlined" style="font-size:13px;">local_police</span> Police
+          </button>
+                        <button class="filter-chip" data-type="court" style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono';font-size:11px;border:none;cursor:pointer;background:#2a3548;color:#d8c3ad;display:flex;align-items:center;gap:4px;">
+            <span class="material-symbols-outlined" style="font-size:13px;">gavel</span> Courts
+          </button>
+                        <button class="filter-chip" data-type="aid" style="padding:4px 12px;border-radius:999px;font-family:'JetBrains Mono';font-size:11px;border:none;cursor:pointer;background:#2a3548;color:#d8c3ad;display:flex;align-items:center;gap:4px;">
+            <span class="material-symbols-outlined" style="font-size:13px;">assured_workload</span> Legal Aid
+          </button>
+                    </div>
+                </div>
+
+                <!-- Cards list -->
+                <div class="custom-scrollbar" id="locations-list" style="flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;">
+
+                    <!-- Card 1 - Police -->
+                    <div class="loc-card active-card" data-type="police" data-id="0" data-name="Central District Police Precinct" data-address="124 Main St, Suite 100" data-phone="(555) 019-2834" data-dist="0.8 mi" style="background:#111c2d;border:1px solid rgba(83,68,52,0.5);border-radius:10px;padding:14px;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;">
+                        <span style="position:absolute;top:12px;right:12px;background:#1abdff;color:#004966;font-family:'JetBrains Mono';font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">0.8 MI</span>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;color:#ffc174;font-variation-settings:'FILL' 1;">local_police</span>
+                            <h3 style="font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:#d8e3fb;margin:0;padding-right:52px;">Central District Police Precinct</h3>
+                        </div>
+                        <p style="font-family:'Work Sans';font-size:12px;color:#d8c3ad;margin:0 0 10px 0;display:flex;align-items:center;gap:4px;">
+                            <span class="material-symbols-outlined" style="font-size:13px;">location_on</span> 124 Main St, Suite 100
+                        </p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(83,68,52,0.4);">
+                            <span style="font-family:'JetBrains Mono';font-size:12px;color:#ffc174;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">phone</span> (555) 019-2834
+                            </span>
+                            <button class="directions-btn" style="background:#f59e0b;color:#472a00;font-family:'JetBrains Mono';font-size:11px;font-weight:700;padding:5px 10px;border-radius:6px;border:none;cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">directions</span> Directions
+            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 - Court -->
+                    <div class="loc-card" data-type="court" data-id="1" data-name="County Superior Court" data-address="400 Justice Blvd" data-phone="(555) 882-1044" data-dist="1.2 mi" style="background:#111c2d;border:1px solid rgba(83,68,52,0.5);border-radius:10px;padding:14px;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;">
+                        <span style="position:absolute;top:12px;right:12px;background:#2a3548;color:#d8c3ad;font-family:'JetBrains Mono';font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">1.2 MI</span>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;color:#84f5ee;font-variation-settings:'FILL' 1;">gavel</span>
+                            <h3 style="font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:#d8e3fb;margin:0;padding-right:52px;">County Superior Court</h3>
+                        </div>
+                        <p style="font-family:'Work Sans';font-size:12px;color:#d8c3ad;margin:0 0 10px 0;display:flex;align-items:center;gap:4px;">
+                            <span class="material-symbols-outlined" style="font-size:13px;">location_on</span> 400 Justice Blvd
+                        </p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(83,68,52,0.4);">
+                            <span style="font-family:'JetBrains Mono';font-size:12px;color:#ffc174;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">phone</span> (555) 882-1044
+                            </span>
+                            <button class="directions-btn" style="background:transparent;color:#d8c3ad;font-family:'JetBrains Mono';font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;border:1px solid rgba(160,142,122,0.5);cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">directions</span> Directions
+            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 - Legal Aid -->
+                    <div class="loc-card" data-type="aid" data-id="2" data-name="Downtown Legal Aid Clinic" data-address="890 Civic Center Dr." data-phone="(555) 344-9901" data-dist="2.5 mi" style="background:#111c2d;border:1px solid rgba(83,68,52,0.5);border-radius:10px;padding:14px;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;">
+                        <span style="position:absolute;top:12px;right:12px;background:#2a3548;color:#d8c3ad;font-family:'JetBrains Mono';font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">2.5 MI</span>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;color:#8fd5ff;font-variation-settings:'FILL' 1;">assured_workload</span>
+                            <h3 style="font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:#d8e3fb;margin:0;padding-right:52px;">Downtown Legal Aid Clinic</h3>
+                        </div>
+                        <p style="font-family:'Work Sans';font-size:12px;color:#d8c3ad;margin:0 0 10px 0;display:flex;align-items:center;gap:4px;">
+                            <span class="material-symbols-outlined" style="font-size:13px;">location_on</span> 890 Civic Center Dr.
+                        </p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(83,68,52,0.4);">
+                            <span style="font-family:'JetBrains Mono';font-size:12px;color:#ffc174;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">phone</span> (555) 344-9901
+                            </span>
+                            <button class="directions-btn" style="background:transparent;color:#d8c3ad;font-family:'JetBrains Mono';font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;border:1px solid rgba(160,142,122,0.5);cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">directions</span> Directions
+            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 - Court -->
+                    <div class="loc-card" data-type="court" data-id="3" data-name="Family Law Court Annex" data-address="22 Maple Court, Floor 3" data-phone="(555) 210-7731" data-dist="3.1 mi" style="background:#111c2d;border:1px solid rgba(83,68,52,0.5);border-radius:10px;padding:14px;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;">
+                        <span style="position:absolute;top:12px;right:12px;background:#2a3548;color:#d8c3ad;font-family:'JetBrains Mono';font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">3.1 MI</span>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;color:#84f5ee;font-variation-settings:'FILL' 1;">gavel</span>
+                            <h3 style="font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:#d8e3fb;margin:0;padding-right:52px;">Family Law Court Annex</h3>
+                        </div>
+                        <p style="font-family:'Work Sans';font-size:12px;color:#d8c3ad;margin:0 0 10px 0;display:flex;align-items:center;gap:4px;">
+                            <span class="material-symbols-outlined" style="font-size:13px;">location_on</span> 22 Maple Court, Floor 3
+                        </p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(83,68,52,0.4);">
+                            <span style="font-family:'JetBrains Mono';font-size:12px;color:#ffc174;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">phone</span> (555) 210-7731
+                            </span>
+                            <button class="directions-btn" style="background:transparent;color:#d8c3ad;font-family:'JetBrains Mono';font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;border:1px solid rgba(160,142,122,0.5);cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">directions</span> Directions
+            </button>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 - Aid -->
+                    <div class="loc-card" data-type="aid" data-id="4" data-name="Pro Bono Legal Network" data-address="5 Freedom Square, Ste 12" data-phone="(555) 678-4400" data-dist="4.0 mi" style="background:#111c2d;border:1px solid rgba(83,68,52,0.5);border-radius:10px;padding:14px;cursor:pointer;transition:border-color 0.2s,background 0.2s;position:relative;">
+                        <span style="position:absolute;top:12px;right:12px;background:#2a3548;color:#d8c3ad;font-family:'JetBrains Mono';font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;">4.0 MI</span>
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+                            <span class="material-symbols-outlined" style="font-size:18px;color:#8fd5ff;font-variation-settings:'FILL' 1;">assured_workload</span>
+                            <h3 style="font-family:'JetBrains Mono';font-size:13px;font-weight:700;color:#d8e3fb;margin:0;padding-right:52px;">Pro Bono Legal Network</h3>
+                        </div>
+                        <p style="font-family:'Work Sans';font-size:12px;color:#d8c3ad;margin:0 0 10px 0;display:flex;align-items:center;gap:4px;">
+                            <span class="material-symbols-outlined" style="font-size:13px;">location_on</span> 5 Freedom Square, Ste 12
+                        </p>
+                        <div style="display:flex;align-items:center;justify-content:space-between;padding-top:10px;border-top:1px solid rgba(83,68,52,0.4);">
+                            <span style="font-family:'JetBrains Mono';font-size:12px;color:#ffc174;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">phone</span> (555) 678-4400
+                            </span>
+                            <button class="directions-btn" style="background:transparent;color:#d8c3ad;font-family:'JetBrains Mono';font-size:11px;font-weight:600;padding:5px 10px;border-radius:6px;border:1px solid rgba(160,142,122,0.5);cursor:pointer;display:flex;align-items:center;gap:4px;">
+              <span class="material-symbols-outlined" style="font-size:13px;">directions</span> Directions
+            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- No results -->
+                <div id="no-results" style="display:none;padding:20px;text-align:center;">
+                    <span class="material-symbols-outlined" style="font-size:36px;color:#534434;">search_off</span>
+                    <p style="font-family:'JetBrains Mono';font-size:12px;color:#a08e7a;margin:8px 0 0 0;">No locations match your search.</p>
+                </div>
+            </div>
+
+            <!-- MAP PANEL -->
+            <div class="map-panel">
+                <div id="map"></div>
+
+                <!-- Custom map controls -->
+                <div class="map-controls">
+                    <button class="map-ctrl-btn" id="zoom-in" title="Zoom In">add</button>
+                    <button class="map-ctrl-btn" id="zoom-out" title="Zoom Out">remove</button>
+                    <button class="map-ctrl-btn gps" id="gps-btn" title="My Location">my_location</button>
+                </div>
+            </div>
+
+        </div>
+        <!-- /content-shell -->
+    </div>
+    <!-- /layout-shell -->
+
+    <!-- ── DIRECTIONS MODAL ── -->
+    <div id="directions-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.75);z-index:200;align-items:center;justify-content:center;">
+        <div style="background:#152031;border:1px solid rgba(83,68,52,0.6);border-radius:12px;padding:24px;max-width:380px;width:90%;position:relative;box-shadow:0 20px 60px rgba(0,0,0,0.6);">
+            <button id="dir-modal-close" style="position:absolute;top:12px;right:12px;background:none;border:none;color:#d8c3ad;cursor:pointer;font-family:'Material Symbols Outlined';font-size:22px;">close</button>
+            <h3 style="font-family:Domine;font-size:20px;font-weight:700;color:#ffc174;margin:0 0 4px 0;">Route Directions</h3>
+            <p id="dir-destination" style="font-family:'JetBrains Mono';font-size:11px;color:#a08e7a;margin:0 0 16px 0;"></p>
+
+            <div class="custom-scrollbar" style="background:#040e1f;border:1px solid rgba(83,68,52,0.4);border-radius:8px;padding:12px;max-height:180px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;">
+                <div style="display:flex;gap:8px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid rgba(83,68,52,0.3);">
+                    <span class="material-symbols-outlined" style="font-size:16px;color:#66d8d2;margin-top:2px;">navigation</span>
+                    <div>
+                        <p style="font-family:'Work Sans';font-size:13px;font-weight:600;color:#d8e3fb;margin:0;">Head north on Civic Plaza Rd</p>
+                        <p style="font-family:'Work Sans';font-size:11px;color:#a08e7a;margin:2px 0 0 0;">0.3 miles</p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-start;padding-bottom:10px;border-bottom:1px solid rgba(83,68,52,0.3);">
+                    <span class="material-symbols-outlined" style="font-size:16px;color:#66d8d2;margin-top:2px;">turn_right</span>
+                    <div>
+                        <p style="font-family:'Work Sans';font-size:13px;font-weight:600;color:#d8e3fb;margin:0;">Turn right onto Justice Blvd</p>
+                        <p style="font-family:'Work Sans';font-size:11px;color:#a08e7a;margin:2px 0 0 0;">0.4 miles</p>
+                    </div>
+                </div>
+                <div style="display:flex;gap:8px;align-items:flex-start;">
+                    <span class="material-symbols-outlined" style="font-size:16px;color:#ffc174;margin-top:2px;">location_on</span>
+                    <div>
+                        <p style="font-family:'Work Sans';font-size:13px;font-weight:600;color:#d8e3fb;margin:0;">Destination on the right</p>
+                        <p style="font-family:'Work Sans';font-size:11px;color:#a08e7a;margin:2px 0 0 0;">0.1 miles · Arrival in ~4 min</p>
+                    </div>
+                </div>
+            </div>
+
+            <button id="dir-open-maps" style="width:100%;background:#ffc174;color:#472a00;font-family:'JetBrains Mono';font-size:13px;font-weight:700;padding:11px;border-radius:8px;border:none;cursor:pointer;margin-top:14px;display:flex;align-items:center;justify-content:center;gap:6px;">
+      <span class="material-symbols-outlined" style="font-size:16px;">open_in_new</span> Open in Google Maps
+    </button>
+        </div>
+    </div>
+
+    <script>
+        // ── Location data (lat/lng near Nagpur, India for demo) ──
+        const LOCATIONS = [{
+            id: 0,
+            type: 'police',
+            name: 'Central District Police Precinct',
+            address: '124 Main St, Suite 100',
+            phone: '(555) 019-2834',
+            dist: '0.8 mi',
+            lat: 21.1458,
+            lng: 79.0882,
+            icon: 'local_police',
+            color: 'police'
+        }, {
+            id: 1,
+            type: 'court',
+            name: 'County Superior Court',
+            address: '400 Justice Blvd',
+            phone: '(555) 882-1044',
+            dist: '1.2 mi',
+            lat: 21.1502,
+            lng: 79.0942,
+            icon: 'gavel',
+            color: 'court'
+        }, {
+            id: 2,
+            type: 'aid',
+            name: 'Downtown Legal Aid Clinic',
+            address: '890 Civic Center Dr.',
+            phone: '(555) 344-9901',
+            dist: '2.5 mi',
+            lat: 21.1390,
+            lng: 79.0810,
+            icon: 'assured_workload',
+            color: 'aid'
+        }, {
+            id: 3,
+            type: 'court',
+            name: 'Family Law Court Annex',
+            address: '22 Maple Court, Floor 3',
+            phone: '(555) 210-7731',
+            dist: '3.1 mi',
+            lat: 21.1550,
+            lng: 79.0780,
+            icon: 'gavel',
+            color: 'court'
+        }, {
+            id: 4,
+            type: 'aid',
+            name: 'Pro Bono Legal Network',
+            address: '5 Freedom Square, Ste 12',
+            phone: '(555) 678-4400',
+            dist: '4.0 mi',
+            lat: 21.1320,
+            lng: 79.1020,
+            icon: 'assured_workload',
+            color: 'aid'
+        }, ];
+
+        // ── Init Leaflet map ──
+        const map = L.map('map', {
+            center: [21.1458, 79.0882],
+            zoom: 14,
+            zoomControl: false,
+            attributionControl: true
+        });
+
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
+            maxZoom: 19
+        }).addTo(map);
+
+        // ── Create custom markers ──
+        const markers = {};
+        LOCATIONS.forEach(loc => {
+            const el = document.createElement('div');
+            el.className = `custom-marker ${loc.color}`;
+            el.innerHTML = loc.icon;
+            el.title = loc.name;
+
+            const marker = L.marker([loc.lat, loc.lng], {
+                icon: L.divIcon({
+                    html: el.outerHTML,
+                    className: '',
+                    iconSize: [40, 40],
+                    iconAnchor: [20, 20],
+                    popupAnchor: [0, -22]
+                })
+            });
+
+            marker.bindPopup(`
+    <div style="font-family:'Work Sans',sans-serif;min-width:180px;">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:700;color:#ffc174;margin-bottom:4px;">${loc.name}</div>
+      <div style="font-size:12px;color:#d8c3ad;margin-bottom:6px;">📍 ${loc.address}</div>
+      <div style="font-size:12px;color:#d8c3ad;margin-bottom:8px;">📞 ${loc.phone}</div>
+      <button onclick="openDirections(${loc.id})" style="background:#ffc174;color:#472a00;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;padding:5px 12px;border-radius:6px;border:none;cursor:pointer;width:100%;">Get Directions</button>
+    </div>
+  `);
+
+            marker.addTo(map);
+            markers[loc.id] = marker;
+
+            // Click marker → highlight card
+            marker.on('click', () => {
+                highlightCard(loc.id);
+                scrollToCard(loc.id);
+            });
+        });
+
+        // ── Card interaction ──
+        const cards = document.querySelectorAll('.loc-card');
+
+        cards.forEach(card => {
+            card.addEventListener('click', e => {
+                if (e.target.closest('.directions-btn')) return;
+                const id = parseInt(card.getAttribute('data-id'));
+                highlightCard(id);
+                const loc = LOCATIONS[id];
+                map.flyTo([loc.lat, loc.lng], 16, {
+                    duration: 0.8
+                });
+                markers[id].openPopup();
+            });
+        });
+
+        function highlightCard(id) {
+            cards.forEach(c => {
+                c.classList.remove('active-card');
+                c.style.borderColor = 'rgba(83,68,52,0.5)';
+                c.style.background = '#111c2d';
+                c.style.boxShadow = 'none';
+            });
+            const active = document.querySelector(`.loc-card[data-id="${id}"]`);
+            if (active) {
+                active.classList.add('active-card');
+            }
+        }
+
+        function scrollToCard(id) {
+            const card = document.querySelector(`.loc-card[data-id="${id}"]`);
+            if (card) card.scrollIntoView({
+                behavior: 'smooth',
+                block: 'nearest'
+            });
+        }
+
+        // ── Filter chips ──
+        const chips = document.querySelectorAll('.filter-chip');
+        chips.forEach(chip => {
+            chip.addEventListener('click', () => {
+                chips.forEach(c => {
+                    c.classList.remove('chip-active');
+                    c.style.background = '#2a3548';
+                    c.style.color = '#d8c3ad';
+                    c.style.fontWeight = '500';
+                });
+                chip.classList.add('chip-active');
+                chip.style.background = '#1abdff';
+                chip.style.color = '#004966';
+                chip.style.fontWeight = '700';
+
+                const type = chip.getAttribute('data-type');
+                let vis = 0;
+                cards.forEach(card => {
+                    const show = type === 'all' || card.getAttribute('data-type') === type;
+                    card.style.display = show ? '' : 'none';
+                    if (show) vis++;
+                });
+                document.getElementById('no-results').style.display = vis === 0 ? 'block' : 'none';
+
+                // Show/hide markers
+                LOCATIONS.forEach(loc => {
+                    const m = markers[loc.id];
+                    if (type === 'all' || loc.type === type) {
+                        if (!map.hasLayer(m)) map.addLayer(m);
+                    } else {
+                        if (map.hasLayer(m)) map.removeLayer(m);
+                    }
+                });
+            });
+        });
+
+        // ── Search ──
+        document.getElementById('search-input').addEventListener('input', function() {
+            const q = this.value.toLowerCase().trim();
+            let vis = 0;
+            cards.forEach(card => {
+                const name = card.getAttribute('data-name').toLowerCase();
+                const addr = card.getAttribute('data-address').toLowerCase();
+                const type = card.getAttribute('data-type').toLowerCase();
+                const show = name.includes(q) || addr.includes(q) || type.includes(q);
+                card.style.display = show ? '' : 'none';
+                if (show) vis++;
+            });
+            document.getElementById('no-results').style.display = vis === 0 ? 'block' : 'none';
+        });
+
+        // ── Map controls ──
+        document.getElementById('zoom-in').addEventListener('click', () => map.zoomIn());
+        document.getElementById('zoom-out').addEventListener('click', () => map.zoomOut());
+
+        document.getElementById('gps-btn').addEventListener('click', () => {
+            if (!navigator.geolocation) {
+                showToast('Geolocation not supported by your browser.');
+                return;
+            }
+            showToast('Locating you…');
+            navigator.geolocation.getCurrentPosition(pos => {
+                const {
+                    latitude: lat,
+                    longitude: lng
+                } = pos.coords;
+                map.flyTo([lat, lng], 15, {
+                    duration: 1
+                });
+                L.circleMarker([lat, lng], {
+                    radius: 10,
+                    fillColor: '#ffc174',
+                    color: '#472a00',
+                    weight: 2,
+                    opacity: 1,
+                    fillOpacity: 0.85
+                }).addTo(map).bindPopup('<b style="color:#ffc174">You are here</b>').openPopup();
+                showToast('Location found! Showing nearby offices.');
+            }, () => {
+                showToast('Could not get location. Please enable GPS.');
+            });
+        });
+
+        // ── Directions modal ──
+        let currentDirId = 0;
+
+        function openDirections(id) {
+            currentDirId = id;
+            const loc = LOCATIONS[id];
+            document.getElementById('dir-destination').textContent = `To: ${loc.name} · ${loc.address}`;
+            const modal = document.getElementById('directions-modal');
+            modal.style.display = 'flex';
+            map.closePopup();
+        }
+
+        document.querySelectorAll('.directions-btn').forEach(btn => {
+            btn.addEventListener('click', e => {
+                e.stopPropagation();
+                const id = parseInt(btn.closest('.loc-card').getAttribute('data-id'));
+                openDirections(id);
+            });
+        });
+
+        document.getElementById('dir-modal-close').addEventListener('click', () => {
+            document.getElementById('directions-modal').style.display = 'none';
+        });
+
+        document.getElementById('directions-modal').addEventListener('click', e => {
+            if (e.target === document.getElementById('directions-modal')) {
+                document.getElementById('directions-modal').style.display = 'none';
+            }
+        });
+
+        document.getElementById('dir-open-maps').addEventListener('click', () => {
+            const loc = LOCATIONS[currentDirId];
+            const url = `https://www.google.com/maps/dir/?api=1&destination=${loc.lat},${loc.lng}&travelmode=driving`;
+            window.open(url, '_blank');
+        });
+
+        // ── Mobile drawer ──
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            document.getElementById('mobile-drawer').style.display = 'block';
+        });
+        document.getElementById('mobile-drawer-close').addEventListener('click', () => {
+            document.getElementById('mobile-drawer').style.display = 'none';
+        });
+        document.getElementById('mobile-drawer').addEventListener('click', e => {
+            if (e.target === document.getElementById('mobile-drawer'))
+                document.getElementById('mobile-drawer').style.display = 'none';
+        });
+
+        // ── Toast ──
+        function showToast(msg) {
+            const t = document.createElement('div');
+            t.className = 'toast';
+            t.textContent = msg;
+            document.body.appendChild(t);
+            setTimeout(() => {
+                t.style.opacity = '0';
+                setTimeout(() => t.remove(), 300);
+            }, 2500);
+        }
+
+        // Fix map render after DOM settles
+        setTimeout(() => map.invalidateSize(), 200);
+    </script>
+</body>
+
+</html>

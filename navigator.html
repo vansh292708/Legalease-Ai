@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Legal Process Navigator - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=Work+Sans:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#152031",
+                    "on-primary": "#472a00",
+                    "on-secondary-container": "#00302e",
+                    "on-tertiary-fixed": "#001e2d",
+                    "primary-fixed": "#ffddb8",
+                    "surface-container-highest": "#2a3548",
+                    "inverse-surface": "#d8e3fb",
+                    "secondary-fixed-dim": "#66d8d2",
+                    "outline-variant": "#534434",
+                    "on-surface-variant": "#d8c3ad",
+                    "error-container": "#93000a",
+                    "primary-container": "#f59e0b",
+                    "on-tertiary-fixed-variant": "#004c6a",
+                    "primary-fixed-dim": "#ffb95f",
+                    "surface-dim": "#081425",
+                    "on-background": "#d8e3fb",
+                    "secondary-container": "#1ca19b",
+                    "surface-container-lowest": "#040e1f",
+                    "on-secondary-fixed": "#00201e",
+                    "on-tertiary": "#00344a",
+                    "inverse-on-surface": "#263143",
+                    "secondary": "#66d8d2",
+                    "surface-container-low": "#111c2d",
+                    "surface-container-high": "#1f2a3c",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#84f5ee",
+                    "inverse-primary": "#855300",
+                    "on-surface": "#d8e3fb",
+                    "tertiary-fixed-dim": "#7fd0ff",
+                    "surface-variant": "#2a3548",
+                    "primary": "#ffc174",
+                    "on-primary-fixed": "#2a1700",
+                    "surface": "#081425",
+                    "on-secondary-fixed-variant": "#00504d",
+                    "on-primary-fixed-variant": "#653e00",
+                    "tertiary": "#8fd5ff",
+                    "on-tertiary-container": "#004966",
+                    "on-error": "#690005",
+                    "on-primary-container": "#613b00",
+                    "surface-tint": "#ffb95f",
+                    "outline": "#a08e7a",
+                    "tertiary-fixed": "#c5e7ff",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#003735",
+                    "background": "#081425",
+                    "surface-bright": "#2f3a4c",
+                    "tertiary-container": "#1abdff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "container-max": "1280px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Domine"],
+                    "display-lg": ["Domine"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Domine"],
+                    "headline-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        body { background-color: #081425; }
+        .glass-panel {
+            background: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 24px -2px rgba(0, 0, 0, 0.2);
+        }
+        
+        .active-tab {
+            background-color: #152031;
+            color: #d8e3fb;
+            border-bottom: 2px solid #ffc174;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body class="text-on-surface font-body-md bg-background antialiased min-h-screen flex flex-col">
+
+<!-- Top Navigation Bar -->
+<header class="bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm max-w-container-max mx-auto shrink-0">
+    <div class="flex items-center gap-md">
+        <a href="index.html" class="font-headline-lg font-bold text-primary">LegalEase AI</a>
+    </div>
+    <nav class="hidden md:flex gap-lg">
+        <a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low/50 transition-colors font-body-md px-sm py-xs rounded" href="assistant.html">Assistant</a>
+        <a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low/50 transition-colors font-body-md px-sm py-xs rounded" href="analyzer.html">Analyzer</a>
+        <a class="text-primary border-b-2 border-primary pb-1 font-bold font-body-md px-sm py-xs hover:bg-surface-container-low/50 transition-colors opacity-80 duration-200" href="navigator.html">Navigator</a>
+        <a class="text-on-surface-variant hover:text-primary hover:bg-surface-container-low/50 transition-colors font-body-md px-sm py-xs rounded" href="rights.html">Rights Dashboard</a>
+    </nav>
+    <div class="flex items-center gap-sm">
+        <a href="dashboard.html" class="text-xs bg-surface-container-high hover:bg-primary hover:text-on-primary text-on-surface-variant font-label-md px-3 py-1.5 rounded transition-all">My Dashboard</a>
+        <button class="md:hidden text-on-surface-variant p-sm" id="mobile-menu-toggle">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col" id="mobile-drawer">
+    <div class="w-64 h-full bg-surface-container border-r border-outline-variant p-md flex flex-col space-y-md">
+        <div class="flex justify-between items-center px-sm">
+            <span class="font-headline-md font-bold text-primary">LegalEase AI</span>
+            <button class="text-on-surface-variant" id="mobile-drawer-close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-2 mt-lg">
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="assistant.html">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span>Assistant</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="analyzer.html">
+                <span class="material-symbols-outlined">analytics</span>
+                <span>Analyzer</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md" href="navigator.html">
+                <span class="material-symbols-outlined">route</span>
+                <span>Navigator</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="rights.html">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span>Library</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="dashboard.html">
+                <span class="material-symbols-outlined">history</span>
+                <span>Dashboard</span>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content Area -->
+<main class="flex-grow max-w-container-max mx-auto w-full px-4 md:px-xl py-xl flex flex-col gap-xl">
+    <!-- Header Section -->
+    <section class="flex flex-col gap-sm text-center md:text-left">
+        <h1 class="font-display-lg text-primary tracking-tight">Process Navigator</h1>
+        <p class="font-body-lg text-on-surface-variant max-w-3xl">Interactive, step-by-step guidance for complex legal procedures. Select a category below to view the standardized workflow, required documentation, and estimated timelines.</p>
+    </section>
+    
+    <!-- Navigation Tabs for Process Types -->
+    <div class="flex flex-wrap gap-sm justify-center md:justify-start border-b border-outline-variant pb-sm" id="navigator-tabs">
+        <button class="nav-tab px-lg py-sm rounded-t-lg font-label-md active-tab" data-target="fir">FIR Registration</button>
+        <button class="nav-tab px-lg py-sm rounded-t-lg hover:bg-surface-container-low text-on-surface-variant font-label-md transition-colors" data-target="consumer">Consumer Court</button>
+        <button class="nav-tab px-lg py-sm rounded-t-lg hover:bg-surface-container-low text-on-surface-variant font-label-md transition-colors" data-target="marriage">Marriage Registration</button>
+        <button class="nav-tab px-lg py-sm rounded-t-lg hover:bg-surface-container-low text-on-surface-variant font-label-md transition-colors" data-target="property">Property Transfer</button>
+    </div>
+    
+    <!-- Layout Grid for Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl items-start">
+        
+        <!-- Left Column: Process Tracker -->
+        <div class="lg:col-span-8 flex flex-col gap-lg">
+            <!-- Active Process Header Card -->
+            <div class="glass-panel rounded-xl p-lg flex flex-col gap-md">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h2 class="font-headline-md text-primary mb-xs" id="process-title">First Information Report (FIR) Registration</h2>
+                        <p class="font-body-md text-on-surface-variant" id="process-desc">Standard procedure for reporting a cognizable offense to the police.</p>
+                    </div>
+                    <span class="bg-secondary-fixed text-on-secondary-fixed-variant px-sm py-xs rounded font-label-md flex items-center gap-xs whitespace-nowrap" id="process-duration">
+                        <span class="material-symbols-outlined text-sm">schedule</span> 1-2 Days
+                    </span>
+                </div>
+            </div>
+            
+            <!-- Vertical Step Tracker -->
+            <div class="glass-panel rounded-xl p-xl relative">
+                <!-- Progress Line (Background) -->
+                <div class="absolute left-xl top-xl bottom-xl w-[2px] bg-surface-container-high ml-[15px]"></div>
+                
+                <div class="flex flex-col gap-xl relative z-10" id="steps-container">
+                    <!-- Steps will load dynamically -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- Right Column: Contextual Widgets -->
+        <div class="lg:col-span-4 flex flex-col gap-lg">
+            <!-- Required Documents Checklist Widget -->
+            <div class="glass-panel rounded-xl p-lg">
+                <div class="flex items-center justify-between border-b border-outline-variant/30 pb-sm mb-md">
+                    <div class="flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-primary">description</span>
+                        <h3 class="font-headline-md text-primary">Required Documents</h3>
+                    </div>
+                    <!-- Document check progress percentage -->
+                    <span class="bg-surface-container-highest px-2 py-0.5 rounded font-label-sm text-xs font-bold text-primary" id="doc-progress-percent">0%</span>
+                </div>
+                
+                <!-- Progress indicator bar -->
+                <div class="w-full bg-surface-variant rounded-full h-1.5 mb-md overflow-hidden">
+                    <div class="bg-primary h-1.5 rounded-full transition-all duration-300" id="doc-progress-bar" style="width: 0%"></div>
+                </div>
+                
+                <ul class="space-y-sm" id="documents-checklist">
+                    <!-- Documents checkboxes load dynamically -->
+                </ul>
+            </div>
+            
+            <!-- Quick Facts Widget -->
+            <div class="glass-panel rounded-xl p-lg">
+                <div class="flex items-center gap-sm border-b border-outline-variant/30 pb-sm mb-md">
+                    <span class="material-symbols-outlined text-secondary-container">info</span>
+                    <h3 class="font-headline-md text-on-surface">Quick Facts</h3>
+                </div>
+                <div class="space-y-md">
+                    <div>
+                        <span class="font-label-md text-outline block mb-xs uppercase tracking-wider">Estimated Fee</span>
+                        <span class="font-headline-md text-on-surface block" id="fact-fee">Free</span>
+                        <span class="font-label-sm text-on-surface-variant" id="fact-fee-sub">FIR registration is a public service. No fees are required.</span>
+                    </div>
+                    <div>
+                        <span class="font-label-md text-outline block mb-xs uppercase tracking-wider">Alternative Route</span>
+                        <span class="font-body-md text-on-surface block" id="fact-alt">Zero FIR</span>
+                        <span class="font-label-sm text-on-surface-variant" id="fact-alt-sub">Can be filed at any police station regardless of jurisdiction limits.</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Draft Support Promo -->
+            <div class="rounded-xl overflow-hidden shadow-sm relative h-48 border border-outline-variant/30">
+                <div class="bg-cover bg-center w-full h-full absolute inset-0" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCI-V7ZFXZjteDrvaLZmrtV6NbKL0YRUjgPggj6wqWB2CxMp9o4E5p4Q74AiaOLboC2NZsL1kOIr9kta2HTG6L5JqrUWaib-y4yQp6VFH9dlZXOcN4UNUVpS-vgQ_tUx8rUaPexsjT5Nt9nQ62pmdC81xudCG0e8n9nOobOuOinU4vCjKmzzvZL8ffPfonkm6-RpAGkB1yZF0R_yUyfZdx0x3u696BvekSMfIZ9nrLPnwDaGG3YEhFhc8Y8I4S9Cs7aOOJ2Hy2Tn9O0')"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 to-black/35 flex flex-col justify-end p-md">
+                    <span class="font-label-md text-white font-bold text-sm">Need Help Drafting?</span>
+                    <span class="font-label-sm text-white/80 text-xs mt-0.5">Use our AI Assistant for document reviews or template complaints.</span>
+                    <a href="assistant.html" class="mt-2 text-xs text-primary font-bold hover:underline flex items-center gap-xs">Open Assistant <span class="material-symbols-outlined text-xs">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-surface-container-lowest border-t border-outline-variant w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md mt-2xl shrink-0">
+    <span class="font-headline-md font-black text-on-surface">LegalEase AI</span>
+    <span class="font-label-sm text-on-surface-variant">© 2026 LegalEase AI. Professional Legal Intelligence.</span>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Mobile Sidebar toggles
+        const mobileToggle = document.getElementById('mobile-menu-toggle');
+        const mobileClose = document.getElementById('mobile-drawer-close');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+        if (mobileToggle && mobileDrawer && mobileClose) {
+            mobileToggle.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+            mobileClose.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+            mobileDrawer.addEventListener('click', (e) => {
+                if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden');
+            });
+        }
+
+        // Data for different legal processes
+        const processData = {
+            fir: {
+                title: "First Information Report (FIR) Registration",
+                desc: "Standard procedure for reporting a cognizable offense to the police.",
+                duration: "1-2 Days",
+                fee: "Free",
+                feeSub: "FIR registration is a public service. No fees are required.",
+                alt: "Zero FIR",
+                altSub: "Can be filed at any police station regardless of jurisdiction limits.",
+                documents: [
+                    "Valid ID Proof (Aadhar/PAN/Passport)",
+                    "Written Complaint Draft",
+                    "Supporting Evidence (Photos, medical reports if applicable)"
+                ],
+                steps: [
+                    {
+                        title: "1. Incident Documentation",
+                        desc: "Draft a formal written complaint detailing the incident. Ensure all critical facts (time, place, sequence of events) are clearly stated without emotional language.",
+                        suggestion: "Use the 'Analyzer' tool to review your drafted complaint for missing legal elements before submission.",
+                        icon: "check"
+                    },
+                    {
+                        title: "2. Visit Police Station",
+                        desc: "Proceed to the police station having jurisdiction over the area where the incident occurred. Present the written complaint to the Duty Officer.",
+                        button: "Find Nearest Station",
+                        buttonLink: "locator.html",
+                        icon: "dot"
+                    },
+                    {
+                        title: "3. FIR Registration & Copy",
+                        desc: "The officer records the FIR based on your complaint. You must sign the register. **Crucial:** Always demand a free copy of the registered FIR immediately.",
+                        icon: "pending"
+                    },
+                    {
+                        title: "4. Follow-up / Investigation",
+                        desc: "The police begin their investigation. You may be called for further statements or to identify evidence/suspects.",
+                        icon: "pending"
+                    }
+                ]
+            },
+            consumer: {
+                title: "Consumer Forum Redressal filing",
+                desc: "Legal process to sue vendors for defective products or deficient services.",
+                duration: "3-6 Months",
+                fee: "$10 - $100 (Variable)",
+                feeSub: "Filing fee depends on the total claim value; low claim sizes pay minimal fees.",
+                alt: "Online Mediation",
+                altSub: "Submit dispute on state e-mediation portals to resolve without hearings.",
+                documents: [
+                    "Purchase Invoice or Bill receipt",
+                    "Pre-Notice copy sent to vendor",
+                    "Vendor's reply (if any)",
+                    "Photographic proof of defect"
+                ],
+                steps: [
+                    {
+                        title: "1. Serve Legal Notice",
+                        desc: "Send a formal notice in writing to the service provider, detailing the defect and demanding replacement/refund within 15 days.",
+                        icon: "check"
+                    },
+                    {
+                        title: "2. Draft Consumer Case Complaint",
+                        desc: "If the vendor ignores your notice, draft a formal consumer court petition outlining details of product purchase, defect, notice, and requested compensation.",
+                        suggestion: "Attach your purchase bills and pre-notice receipts as Annexures.",
+                        icon: "dot"
+                    },
+                    {
+                        title: "3. File in District Commission",
+                        desc: "Submit your complaint along with required court fee at the District Consumer Commission having jurisdiction.",
+                        icon: "pending"
+                    },
+                    {
+                        title: "4. Court Hearings",
+                        desc: "Attend arguments before the Commission. Complainants can argue their own cases without a lawyer.",
+                        icon: "pending"
+                    }
+                ]
+            },
+            marriage: {
+                title: "Marriage Registration Certificate",
+                desc: "Procedural framework to obtain a legally binding marriage certificate.",
+                duration: "15-30 Days",
+                fee: "$2 - $10",
+                feeSub: "Registration fees vary depending on Hindu Marriage Act vs Special Marriage Act.",
+                alt: "Tatkal Registration",
+                altSub: "Express registration available in selected municipal offices within 24 hours.",
+                documents: [
+                    "Proof of age (Birth certificate/ID)",
+                    "Address proofs of Bride and Groom",
+                    "Wedding invitation card/temple receipt",
+                    "Three witnesses with ID proofs",
+                    "Affidavit stating date & place of marriage"
+                ],
+                steps: [
+                    {
+                        title: "1. Document Gathering & Affidavits",
+                        desc: "Get age and address affidavits notarized. Keep passport-size wedding photographs ready.",
+                        icon: "check"
+                    },
+                    {
+                        title: "2. Apply Online/Offline",
+                        desc: "Submit the registration application on the local state municipality portal or directly at the Sub-Registrar Office.",
+                        icon: "dot"
+                    },
+                    {
+                        title: "3. Visit Sub-Registrar Office",
+                        desc: "Bride, Groom, and the 3 witnesses must physically present themselves on the scheduled date before the Sub-Registrar.",
+                        button: "Find Sub-Registrar",
+                        buttonLink: "locator.html",
+                        icon: "pending"
+                    },
+                    {
+                        title: "4. Issue of Certificate",
+                        desc: "Once verified, the Sub-Registrar signs and issues the Marriage Registration Certificate, usually within 7 working days.",
+                        icon: "pending"
+                    }
+                ]
+            },
+            property: {
+                title: "Property Deeds Transfer Registration",
+                desc: "Legal procedure to register property title transfers (sale/gift deeds).",
+                duration: "7-15 Days",
+                fee: "5-8% Stamp Duty",
+                feeSub: "Stamp duty fee and registrar charges are calculated based on property circle rates.",
+                alt: "Gift Deed Registry",
+                altSub: "Gifting property to close relatives attracts lower stamp duty rates in most regions.",
+                documents: [
+                    "Original Title Deed",
+                    "Draft Sale Deed / Transfer Deed",
+                    "Property Tax Receipts (Latest)",
+                    "No-Objection Certificate (NOC) from Society",
+                    "PAN Cards of Buyer and Seller"
+                ],
+                steps: [
+                    {
+                        title: "1. Valuation and Stamp Paper Purchase",
+                        desc: "Calculate stamp duty based on property market value or government circle rate. Purchase e-stamp papers.",
+                        icon: "check"
+                    },
+                    {
+                        title: "2. Deed Drafting",
+                        desc: "Draft the property transfer deed detailing boundaries, transaction price, and title clarity.",
+                        suggestion: "Have a legal counsel verify the title search record of the past 30 years.",
+                        icon: "dot"
+                    },
+                    {
+                        title: "3. Sub-Registrar Appointment",
+                        desc: "Book a slot for physical deed registration at the Sub-Registrar's office. Buyer, Seller, and 2 witnesses must attend.",
+                        button: "Locate Registrar Office",
+                        buttonLink: "locator.html",
+                        icon: "pending"
+                    },
+                    {
+                        title: "4. Biometrics & Deed Execution",
+                        desc: "Complete finger scanning and photo records. The registrar signs the deed. Collect the registered deed within 5 days.",
+                        icon: "pending"
+                    }
+                ]
+            }
+        };
+
+        const stepsContainer = document.getElementById('steps-container');
+        const docList = document.getElementById('documents-checklist');
+        const progressPercent = document.getElementById('doc-progress-percent');
+        const progressBar = document.getElementById('doc-progress-bar');
+
+        const titleEl = document.getElementById('process-title');
+        const descEl = document.getElementById('process-desc');
+        const durationEl = document.getElementById('process-duration');
+        const feeEl = document.getElementById('fact-fee');
+        const feeSubEl = document.getElementById('fact-fee-sub');
+        const altEl = document.getElementById('fact-alt');
+        const altSubEl = document.getElementById('fact-alt-sub');
+
+        // Render function for selected process
+        function loadProcess(key) {
+            const data = processData[key];
+            if (!data) return;
+
+            // Header elements
+            titleEl.innerText = data.title;
+            descEl.innerText = data.desc;
+            durationEl.innerHTML = `<span class="material-symbols-outlined text-sm">schedule</span> ${data.duration}`;
+            feeEl.innerText = data.fee;
+            feeSubEl.innerText = data.feeSub;
+            altEl.innerText = data.alt;
+            altSubEl.innerText = data.altSub;
+
+            // Steps
+            stepsContainer.innerHTML = '';
+            data.steps.forEach((step, idx) => {
+                const stepDiv = document.createElement('div');
+                stepDiv.className = 'flex gap-lg items-start group';
+                
+                // Circle styling
+                let circleContent = '';
+                if (step.icon === 'check') {
+                    circleContent = `
+                        <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shrink-0 border-4 border-surface shadow-sm mt-1 z-10 relative">
+                            <span class="material-symbols-outlined text-on-primary text-[18px]">check</span>
+                        </div>
+                    `;
+                } else if (step.icon === 'dot') {
+                    circleContent = `
+                        <div class="w-8 h-8 rounded-full bg-surface border-2 border-primary flex items-center justify-center shrink-0 shadow-sm mt-1 z-10 relative">
+                            <div class="w-2.5 h-2.5 rounded-full bg-primary"></div>
+                        </div>
+                    `;
+                } else {
+                    circleContent = `
+                        <div class="w-8 h-8 rounded-full bg-surface-container-high border-2 border-outline-variant flex items-center justify-center shrink-0 mt-1 z-10 relative">
+                            <span class="font-label-md text-outline">${idx + 1}</span>
+                        </div>
+                    `;
+                }
+
+                // Suggestion/Button rendering
+                let extraHtml = '';
+                if (step.suggestion) {
+                    extraHtml = `
+                        <div class="bg-surface border-l-4 border-secondary-container p-md rounded-r-lg mt-md">
+                            <div class="flex items-center gap-sm mb-xs text-secondary-container">
+                                <span class="material-symbols-outlined text-[18px]">smart_toy</span>
+                                <span class="font-label-md font-bold">AI Assistant Suggestion</span>
+                            </div>
+                            <p class="font-body-md text-on-surface-variant text-sm">${step.suggestion}</p>
+                        </div>
+                    `;
+                } else if (step.button) {
+                    extraHtml = `
+                        <div class="flex gap-sm mt-md">
+                            <a href="${step.buttonLink}" class="bg-primary-container text-on-primary-container font-label-md px-md py-sm rounded-lg hover:bg-primary hover:text-on-primary transition-colors flex items-center gap-sm">
+                                <span class="material-symbols-outlined text-[18px]">location_on</span> ${step.button}
+                            </a>
+                        </div>
+                    `;
+                }
+
+                // Opacity style
+                const opacityClass = (step.icon === 'pending') ? 'opacity-65' : '';
+
+                stepDiv.innerHTML = `
+                    ${circleContent}
+                    <div class="flex-grow ${idx === data.steps.length - 1 ? '' : 'pb-xl border-b border-outline-variant/30'} ${opacityClass}">
+                        <h3 class="font-headline-md ${step.icon === 'dot' ? 'text-primary' : 'text-on-surface'} mb-sm">${step.title}</h3>
+                        <p class="font-body-md text-on-surface-variant">${step.desc}</p>
+                        ${extraHtml}
+                    </div>
+                `;
+                stepsContainer.appendChild(stepDiv);
+            });
+
+            // Documents checklist
+            docList.innerHTML = '';
+            data.documents.forEach((doc, idx) => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-sm';
+                li.innerHTML = `
+                    <input class="mt-1 rounded bg-surface border-outline-variant text-primary focus:ring-primary doc-checkbox" type="checkbox" id="doc-${idx}"/>
+                    <label for="doc-${idx}" class="font-body-md text-on-surface cursor-pointer select-none">${doc}</label>
+                `;
+                docList.appendChild(li);
+
+                li.querySelector('input').addEventListener('change', updateProgress);
+            });
+
+            updateProgress();
+        }
+
+        // Progress bar updates
+        function updateProgress() {
+            const checkboxes = docList.querySelectorAll('.doc-checkbox');
+            if (checkboxes.length === 0) return;
+            const checkedCount = Array.from(checkboxes).filter(c => c.checked).length;
+            const percent = Math.round((checkedCount / checkboxes.length) * 100);
+
+            progressPercent.innerText = `${percent}%`;
+            progressBar.style.width = `${percent}%`;
+        }
+
+        // Tabs click
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', () => {
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active-tab', 'text-on-surface', 'font-bold');
+                    t.classList.add('hover:bg-surface-container-low', 'text-on-surface-variant');
+                });
+                tab.classList.add('active-tab');
+                tab.classList.remove('hover:bg-surface-container-low', 'text-on-surface-variant');
+                
+                const target = tab.getAttribute('data-target');
+                loadProcess(target);
+            });
+        });
+
+        // Initialize first process
+        loadProcess('fir');
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "success": true,
+  "data": {
+    "_id": "6a382fb0b0d3dfc4db503671",
+    "name": "Vansh",
+    "email": "vansh@test.com",
+    "tier": "Standard Tier",
+    "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZhMzgyZmIwYjBkM2RmYzRkYjUwMzY3MSIsImlhdCI6MTc4MjA2NzMxNiwiZXhwIjoxNzg0NjU5MzE2fQ.GuA7eiagMepR32WIGdoOl7qa_uhyhc-oaBm240lguj4"
+  }
+}

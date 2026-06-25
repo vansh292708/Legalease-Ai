@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>LegalEase AI - Assistant</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400..700&family=JetBrains+Mono:wght@400..700&family=Work+Sans:wght@400..700&display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#152031",
+                        "on-primary": "#472a00",
+                        "on-secondary-container": "#00302e",
+                        "on-tertiary-fixed": "#001e2d",
+                        "primary-fixed": "#ffddb8",
+                        "surface-container-highest": "#2a3548",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary-fixed-dim": "#66d8d2",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "error-container": "#93000a",
+                        "primary-container": "#f59e0b",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#081425",
+                        "on-background": "#d8e3fb",
+                        "secondary-container": "#1ca19b",
+                        "surface-container-lowest": "#040e1f",
+                        "on-secondary-fixed": "#00201e",
+                        "on-tertiary": "#00344a",
+                        "inverse-on-surface": "#263143",
+                        "secondary": "#66d8d2",
+                        "surface-container-low": "#111c2d",
+                        "surface-container-high": "#1f2a3c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#84f5ee",
+                        "inverse-primary": "#855300",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "surface-variant": "#2a3548",
+                        "primary": "#ffc174",
+                        "on-primary-fixed": "#2a1700",
+                        "surface": "#081425",
+                        "on-secondary-fixed-variant": "#00504d",
+                        "on-primary-fixed-variant": "#653e00",
+                        "tertiary": "#8fd5ff",
+                        "on-tertiary-container": "#004966",
+                        "on-error": "#690005",
+                        "on-primary-container": "#613b00",
+                        "surface-tint": "#ffb95f",
+                        "outline": "#a08e7a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003735",
+                        "background": "#081425",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-container": "#1abdff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Domine"],
+                        "display-lg": ["Domine"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Domine"],
+                        "headline-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }],
+                        "display-lg": ["48px", {
+                            "lineHeight": "56px",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "label-md": ["14px", {
+                            "lineHeight": "20px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "body-lg": ["18px", {
+                            "lineHeight": "28px",
+                            "fontWeight": "400"
+                        }],
+                        "body-md": ["16px", {
+                            "lineHeight": "24px",
+                            "fontWeight": "400"
+                        }],
+                        "label-sm": ["12px", {
+                            "lineHeight": "16px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "headline-md": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "500"
+                        }],
+                        "headline-lg": ["32px", {
+                            "lineHeight": "40px",
+                            "fontWeight": "600"
+                        }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #081425;
+        }
+        
+        .glass-card {
+            background-color: rgba(21, 32, 49, 0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+        }
+        
+        .ai-message-card {
+            border-left: 4px solid #f59e0b;
+        }
+        
+         ::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+         ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+         ::-webkit-scrollbar-thumb {
+            background: #534434;
+            border-radius: 4px;
+        }
+        
+         ::-webkit-scrollbar-thumb:hover {
+            background: #a08e7a;
+        }
+        
+        @keyframes pulse-mic {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.7);
+            }
+            70% {
+                transform: scale(1.1);
+                box-shadow: 0 0 0 15px rgba(245, 158, 11, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+            }
+        }
+        
+        .mic-active {
+            animation: pulse-mic 1.5s infinite;
+        }
+        /* FIX #6: lang-dropdown uses flex when visible, not block */
+        
+        #lang-dropdown:not(.hidden) {
+            display: flex;
+        }
+    </style>
+    <script src="api.js"></script>
+</head>
+
+<body class="text-on-background font-body-md text-body-md h-screen flex flex-col md:flex-row overflow-hidden dark">
+
+    <!-- TopNavBar (Mobile Only) -->
+    <header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm shrink-0">
+        <div class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">
+            <a href="index.html">LegalEase AI</a>
+        </div>
+        <button class="p-2 text-primary" id="mobile-sidebar-toggle">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col" id="mobile-drawer">
+        <div class="w-64 h-full bg-surface-container border-r border-outline-variant p-md flex flex-col space-y-md">
+            <div class="flex justify-between items-center px-sm">
+                <span class="font-headline-md font-bold text-primary">LegalEase AI</span>
+                <button class="text-on-surface-variant" id="mobile-drawer-close">
+                    <span class="material-symbols-outlined">close</span>
+                </button>
+            </div>
+            <nav class="flex-1 space-y-2 mt-lg">
+                <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md" href="assistant.html">
+                    <span class="material-symbols-outlined">smart_toy</span><span>Assistant</span>
+                </a>
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="dashboard.html">
+                    <span class="material-symbols-outlined">history</span><span>Dashboard</span>
+                </a>
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="rights.html">
+                    <span class="material-symbols-outlined">menu_book</span><span>Library</span>
+                </a>
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="admin.html">
+                    <span class="material-symbols-outlined">settings</span><span>Admin Panel</span>
+                </a>
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="emergency.html">
+                    <span class="material-symbols-outlined">warning</span><span>Emergency Help</span>
+                </a>
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="schemes.html">
+                    <span class="material-symbols-outlined">folder_shared</span><span>Govt Schemes</span>
+                </a>
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="locator.html">
+                    <span class="material-symbols-outlined">location_on</span><span>Office Locator</span>
+                </a>
+            </nav>
+            <div class="mt-auto pt-md border-t border-outline-variant/30">
+                <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="index.html">
+                    <span class="material-symbols-outlined">logout</span><span>Exit Application</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- SideNavBar (Desktop Only) -->
+    <aside class="hidden md:flex flex-col h-screen p-md space-y-md w-64 fixed left-0 top-0 bg-surface-container border-r border-outline-variant shadow-md z-40">
+        <div class="flex items-center space-x-sm mb-lg px-2">
+            <div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center text-on-primary font-bold">L</div>
+            <div>
+                <h1 class="font-headline-md text-headline-md font-bold text-primary"><a href="index.html">LegalEase AI</a></h1>
+                <p class="font-label-sm text-label-sm text-on-surface-variant">Intelligence Suite</p>
+            </div>
+        </div>
+        <a href="analyzer.html" class="w-full bg-primary text-on-primary py-2 px-4 rounded-lg font-label-md text-label-md font-bold flex items-center justify-center space-x-2 hover:bg-primary-container hover:text-on-primary-container transition-colors mb-md">
+            <span class="material-symbols-outlined text-sm">add</span>
+            <span>New Analysis</span>
+        </a>
+        <nav class="flex-1 space-y-2 overflow-y-auto">
+            <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md transition-all" href="assistant.html">
+                <span class="material-symbols-outlined">smart_toy</span><span>Assistant</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="dashboard.html">
+                <span class="material-symbols-outlined">history</span><span>Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="rights.html">
+                <span class="material-symbols-outlined">menu_book</span><span>Library</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="admin.html">
+                <span class="material-symbols-outlined">settings</span><span>Admin Panel</span>
+            </a>
+            <div class="pt-lg mt-lg border-t border-outline-variant/30">
+                <h3 class="font-label-sm text-label-sm text-outline px-3 mb-2 uppercase tracking-wider">Other Tools</h3>
+                <div class="space-y-1">
+                    <a class="block p-2 text-sm text-on-surface-variant hover:bg-surface-container-high rounded-md" href="emergency.html">Emergency Legal Help</a>
+                    <a class="block p-2 text-sm text-on-surface-variant hover:bg-surface-container-high rounded-md" href="schemes.html">Government Schemes</a>
+                    <a class="block p-2 text-sm text-on-surface-variant hover:bg-surface-container-high rounded-md" href="locator.html">Legal Office Locator</a>
+                </div>
+            </div>
+        </nav>
+        <div class="mt-auto space-y-2 pt-4 border-t border-outline-variant/30">
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="index.html">
+                <span class="material-symbols-outlined">logout</span><span>Exit Suite</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 flex flex-col h-[calc(100vh-64px)] md:h-screen md:ml-64 relative bg-background">
+        <!-- Chat Area -->
+        <div class="flex-1 overflow-y-auto p-4 md:p-lg lg:px-xl pb-32" id="chat-scroller">
+            <!-- Welcome Header -->
+            <div class="text-center my-xl max-w-2xl mx-auto" id="welcome-message">
+                <h2 class="font-display-lg text-display-lg text-primary mb-sm">Good morning.</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">I am your LegalEase AI Assistant. How can I help you navigate the law today?</p>
+            </div>
+
+            <!-- Chat History -->
+            <div class="space-y-lg max-w-3xl mx-auto" id="chat-thread">
+                <!-- Quick Suggestion Pills -->
+                <div class="flex flex-wrap justify-center gap-sm mb-lg" id="quick-chips">
+                    <button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-container-high hover:text-primary transition-colors quick-chip">How to file an FIR?</button>
+                    <button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-container-high hover:text-primary transition-colors quick-chip">Consumer complaint process</button>
+                    <button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-container-high hover:text-primary transition-colors quick-chip">Rental agreement explanation</button>
+                    <button class="bg-surface-container-lowest border border-outline-variant text-on-surface-variant px-4 py-2 rounded-full font-label-md text-label-md hover:bg-surface-container-high hover:text-primary transition-colors quick-chip">Cyber crime reporting</button>
+                </div>
+                <!-- Messages appended dynamically -->
+            </div>
+        </div>
+
+        <!-- Input Area (Fixed Bottom) -->
+        <div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-background via-background to-transparent pt-xl pb-md px-4 md:px-lg shrink-0">
+            <div class="max-w-3xl mx-auto">
+                <div class="glass-card rounded-2xl p-sm flex items-end shadow-lg border border-outline-variant focus-within:border-primary focus-within:ring-1 focus-within:ring-primary transition-all">
+                    <!-- Language Selector -->
+                    <div class="relative pb-2 pl-2">
+                        <button id="lang-selector-btn" class="flex items-center space-x-1 text-on-surface-variant hover:text-primary transition-colors">
+                            <span class="material-symbols-outlined text-sm">language</span>
+                            <span class="font-label-md text-label-md text-xs" id="current-lang-code">EN</span>
+                            <span class="material-symbols-outlined text-xs">arrow_drop_down</span>
+                        </button>
+                        <!-- FIX #6: removed inline "flex-col" so toggling "hidden" correctly shows as flex via CSS rule above -->
+                        <div id="lang-dropdown" class="absolute bottom-full left-0 mb-2 bg-surface-container-high border border-outline-variant rounded-lg p-1 hidden flex-col shadow-lg z-30">
+                            <button class="px-3 py-1.5 hover:bg-surface-container rounded text-left text-xs font-semibold text-on-surface w-20 select-lang" data-lang="EN">English</button>
+                            <button class="px-3 py-1.5 hover:bg-surface-container rounded text-left text-xs font-semibold text-on-surface w-20 select-lang" data-lang="HI">Hindi</button>
+                            <button class="px-3 py-1.5 hover:bg-surface-container rounded text-left text-xs font-semibold text-on-surface w-20 select-lang" data-lang="ES">Spanish</button>
+                        </div>
+                    </div>
+                    <!-- Text Input -->
+                    <textarea id="chat-textarea" class="flex-1 bg-transparent border-none focus:ring-0 resize-none max-h-32 min-h-[44px] py-3 px-sm font-body-md text-body-md text-on-surface placeholder-outline" placeholder="Ask a legal question..." rows="1"></textarea>
+                    <!-- Actions -->
+                    <div class="flex items-center space-x-1 pb-1 pr-1">
+                        <button id="voice-input-btn" class="p-2 text-outline hover:text-primary transition-colors rounded-full hover:bg-surface-container-high" title="Voice Input">
+                            <span class="material-symbols-outlined" id="mic-icon">mic</span>
+                        </button>
+                        <button id="chat-send-btn" class="p-2 bg-primary text-on-primary rounded-xl hover:bg-primary-container transition-colors shadow-sm" title="Send Message">
+                            <span class="material-symbols-outlined">send</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="text-center mt-2">
+                    <p class="font-label-sm text-label-sm text-outline">LegalEase AI provides informational assistance, not formal legal advice. Please consult a qualified attorney for specific legal matters.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Voice Input Modal -->
+    <div id="voice-modal" class="fixed inset-0 bg-black/75 z-50 flex items-center justify-center hidden">
+        <div class="bg-surface-container border border-outline-variant p-xl rounded-2xl flex flex-col items-center max-w-sm text-center">
+            <h3 class="font-headline-md text-primary mb-md">Listening to your question...</h3>
+            <div class="w-20 h-20 bg-primary-container text-on-primary-container rounded-full flex items-center justify-center mb-lg mic-active" id="voice-mic-glow">
+                <span class="material-symbols-outlined text-4xl">mic</span>
+            </div>
+            <p class="font-body-md text-on-surface-variant mb-xl italic" id="voice-transcript">"Describe your incident or query here..."</p>
+            <button class="bg-error text-on-error font-label-md px-lg py-2 rounded-lg" id="voice-cancel">Cancel</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            // ── FIX #2: Guard against missing api.js / API object ────────────────
+            if (typeof API === 'undefined') {
+                console.error('api.js failed to load or API object is not defined. Chat will not function.');
+                const chatThread = document.getElementById('chat-thread');
+                if (chatThread) {
+                    const errDiv = document.createElement('div');
+                    errDiv.className = 'flex justify-center my-lg';
+                    errDiv.innerHTML = `<div class="glass-card ai-message-card px-lg py-md rounded-2xl max-w-[80%] text-error text-center">
+                        <p class="font-body-md">Connection error: could not load the API module. Please refresh or contact support.</p>
+                    </div>`;
+                    chatThread.appendChild(errDiv);
+                }
+                return;
+            }
+
+            const chatThread = document.getElementById('chat-thread');
+            const chatScroller = document.getElementById('chat-scroller');
+            const textarea = document.getElementById('chat-textarea');
+            const sendBtn = document.getElementById('chat-send-btn');
+            const welcomeMessage = document.getElementById('welcome-message');
+
+            // ── Mobile drawer ────────────────────────────────────────────────────
+            const mobileToggle = document.getElementById('mobile-sidebar-toggle');
+            const mobileClose = document.getElementById('mobile-drawer-close');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            if (mobileToggle && mobileDrawer && mobileClose) {
+                mobileToggle.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+                mobileClose.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+                mobileDrawer.addEventListener('click', (e) => {
+                    if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden');
+                });
+            }
+
+            // ── Language selector ────────────────────────────────────────────────
+            const langBtn = document.getElementById('lang-selector-btn');
+            const langDropdown = document.getElementById('lang-dropdown');
+            const langCode = document.getElementById('current-lang-code');
+            if (langBtn && langDropdown) {
+                langBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    langDropdown.classList.toggle('hidden');
+                });
+                document.addEventListener('click', () => langDropdown.classList.add('hidden'));
+                document.querySelectorAll('.select-lang').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        langCode.innerText = btn.getAttribute('data-lang');
+                        showSystemToast(`Language switched to ${btn.innerText}`);
+                    });
+                });
+            }
+
+            // ── Voice input simulation ───────────────────────────────────────────
+            const voiceBtn = document.getElementById('voice-input-btn');
+            const voiceModal = document.getElementById('voice-modal');
+            const voiceCancel = document.getElementById('voice-cancel');
+            const voiceTranscript = document.getElementById('voice-transcript');
+            let voiceTimeout;
+
+            if (voiceBtn && voiceModal) {
+                voiceBtn.addEventListener('click', () => {
+                    voiceModal.classList.remove('hidden');
+                    voiceTranscript.innerText = '"Listening..."';
+                    setTimeout(() => {
+                        voiceTranscript.innerText = '"How long does a tenant dispute usually take in court?"';
+                    }, 2000);
+                    voiceTimeout = setTimeout(() => {
+                        voiceModal.classList.add('hidden');
+                        textarea.value = "How long does a tenant dispute usually take in court?";
+                        textarea.focus();
+                    }, 4000);
+                });
+                voiceCancel.addEventListener('click', () => {
+                    clearTimeout(voiceTimeout);
+                    voiceModal.classList.add('hidden');
+                });
+            }
+
+            // ── Auth guard ───────────────────────────────────────────────────────
+            API.requireAuth();
+
+            // ── Auto-growing textarea ────────────────────────────────────────────
+            textarea.addEventListener('input', () => {
+                textarea.style.height = 'auto';
+                textarea.style.height = textarea.scrollHeight + 'px';
+            });
+
+            // ── Current chat session ─────────────────────────────────────────────
+            let currentChatId = null;
+
+            async function loadHistory() {
+                try {
+                    const chats = await API.getChatHistory();
+                    console.log('Chat sessions loaded:', chats.length);
+                } catch (e) {
+                    console.warn('Could not load chat history:', e.message);
+                }
+            }
+            loadHistory();
+
+            // ── FIX #3: Corrected formatMarkdown — escape raw text first,
+            //    then inject intentional HTML tags separately so they aren't escaped.
+            function formatMarkdown(raw) {
+                // Step 1: escape only the raw text to prevent XSS
+                let text = raw
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;');
+
+                // Step 2: now safely apply markdown → HTML transformations
+                return text
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/^#### (.*)/gm, '<h4 class="font-label-md text-primary font-bold mt-md mb-xs">$1</h4>')
+                    .replace(/^### (.*)/gm, '<h3 class="font-headline-md text-primary font-bold mt-md mb-xs">$1</h3>')
+                    .replace(/^- (.*)/gm, '<li class="ml-md text-on-surface-variant">$1</li>')
+                    .replace(/(<li.*<\/li>\n?)+/g, '<ul class="list-disc space-y-xs my-sm">$&</ul>')
+                    .replace(/_([^_]+)_/g, '<em class="text-outline">$1</em>')
+                    .replace(/\n\n/g, '<br/><br/>');
+            }
+
+            // ── Core send function ───────────────────────────────────────────────
+            async function sendMessage(text) {
+                if (!text) return;
+
+                if (welcomeMessage) welcomeMessage.style.display = 'none';
+
+                // User message bubble
+                const userMsgDiv = document.createElement('div');
+                userMsgDiv.className = 'flex justify-end mb-md animate-on-scroll is-visible';
+                userMsgDiv.innerHTML = `
+                    <div class="bg-primary text-on-primary px-lg py-md rounded-2xl rounded-tr-sm max-w-[80%] shadow-sm">
+                        <p class="font-body-md text-body-md">${escapeHtml(text)}</p>
+                    </div>`;
+                chatThread.appendChild(userMsgDiv);
+
+                textarea.value = '';
+                textarea.style.height = 'auto';
+                chatScroller.scrollTop = chatScroller.scrollHeight;
+
+                // Typing indicator
+                const typingIndicator = document.createElement('div');
+                typingIndicator.className = 'flex justify-start mb-md animate-on-scroll is-visible';
+                typingIndicator.id = 'ai-typing';
+                typingIndicator.innerHTML = `
+                    <div class="glass-card ai-message-card px-lg py-md rounded-2xl rounded-tl-sm max-w-[80%] italic text-on-surface-variant">
+                        Legal Assistant is analyzing...
+                    </div>`;
+                chatThread.appendChild(typingIndicator);
+                chatScroller.scrollTop = chatScroller.scrollHeight;
+
+                try {
+                    const data = await API.sendMessage(text, currentChatId);
+                    currentChatId = data.chatId;
+
+                    const formatted = formatMarkdown(data.reply);
+
+                    // FIX #4: Encode newlines in data-text attribute so they don't break the HTML attribute
+                    const safeReplyAttr = escapeHtml(data.reply).replace(/\n/g, '&#10;');
+
+                    const aiMsgDiv = document.createElement('div');
+                    aiMsgDiv.className = 'flex justify-start mb-md animate-on-scroll is-visible';
+                    aiMsgDiv.innerHTML = `
+                        <div class="glass-card ai-message-card px-lg py-md rounded-2xl rounded-tl-sm max-w-[90%] md:max-w-[80%]">
+                            <div class="flex items-center space-x-2 mb-sm text-primary">
+                                <span class="material-symbols-outlined text-sm">balance</span>
+                                <span class="font-label-md text-label-md font-bold">Legal Information</span>
+                            </div>
+                            <div class="font-body-md text-body-md text-on-surface mb-md prose-sm">${formatted}</div>
+                            <div class="flex justify-end space-x-sm mt-md opacity-60">
+                                <button class="p-1 hover:text-primary transition-colors text-on-surface-variant copy-btn" data-text="${safeReplyAttr}">
+                                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                                </button>
+                                <button class="p-1 hover:text-primary transition-colors text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm">thumb_up</span>
+                                </button>
+                                <button class="p-1 hover:text-primary transition-colors text-on-surface-variant">
+                                    <span class="material-symbols-outlined text-sm">thumb_down</span>
+                                </button>
+                            </div>
+                        </div>`;
+                    chatThread.appendChild(aiMsgDiv);
+
+                    aiMsgDiv.querySelector('.copy-btn').addEventListener('click', (e) => {
+                        // Decode &#10; back to newlines when copying
+                        const txt = e.currentTarget.getAttribute('data-text')
+                            .replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
+                            .replace(/&quot;/g, '"').replace(/&#039;/g, "'").replace(/&#10;/g, '\n');
+                        navigator.clipboard.writeText(txt);
+                        showSystemToast('Answer copied to clipboard!');
+                    });
+
+                } catch (err) {
+                    const errDiv = document.createElement('div');
+                    errDiv.className = 'flex justify-start mb-md';
+                    errDiv.innerHTML = `
+                        <div class="glass-card ai-message-card px-lg py-md rounded-2xl rounded-tl-sm max-w-[80%] text-error">
+                            <p class="font-body-md text-body-md">Error: ${escapeHtml(err.message)}</p>
+                        </div>`;
+                    chatThread.appendChild(errDiv);
+
+                    // FIX #5: Move typing indicator removal to finally so it always runs
+                } finally {
+                    document.getElementById('ai-typing').remove();
+                }
+
+                chatScroller.scrollTop = chatScroller.scrollHeight;
+            }
+
+            // ── Send triggers ────────────────────────────────────────────────────
+            sendBtn.addEventListener('click', () => sendMessage(textarea.value.trim()));
+            textarea.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage(textarea.value.trim());
+                }
+            });
+
+            // ── Quick chip buttons ───────────────────────────────────────────────
+            document.querySelectorAll('.quick-chip').forEach(chip => {
+                chip.addEventListener('click', () => sendMessage(chip.innerText.trim()));
+            });
+
+            // ── Auto-trigger from URL param (?q=...) ────────────────────────────
+            const urlParams = new URLSearchParams(window.location.search);
+            const autoQuery = urlParams.get('q');
+            if (autoQuery) sendMessage(autoQuery);
+
+            // ── Helpers ──────────────────────────────────────────────────────────
+            function escapeHtml(text) {
+                return String(text)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#039;');
+            }
+
+            function showSystemToast(msg) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-24 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary border border-outline-variant font-label-md text-xs py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300';
+                toast.innerText = msg;
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => toast.remove(), 300);
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+
+</html>

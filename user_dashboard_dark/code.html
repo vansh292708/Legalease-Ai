@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Dashboard - LegalEase AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#152031",
+                        "on-primary": "#472a00",
+                        "on-secondary-container": "#00302e",
+                        "on-tertiary-fixed": "#001e2d",
+                        "primary-fixed": "#ffddb8",
+                        "surface-container-highest": "#2a3548",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary-fixed-dim": "#66d8d2",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "error-container": "#93000a",
+                        "primary-container": "#f59e0b",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#081425",
+                        "on-background": "#d8e3fb",
+                        "secondary-container": "#1ca19b",
+                        "surface-container-lowest": "#040e1f",
+                        "on-secondary-fixed": "#00201e",
+                        "on-tertiary": "#00344a",
+                        "inverse-on-surface": "#263143",
+                        "secondary": "#66d8d2",
+                        "surface-container-low": "#111c2d",
+                        "surface-container-high": "#1f2a3c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#84f5ee",
+                        "inverse-primary": "#855300",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "surface-variant": "#2a3548",
+                        "primary": "#ffc174",
+                        "on-primary-fixed": "#2a1700",
+                        "surface": "#081425",
+                        "on-secondary-fixed-variant": "#00504d",
+                        "on-primary-fixed-variant": "#653e00",
+                        "tertiary": "#8fd5ff",
+                        "on-tertiary-container": "#004966",
+                        "on-error": "#690005",
+                        "on-primary-container": "#613b00",
+                        "surface-tint": "#ffb95f",
+                        "outline": "#a08e7a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003735",
+                        "background": "#081425",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-container": "#1abdff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "2xl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Domine"],
+                        "display-lg": ["Domine"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Domine"],
+                        "headline-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "500" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        .glass-card {
+            background-color: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        .ai-highlight {
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+</head>
+<body class="bg-background font-body-md text-on-surface antialiased flex">
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container border-r border-outline-variant shadow-md p-md space-y-md z-40">
+<div class="flex items-center space-x-sm mb-lg">
+<span class="material-symbols-outlined text-primary text-3xl">balance</span>
+<div>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">LegalEase AI</h1>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Intelligence Suite</p>
+</div>
+</div>
+<button class="w-full py-2 px-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md font-bold hover:opacity-90 transition-opacity mb-lg shadow-sm">
+            New Analysis
+        </button>
+<nav class="flex-1 space-y-sm">
+<a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span>Assistant</span>
+</a>
+<a class="flex items-center space-x-md p-2 bg-primary text-on-primary rounded-lg font-bold transition-all font-label-md text-label-md scale-95 duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Library</span>
+</a>
+<a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<div class="space-y-sm mt-auto border-t border-outline-variant pt-sm">
+<a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help</span>
+</a>
+<a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span>Logout</span>
+</a>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 md:ml-64 min-h-screen pb-24 md:pb-0">
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm max-w-container-max mx-auto bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm">
+<div class="flex items-center space-x-sm">
+<span class="material-symbols-outlined text-primary text-2xl">balance</span>
+<span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary">LegalEase AI</span>
+</div>
+<div class="flex items-center space-x-md text-primary">
+<span class="material-symbols-outlined cursor-pointer hover:opacity-80 transition-opacity">notifications</span>
+<img class="w-8 h-8 rounded-full border border-primary-fixed object-cover" data-alt="A small, professional avatar of a user in a modern corporate setting, clean background, bright lighting, high quality." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRR-NMs1Y4TQacG0ls8eR4cpGXq63jkgHUtkInCVSwBVuLC13yQpf497dmIBXU00I0FQYGdfpzU3G9ZDscZzkHQzKr5kSo4XsSyXYavrqudrNoP93m1MfEscKRv8Sl45LSfgveCnDjTjrN4RDcEz2wqv2Dy8U-tdSXjGioGqIwhW7qywB6gFv7OQH2ly1NNWWog2TqMcbH_Ah68Q1JzwCfPbt4I04IY5PGiC1MbkPC_v8fYWZPMYvtvnbVVJVtHwYZZREld5n_s2Ry"/>
+</div>
+</header>
+<!-- Top Area (Desktop) -->
+<div class="hidden md:flex justify-end items-center p-lg space-x-md">
+<div class="relative">
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors text-2xl">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="flex items-center space-x-sm cursor-pointer hover:bg-surface-container-low p-2 rounded-lg transition-colors">
+<img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a user, modern corporate minimalism, well-lit, shallow depth of field, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqxRxo9lF_vfvyPQR0pe8JlOUc5G5K9zUZ4Gs97ivTlSNU_DzDMsyf_4C_zOsa9Q126zyu5N-7OQlizo8aqAwPykWEMxv0vH8w8MiA5aTKr_4Aql5keNG_rQjDgEFGkgwHwMuRnIgfKRIXc-X9qFy4BMnqW_wxwtB7VQS31HWpKfDt3isvJNAWuzEo1qkNRGkfTb2Lts7PKpeIXETZYCDViTfs0PfcKszVOvA05YkY87YAPWaUCrAU4hi-Qzb3qObT_E3xWeiB-evl"/>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Alex Carter</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Standard Tier</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant text-sm">expand_more</span>
+</div>
+</div>
+<div class="p-lg md:p-xl max-w-container-max mx-auto space-y-xl">
+<section>
+<h2 class="font-headline-lg text-headline-lg md:text-display-lg font-bold text-on-surface mb-sm">Welcome back, Alex.</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Here is your intelligence overview for today.</p>
+</section>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+<!-- Recent Queries (Spans 8 cols) -->
+<div class="glass-card rounded-xl p-lg md:col-span-8 flex flex-col">
+<div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">manage_search</span>
+                            Recent Queries
+                        </h3>
+<a class="font-label-md text-label-md text-primary hover:underline" href="#">View All</a>
+</div>
+<div class="space-y-sm flex-1">
+<div class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group">
+<div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Employment Contract Analysis - Tech Corp</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Reviewing non-compete clauses against current state law.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">2h ago</span>
+</div>
+<div class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group ai-highlight bg-surface-container-lowest/30">
+<div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined text-secondary">smart_toy</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">AI Summary: Merger Agreement Alpha</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Automated risk assessment complete. 3 flags found.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Yesterday</span>
+</div>
+<div class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group">
+<div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<div class="flex-1">
+<h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Precedent Search: Intellectual Property</h4>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Software patent infringement cases 2020-2023.</p>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Oct 24</span>
+</div>
+</div>
+</div>
+<!-- Progress Tracking (Spans 4 cols) -->
+<div class="glass-card rounded-xl p-lg md:col-span-4 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm mb-md">
+<span class="material-symbols-outlined text-primary">monitoring</span>
+                            Active Navigations
+                        </h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-lg">Track your ongoing legal compliance workflows.</p>
+</div>
+<div class="space-y-md">
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-xs text-on-surface">
+<span>Data Privacy Audit</span>
+<span class="text-primary font-bold">75%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-label-md text-label-md mb-xs text-on-surface">
+<span>Vendor Agreement Renewal</span>
+<span class="text-secondary font-bold">30%</span>
+</div>
+<div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+<div class="bg-secondary-container h-2 rounded-full" style="width: 30%"></div>
+</div>
+</div>
+</div>
+<button class="mt-lg w-full py-2 border border-outline-variant text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors">
+                        View All Workflows
+                    </button>
+</div>
+<!-- Uploaded Documents (Spans 6 cols) -->
+<div class="glass-card rounded-xl p-lg md:col-span-6">
+<div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">folder_open</span>
+                            Recent Documents
+                        </h3>
+<button class="text-primary hover:bg-primary-container hover:text-on-primary-container p-1 rounded-md transition-colors">
+<span class="material-symbols-outlined text-xl">add</span>
+</button>
+</div>
+<div class="grid grid-cols-3 gap-md">
+<div class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant mb-sm" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">Q3_Financial_Audit.pdf</span>
+</div>
+<div class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+<span class="material-symbols-outlined text-4xl text-primary" style="font-variation-settings: 'FILL' 1;">article</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">Master_Services_Agreement_Draft_v2.docx</span>
+</div>
+<div class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+<span class="material-symbols-outlined text-4xl text-on-surface-variant" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+<span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">Employee_Handbook_2024.pdf</span>
+</div>
+</div>
+</div>
+<!-- Saved Guides (Spans 6 cols) -->
+<div class="glass-card rounded-xl p-lg md:col-span-6">
+<div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+<h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+<span class="material-symbols-outlined text-primary">bookmark</span>
+                            Saved Guides &amp; Schemes
+                        </h3>
+</div>
+<ul class="space-y-sm">
+<li class="flex items-center gap-md p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<div class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">account_balance</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors flex-1">Corporate Structuring Best Practices</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
+</li>
+<li class="flex items-center gap-md p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+<div class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">public</span>
+</div>
+<span class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors flex-1">GDPR Compliance Checklist 2024</span>
+<span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<!-- Footer -->
+<footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant mt-2xl">
+<div class="font-headline-md text-headline-md font-black text-on-surface">LegalEase AI</div>
+<div class="font-label-sm text-label-sm text-primary-fixed-dim">© 2024 LegalEase AI. Professional Legal Intelligence.</div>
+<div class="flex space-x-md font-label-sm text-label-sm text-on-surface-variant">
+<a class="hover:text-primary hover:underline transition-all" href="#">Resources</a>
+<a class="hover:text-primary hover:underline transition-all" href="#">Disclaimers</a>
+<a class="hover:text-primary hover:underline transition-all" href="#">Contact Support</a>
+<a class="hover:text-primary hover:underline transition-all" href="#">Privacy Policy</a>
+</div>
+</footer>
+</main>
+<!-- BottomNavBar (Mobile) -->
+<nav class="md:hidden fixed bottom-0 w-full bg-surface-container/90 backdrop-blur-xl border-t border-outline-variant/30 flex justify-around items-center py-2 z-50 pb-safe">
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="text-[10px] mt-1">Assistant</span>
+</a>
+<a class="flex flex-col items-center p-2 text-primary" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">history</span>
+<span class="text-[10px] mt-1 font-bold">History</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="text-[10px] mt-1">Library</span>
+</a>
+<a class="flex flex-col items-center p-2 text-on-surface-variant hover:text-primary" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] mt-1">Settings</span>
+</a>
+</nav>
+</body></html>

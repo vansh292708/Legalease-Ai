@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Document Analyzer - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;700&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#152031",
+                        "on-primary": "#472a00",
+                        "on-secondary-container": "#00302e",
+                        "on-tertiary-fixed": "#001e2d",
+                        "primary-fixed": "#ffddb8",
+                        "surface-container-highest": "#2a3548",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary-fixed-dim": "#66d8d2",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "error-container": "#93000a",
+                        "primary-container": "#f59e0b",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#081425",
+                        "on-background": "#d8e3fb",
+                        "secondary-container": "#1ca19b",
+                        "surface-container-lowest": "#040e1f",
+                        "on-secondary-fixed": "#00201e",
+                        "on-tertiary": "#00344a",
+                        "inverse-on-surface": "#263143",
+                        "secondary": "#66d8d2",
+                        "surface-container-low": "#111c2d",
+                        "surface-container-high": "#1f2a3c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#84f5ee",
+                        "inverse-primary": "#855300",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "surface-variant": "#2a3548",
+                        "primary": "#ffc174",
+                        "on-primary-fixed": "#2a1700",
+                        "surface": "#081425",
+                        "on-secondary-fixed-variant": "#00504d",
+                        "on-primary-fixed-variant": "#653e00",
+                        "tertiary": "#8fd5ff",
+                        "on-tertiary-container": "#004966",
+                        "on-error": "#690005",
+                        "on-primary-container": "#613b00",
+                        "surface-tint": "#ffb95f",
+                        "outline": "#a08e7a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003735",
+                        "background": "#081425",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-container": "#1abdff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Domine"],
+                        "display-lg": ["Domine"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Domine"],
+                        "headline-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }],
+                        "display-lg": ["48px", {
+                            "lineHeight": "56px",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "label-md": ["14px", {
+                            "lineHeight": "20px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "body-lg": ["18px", {
+                            "lineHeight": "28px",
+                            "fontWeight": "400"
+                        }],
+                        "body-md": ["16px", {
+                            "lineHeight": "24px",
+                            "fontWeight": "400"
+                        }],
+                        "label-sm": ["12px", {
+                            "lineHeight": "16px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "headline-md": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "500"
+                        }],
+                        "headline-lg": ["32px", {
+                            "lineHeight": "40px",
+                            "fontWeight": "600"
+                        }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background-color: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.2);
+        }
+        
+        .drag-active {
+            border-color: #ffc174 !important;
+            background-color: rgba(255, 193, 116, 0.1) !important;
+        }
+        
+        .scanning-line {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #ffc174, transparent);
+            box-shadow: 0 0 8px 2px rgba(255, 193, 116, 0.4);
+            animation: scan 2s linear infinite;
+            display: none;
+        }
+        
+        @keyframes scan {
+            0% {
+                top: 0;
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                top: 100%;
+                opacity: 0;
+            }
+        }
+        
+        .processing .scanning-line {
+            display: block;
+        }
+        
+        .processing .upload-content {
+            opacity: 0.3;
+        }
+        
+        .processing .processing-overlay {
+            display: flex;
+        }
+        
+        .legal-bullet::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            background-color: #ffc174;
+            margin-right: 12px;
+            vertical-align: middle;
+            margin-top: -2px;
+        }
+        
+        .ai-highlight {
+            border-left: 3px solid #f59e0b;
+            background: linear-gradient(90deg, rgba(245, 158, 11, 0.05) 0%, transparent 100%);
+        }
+    </style>
+    <script src="api.js"></script>
+</head>
+
+<!-- SideNavBar (Desktop) -->
+<nav class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container shadow-md p-md space-y-md z-40 border-r border-outline-variant shrink-0">
+    <div class="flex items-center gap-sm mb-lg">
+        <span aria-label="LegalEase AI Logo" class="material-symbols-outlined text-primary text-3xl">gavel</span>
+        <div>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary"><a href="index.html">LegalEase AI</a></h1>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Intelligence Suite</p>
+        </div>
+    </div>
+    <button class="w-full bg-primary text-on-primary text-label-md font-label-md py-sm px-md rounded-DEFAULT hover:opacity-90 transition-opacity flex items-center justify-center gap-sm mb-md shadow-sm font-bold" id="new-analysis-btn">
+        <span class="material-symbols-outlined text-[18px]">add</span>
+        New Analysis
+    </button>
+    <div class="flex-1 space-y-sm">
+        <a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="assistant.html">
+            <span class="material-symbols-outlined">smart_toy</span> Assistant
+        </a>
+        <a class="flex items-center gap-sm p-sm bg-primary text-on-primary rounded-lg font-label-md text-label-md font-bold hover:opacity-90 transition-all scale-95" href="analyzer.html">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">analytics</span> Analyzer
+        </a>
+        <a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="dashboard.html">
+            <span class="material-symbols-outlined">history</span> Dashboard
+        </a>
+        <a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="rights.html">
+            <span class="material-symbols-outlined">menu_book</span> Library
+        </a>
+        <a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="admin.html">
+            <span class="material-symbols-outlined">settings</span> Admin Panel
+        </a>
+    </div>
+    <div class="mt-auto space-y-sm border-t border-outline-variant pt-sm">
+        <a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="emergency.html">
+            <span class="material-symbols-outlined">warning</span> Emergency Help
+        </a>
+        <a class="flex items-center gap-sm p-sm text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md transition-all" href="index.html">
+            <span class="material-symbols-outlined">logout</span> Exit Suite
+        </a>
+    </div>
+</nav>
+
+<!-- TopNavBar (Mobile) -->
+<header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm max-w-container-max mx-auto shrink-0">
+    <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary"><a href="index.html">LegalEase AI</a></h1>
+    <div class="flex items-center gap-md">
+        <button class="text-on-surface-variant" id="mobile-menu-toggle">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</header>
+
+<!-- Mobile Navigation Drawer (Hidden on Desktop) -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col" id="mobile-drawer">
+    <div class="w-64 h-full bg-surface-container border-r border-outline-variant p-md flex flex-col space-y-md animate-slide-in">
+        <div class="flex justify-between items-center px-sm">
+            <span class="font-headline-md font-bold text-primary">LegalEase AI</span>
+            <button class="text-on-surface-variant" id="mobile-drawer-close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-2 mt-lg">
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="assistant.html">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span>Assistant</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md" href="analyzer.html">
+                <span class="material-symbols-outlined">analytics</span>
+                <span>Analyzer</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="dashboard.html">
+                <span class="material-symbols-outlined">history</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="rights.html">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span>Library</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Admin Panel</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="emergency.html">
+                <span class="material-symbols-outlined">warning</span>
+                <span>Emergency Help</span>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content Canvas -->
+<main class="flex-1 md:ml-64 p-lg md:p-xl lg:p-2xl max-w-container-max mx-auto w-full">
+    <!-- Header -->
+    <div class="mb-xl">
+        <h2 class="font-headline-lg text-headline-lg font-bold text-on-surface mb-sm">Document Analyzer</h2>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Upload legal documents for AI-powered extraction, risk assessment, and summary generation. Supports PDF, DOCX, and high-resolution images.</p>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-xl">
+        <!-- Left Column: Upload & Main Info -->
+        <div class="lg:col-span-8 space-y-xl">
+            <!-- Upload Area -->
+            <div class="glass-panel rounded-xl border-2 border-dashed border-outline-variant hover:border-primary transition-colors p-xl relative overflow-hidden flex flex-col items-center justify-center text-center cursor-pointer min-h-[300px]" id="dropzone">
+                <div class="scanning-line"></div>
+                <div class="upload-content flex flex-col items-center space-y-md transition-opacity duration-300">
+                    <div class="w-16 h-16 rounded-full bg-surface-container-low flex items-center justify-center mb-sm">
+                        <span class="material-symbols-outlined text-4xl text-primary">cloud_upload</span>
+                    </div>
+                    <div>
+                        <p class="font-headline-md text-headline-md text-on-surface mb-xs font-bold" id="upload-status-title">Drag &amp; drop files here</p>
+                        <p class="font-body-md text-body-md text-on-surface-variant" id="upload-status-sub">or click to browse from your computer</p>
+                    </div>
+                    <div class="flex gap-sm mt-md">
+                        <span class="px-sm py-xs bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface-variant">PDF</span>
+                        <span class="px-sm py-xs bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface-variant">DOCX</span>
+                        <span class="px-sm py-xs bg-surface-container-high rounded text-label-sm font-label-sm text-on-surface-variant">JPG/PNG</span>
+                    </div>
+                </div>
+                <!-- Hidden File Input -->
+                <input type="file" id="file-input" class="hidden" accept=".pdf,.docx,.doc,.jpg,.jpeg,.png" />
+                <!-- Processing Overlay (Hidden by default) -->
+                <div class="processing-overlay absolute inset-0 hidden flex-col items-center justify-center bg-surface/50 backdrop-blur-sm z-10">
+                    <span class="material-symbols-outlined text-primary text-5xl animate-spin mb-md">autorenew</span>
+                    <p class="font-headline-md text-headline-md text-primary font-bold">Analyzing Document...</p>
+                    <p class="font-body-md text-body-md text-on-surface-variant mt-sm">Extracting entities and assessing risks.</p>
+                </div>
+            </div>
+
+            <!-- Results: Document Summary -->
+            <div class="glass-panel rounded-xl p-lg ai-highlight" id="results-summary-panel">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-primary-container">auto_awesome</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface font-bold">AI Summary</h3>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant leading-relaxed" id="doc-summary-text">
+                    This document constitutes a Non-Disclosure Agreement (NDA) between TechCorp Inc. and Synthetix LLC, effective as of October 15, 2024. The primary purpose is the mutual protection of proprietary algorithms and business strategies during exploratory merger
+                    discussions. The agreement defines confidential information broadly, specifically including source code, customer lists, and financial projections.
+                </p>
+                <div class="mt-md flex gap-md border-t border-outline-variant/30 pt-md">
+                    <div>
+                        <p class="font-label-sm text-label-sm text-outline mb-xs">Document Type</p>
+                        <p class="font-label-md text-label-md text-on-surface" id="meta-doc-type">Mutual NDA</p>
+                    </div>
+                    <div>
+                        <p class="font-label-sm text-label-sm text-outline mb-xs">Jurisdiction</p>
+                        <p class="font-label-md text-label-md text-on-surface" id="meta-doc-jurisdiction">Delaware, USA</p>
+                    </div>
+                    <div>
+                        <p class="font-label-sm text-label-sm text-outline mb-xs">Effective Date</p>
+                        <p class="font-label-md text-label-md text-on-surface" id="meta-doc-date">Oct 15, 2024</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results: Important Clauses -->
+            <div class="glass-panel rounded-xl p-lg" id="results-clauses-panel">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-md font-bold">Key Clauses Extracted</h3>
+                <div class="space-y-md" id="extracted-clauses-list">
+                    <div class="p-md bg-surface rounded-lg border border-surface-container-highest">
+                        <h4 class="font-label-md text-label-md text-primary font-bold mb-xs legal-bullet">Term of Confidentiality</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant pl-lg">Obligations survive for a period of five (5) years following the termination of discussions, unless explicitly superseded by a definitive agreement.</p>
+                    </div>
+                    <div class="p-md bg-surface rounded-lg border border-surface-container-highest">
+                        <h4 class="font-label-md text-label-md text-primary font-bold mb-xs legal-bullet">Permitted Disclosures</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant pl-lg">Information may be disclosed to legal counsel, accountants, and necessary employees strictly on a need-to-know basis, provided they are bound by equivalent confidentiality terms.</p>
+                    </div>
+                    <div class="p-md bg-surface rounded-lg border border-surface-container-highest">
+                        <h4 class="font-label-md text-label-md text-primary font-bold mb-xs legal-bullet">Return of Materials</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant pl-lg">Upon written request, the receiving party must return or destroy all confidential materials within fifteen (15) days, providing written certification of destruction.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Risks & Actions -->
+        <div class="lg:col-span-4 space-y-xl">
+            <!-- Action Panel -->
+            <div class="glass-panel rounded-xl p-lg flex flex-col gap-md">
+                <button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-sm px-md rounded-DEFAULT 
+                hover:opacity-90 transition-opacity flex items-center justify-center gap-sm shadow-sm font-bold" id="download-report-btn">
+                    <span class="material-symbols-outlined text-[18px]">download</span>
+                    Download Report
+                </button>
+                <button class="w-full bg-transparent border border-primary text-primary font-label-md text-label-md py-sm px-md rounded-DEFAULT hover:bg-primary-fixed/20 transition-colors flex items-center justify-center gap-sm" id="share-report-btn">
+                    <span class="material-symbols-outlined text-[18px]">share</span>
+                    Share Findings
+                </button>
+            </div>
+
+            <!-- Risk Alerts -->
+            <div class="glass-panel rounded-xl p-lg" id="results-risk-panel">
+                <div class="flex items-center gap-sm mb-md">
+                    <span class="material-symbols-outlined text-error">warning</span>
+                    <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Risk Assessment</h3>
+                </div>
+                <div class="space-y-sm" id="risk-alerts-list">
+                    <!-- High Risk -->
+                    <div class="p-sm rounded-lg bg-error-container/30 border border-error/20 flex gap-sm items-start">
+                        <span class="material-symbols-outlined text-error mt-xs text-[20px]">gavel</span>
+                        <div>
+                            <p class="font-label-md text-label-md text-on-error-container font-bold">Asymmetric Indemnification</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Section 4.2 places unilateral indemnification burden on Synthetix LLC. Standard mutual NDAs typically require mutual indemnification.</p>
+                        </div>
+                    </div>
+                    <!-- Medium Risk -->
+                    <div class="p-sm rounded-lg bg-secondary-fixed/30 border border-secondary/20 flex gap-sm items-start">
+                        <span class="material-symbols-outlined text-secondary mt-xs text-[20px]">schedule</span>
+                        <div>
+                            <p class="font-label-md text-label-md text-on-secondary-fixed font-bold">Unclear Notification Period</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Section 5 (Compelled Disclosure) does not specify a timeframe for notifying the disclosing party if information is subpoenaed.</p>
+                        </div>
+                    </div>
+                    <!-- Info -->
+                    <div class="p-sm rounded-lg bg-surface-container-low border border-outline-variant/50 flex gap-sm items-start">
+                        <span class="material-symbols-outlined text-primary mt-xs text-[20px]">info</span>
+                        <div>
+                            <p class="font-label-md text-label-md text-on-surface font-bold">Governing Law</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">Governing law is set to Delaware. Ensure your legal team is comfortable with this jurisdiction.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Document Stats -->
+            <div class="glass-panel rounded-xl p-lg" id="results-stats-panel">
+                <h3 class="font-headline-md text-headline-md text-on-surface mb-md font-bold">Properties</h3>
+                <ul class="space-y-sm font-body-md text-body-md text-on-surface-variant">
+                    <li class="flex justify-between border-b border-outline-variant/20 pb-xs">
+                        <span>Pages</span>
+                        <span class="font-medium text-on-surface" id="stat-pages">14</span>
+                    </li>
+                    <li class="flex justify-between border-b border-outline-variant/20 pb-xs">
+                        <span>Word Count</span>
+                        <span class="font-medium text-on-surface" id="stat-words">4,281</span>
+                    </li>
+                    <li class="flex justify-between border-b border-outline-variant/20 pb-xs">
+                        <span>Complexity Score</span>
+                        <span class="font-medium text-primary-container" id="stat-complexity">High (7.2/10)</span>
+                    </li>
+                    <li class="flex justify-between pb-xs">
+                        <span>Language</span>
+                        <span class="font-medium text-on-surface" id="stat-lang">English (US)</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        let currentDocument = null;
+
+        function escapeHtml(text) {
+            return String(text)
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+        // Mobile Sidebar toggles
+        const menuBtn = document.getElementById('mobile-menu-toggle');
+        const drawer = document.getElementById('mobile-drawer');
+        const drawerClose = document.getElementById('mobile-drawer-close');
+
+        if (menuBtn && drawer && drawerClose) {
+            menuBtn.addEventListener('click', () => drawer.classList.remove('hidden'));
+            drawerClose.addEventListener('click', () => drawer.classList.add('hidden'));
+            drawer.addEventListener('click', (e) => {
+                if (e.target === drawer) drawer.classList.add('hidden');
+            });
+        }
+
+        // Drag and drop simulation
+        const dropzone = document.getElementById('dropzone');
+        const fileInput = document.getElementById('file-input');
+        const uploadTitle = document.getElementById('upload-status-title');
+        const uploadSub = document.getElementById('upload-status-sub');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropzone.addEventListener(eventName, () => dropzone.classList.add('drag-active'), false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropzone.addEventListener(eventName, () => dropzone.classList.remove('drag-active'), false);
+        });
+
+        // Click zone trigger
+        dropzone.addEventListener('click', () => {
+            if (!dropzone.classList.contains('processing')) {
+                fileInput.click();
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                processFile(file.name);
+            }
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                processFile(files[0].name);
+            }
+        });
+
+        // Trigger analysis click on Sidebar New Analysis button
+        const newAnalysisBtn = document.getElementById('new-analysis-btn');
+        if (newAnalysisBtn) {
+            newAnalysisBtn.addEventListener('click', () => {
+                dropzone.scrollIntoView({
+                    behavior: 'smooth'
+                });
+                fileInput.click();
+            });
+        }
+
+        // Share findings notification
+        const shareBtn = document.getElementById('share-report-btn');
+        if (shareBtn) {
+            shareBtn.addEventListener('click', () => {
+                showToast("Findings report share link generated and copied!");
+            });
+        }
+
+        // Download report notification
+        const downloadBtn = document.getElementById('download-report-btn');
+
+        if (downloadBtn) {
+            downloadBtn.addEventListener('click', () => {
+
+                if (!currentDocument) {
+                    showToast("Please analyze a document first.");
+                    return;
+                }
+
+                const {
+                    jsPDF
+                } = window.jspdf;
+                const pdf = new jsPDF();
+
+                let y = 20;
+
+                pdf.setFontSize(18);
+                pdf.text("LegalEase AI Analysis Report", 20, y);
+
+                y += 15;
+
+                pdf.setFontSize(12);
+
+                pdf.text("Document Type: " + (currentDocument.docType || "Unknown"), 20, y);
+                y += 10;
+
+                pdf.text("Jurisdiction: " + (currentDocument.jurisdiction || "Not Specified"), 20, y);
+                y += 10;
+
+                pdf.text("Effective Date: " + (currentDocument.effectiveDate || "Not Found"), 20, y);
+                y += 15;
+
+                pdf.text("Summary:", 20, y);
+                y += 10;
+
+                const summaryLines =
+                    pdf.splitTextToSize(
+                        currentDocument.summary || "No summary",
+                        170
+                    );
+
+                pdf.text(summaryLines, 20, y);
+
+                y += summaryLines.length * 7 + 10;
+
+                pdf.text("Risk Assessment:", 20, y);
+                y += 10;
+
+                currentDocument.riskAssessment.forEach(risk => {
+                    const text =
+                        `${risk.severity}: ${risk.title} - ${risk.description}`;
+
+                    const lines =
+                        pdf.splitTextToSize(text, 170);
+
+                    pdf.text(lines, 20, y);
+
+                    y += lines.length * 7 + 5;
+                });
+
+                y += 10;
+
+                pdf.text("Key Clauses:", 20, y);
+                y += 10;
+
+                currentDocument.keyClauses.forEach(clause => {
+                    const text =
+                        `${clause.title}: ${clause.content}`;
+
+                    const lines =
+                        pdf.splitTextToSize(text, 170);
+
+                    pdf.text(lines, 20, y);
+
+                    y += lines.length * 7 + 5;
+                });
+
+                pdf.save("LegalEase_Report.pdf");
+
+                showToast("PDF Report Downloaded");
+            });
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 right-6 bg-surface-container-highest border border-outline-variant text-primary font-label-md text-xs py-3 px-6 rounded-lg shadow-lg z-50 transition-opacity duration-300';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 3000);
+        }
+
+
+        // ── Auth guard ───────────────────────────────────────────────────────
+        API.requireAuth();
+
+        // ── processFile: calls real backend upload API ───────────────────────
+        async function processFile(fileOrName) {
+            // fileOrName is a File object when dragged/selected, or a string from URL param
+            if (typeof fileOrName === 'string') {
+                // URL param mode — just show a toast (can't re-upload without the file object)
+                showToast(`Auto-load: "${fileOrName}" — please upload the actual file for analysis.`);
+                return;
+            }
+
+            const file = fileOrName;
+
+            // Validate PDF on client side (backend also validates)
+            if (!file.name.toLowerCase().endsWith('.pdf')) {
+                showToast('Only PDF documents are supported. Please upload a .pdf file.');
+                return;
+            }
+
+            dropzone.classList.add('processing');
+            uploadTitle.innerHTML = `<span class="text-primary font-bold">Uploading: ${escapeHtml(file.name)}</span>`;
+            uploadSub.innerText = 'Sending to AI analysis engine...';
+
+            try {
+                const doc = await API.uploadDocument(file);
+                dropzone.classList.remove('processing');
+                renderAnalysisResults(doc, file.name);
+                showToast(`Analysis complete for: ${file.name}`);
+            } catch (err) {
+                dropzone.classList.remove('processing');
+                uploadTitle.innerHTML = `<span class="text-error font-bold">Upload Failed</span>`;
+                uploadSub.innerText = err.message;
+                showToast(`Error: ${err.message}`);
+            }
+        }
+
+        // ── Render real Gemini analysis results into the UI ──────────────────
+        function renderAnalysisResults(doc, filename) {
+            currentDocument = doc;
+            uploadTitle.innerHTML = `<span class="text-primary font-bold">Active: ${escapeHtml(filename)}</span>`;
+            uploadSub.innerText = 'Click or drag another file to analyze a new document';
+
+            // Summary panel
+            document.getElementById('doc-summary-text').innerText = doc.summary || 'No summary available.';
+            document.getElementById('meta-doc-type').innerText = doc.docType || 'Unknown';
+            document.getElementById('meta-doc-jurisdiction').innerText = doc.jurisdiction || 'Not Specified';
+            document.getElementById('meta-doc-date').innerText = doc.effectiveDate || 'Not Found';
+
+            // Stats panel
+            document.getElementById('stat-pages').innerText = doc.pages || '—';
+            document.getElementById('stat-words').innerText = (doc.wordCount || 0).toLocaleString();
+            document.getElementById('stat-complexity').innerHTML =
+                `<span class="text-primary-container">${doc.complexityScore || 'Unknown'}</span>`;
+            // Language is not returned by backend; keep as English default
+            // document.getElementById('stat-lang') stays as-is
+
+            // Key Clauses
+            const clausesList = document.getElementById('extracted-clauses-list');
+            if (doc.keyClauses && doc.keyClauses.length > 0) {
+                clausesList.innerHTML = doc.keyClauses.map(c => `
+                    <div class="p-md bg-surface rounded-lg border border-surface-container-highest">
+                        <h4 class="font-label-md text-label-md text-primary font-bold mb-xs legal-bullet">${escapeHtml(c.title)}</h4>
+                        <p class="font-body-md text-body-md text-on-surface-variant pl-lg">${escapeHtml(c.content)}</p>
+                    </div>`).join('');
+            } else {
+                clausesList.innerHTML = `<p class="font-body-md text-on-surface-variant">No specific clauses were extracted.</p>`;
+            }
+
+            // Risk Alerts
+            const risksList = document.getElementById('risk-alerts-list');
+            if (doc.riskAssessment && doc.riskAssessment.length > 0) {
+                const severityMap = {
+                    High: {
+                        bg: 'bg-error-container/30',
+                        border: 'border-error/20',
+                        icon: 'gavel',
+                        color: 'text-error',
+                        label: 'text-on-error-container'
+                    },
+                    Medium: {
+                        bg: 'bg-secondary-fixed/30',
+                        border: 'border-secondary/20',
+                        icon: 'schedule',
+                        color: 'text-secondary',
+                        label: 'text-on-secondary-fixed'
+                    },
+                    Low: {
+                        bg: 'bg-surface-container-low',
+                        border: 'border-outline-variant/50',
+                        icon: 'info',
+                        color: 'text-primary',
+                        label: 'text-on-surface'
+                    },
+                    Info: {
+                        bg: 'bg-surface-container-low',
+                        border: 'border-outline-variant/50',
+                        icon: 'info',
+                        color: 'text-primary',
+                        label: 'text-on-surface'
+                    },
+                };
+                risksList.innerHTML = doc.riskAssessment.map(r => {
+                    const s = severityMap[r.severity] || severityMap.Info;
+                    return `
+                    <div class="p-sm rounded-lg ${s.bg} border ${s.border} flex gap-sm items-start">
+                        <span class="material-symbols-outlined ${s.color} mt-xs text-[20px]">${s.icon}</span>
+                        <div>
+                            <p class="font-label-md text-label-md ${s.label} font-bold">${escapeHtml(r.title)}</p>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant mt-xs">${escapeHtml(r.description)}</p>
+                        </div>
+                    </div>`;
+                }).join('');
+            } else {
+                risksList.innerHTML = `<p class="font-label-sm text-on-surface-variant">No risk flags identified.</p>`;
+            }
+        }
+
+        // Overwrite the file event handlers to pass actual File objects
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) processFile(file);
+        });
+
+        dropzone.addEventListener('drop', (e) => {
+            const files = e.dataTransfer.files;
+            if (files.length > 0) processFile(files[0]);
+        });
+
+        // URL param (can only show notice, not re-upload automatically)
+        const urlParams = new URLSearchParams(window.location.search);
+        const autoDoc = urlParams.get('doc');
+        if (autoDoc) processFile(autoDoc);
+
+    });
+</script>
+</body>
+
+</html>

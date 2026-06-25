@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>User Dashboard - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#152031",
+                        "on-primary": "#472a00",
+                        "on-secondary-container": "#00302e",
+                        "on-tertiary-fixed": "#001e2d",
+                        "primary-fixed": "#ffddb8",
+                        "surface-container-highest": "#2a3548",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary-fixed-dim": "#66d8d2",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "error-container": "#93000a",
+                        "primary-container": "#f59e0b",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#081425",
+                        "on-background": "#d8e3fb",
+                        "secondary-container": "#1ca19b",
+                        "surface-container-lowest": "#040e1f",
+                        "on-secondary-fixed": "#00201e",
+                        "on-tertiary": "#00344a",
+                        "inverse-on-surface": "#263143",
+                        "secondary": "#66d8d2",
+                        "surface-container-low": "#111c2d",
+                        "surface-container-high": "#1f2a3c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#84f5ee",
+                        "inverse-primary": "#855300",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "surface-variant": "#2a3548",
+                        "primary": "#ffc174",
+                        "on-primary-fixed": "#2a1700",
+                        "surface": "#081425",
+                        "on-secondary-fixed-variant": "#00504d",
+                        "on-primary-fixed-variant": "#653e00",
+                        "tertiary": "#8fd5ff",
+                        "on-tertiary-container": "#004966",
+                        "on-error": "#690005",
+                        "on-primary-container": "#613b00",
+                        "surface-tint": "#ffb95f",
+                        "outline": "#a08e7a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003735",
+                        "background": "#081425",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-container": "#1abdff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "base": "4px",
+                        "xl": "40px",
+                        "xs": "4px",
+                        "container-max": "1280px",
+                        "lg": "24px",
+                        "md": "16px",
+                        "gutter": "24px",
+                        "2xl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Domine"],
+                        "display-lg": ["Domine"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Domine"],
+                        "headline-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }],
+                        "display-lg": ["48px", {
+                            "lineHeight": "56px",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "label-md": ["14px", {
+                            "lineHeight": "20px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "body-lg": ["18px", {
+                            "lineHeight": "28px",
+                            "fontWeight": "400"
+                        }],
+                        "body-md": ["16px", {
+                            "lineHeight": "24px",
+                            "fontWeight": "400"
+                        }],
+                        "label-sm": ["12px", {
+                            "lineHeight": "16px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "headline-md": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "500"
+                        }],
+                        "headline-lg": ["32px", {
+                            "lineHeight": "40px",
+                            "fontWeight": "600"
+                        }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-card {
+            background-color: rgba(65, 89, 147, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .ai-highlight {
+            border-left: 4px solid #f59e0b;
+        }
+    </style>
+    <script src="api.js"></script>
+</head>
+
+<!-- SideNavBar (Desktop) -->
+<aside class="hidden md:flex flex-col h-screen w-64 fixed left-0 top-0 bg-surface-container border-r border-outline-variant shadow-md p-md space-y-md z-40 shrink-0">
+    <div class="flex items-center space-x-sm mb-lg">
+        <span class="material-symbols-outlined text-primary text-3xl">balance</span>
+        <div>
+            <h1 class="font-headline-md text-headline-md font-bold text-primary"><a href="index.html">LegalEase AI</a></h1>
+            <p class="font-label-sm text-label-sm text-on-surface-variant">Intelligence Suite</p>
+        </div>
+    </div>
+    <a href="analyzer.html" class="w-full py-2 px-4 bg-primary text-on-primary rounded-lg font-label-md text-label-md font-bold hover:opacity-90 transition-opacity mb-lg shadow-sm text-center">
+        New Analysis
+    </a>
+    <nav class="flex-grow space-y-sm">
+        <a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="assistant.html">
+            <span class="material-symbols-outlined">smart_toy</span>
+            <span>Assistant</span>
+        </a>
+        <a class="flex items-center space-x-md p-2 bg-primary text-on-primary rounded-lg font-bold transition-all font-label-md text-label-md scale-95 duration-150" href="dashboard.html">
+            <span class="material-symbols-outlined">history</span>
+            <span>Dashboard</span>
+        </a>
+        <a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="rights.html">
+            <span class="material-symbols-outlined">menu_book</span>
+            <span>Library</span>
+        </a>
+        <a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="admin.html">
+            <span class="material-symbols-outlined">settings</span>
+            <span>Admin Panel</span>
+        </a>
+    </nav>
+    <div class="space-y-sm mt-auto border-t border-outline-variant pt-sm">
+        <a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="emergency.html">
+            <span class="material-symbols-outlined">warning</span>
+            <span>Emergency Help</span>
+        </a>
+        <a class="flex items-center space-x-md p-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all font-label-md text-label-md" href="index.html">
+            <span class="material-symbols-outlined">logout</span>
+            <span>Exit Suite</span>
+        </a>
+    </div>
+</aside>
+
+<!-- Mobile Navigation Drawer -->
+<div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col" id="mobile-drawer">
+    <div class="w-64 h-full bg-surface-container border-r border-outline-variant p-md flex flex-col space-y-md">
+        <div class="flex justify-between items-center px-sm">
+            <span class="font-headline-md font-bold text-primary">LegalEase AI</span>
+            <button class="text-on-surface-variant" id="mobile-drawer-close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+        </div>
+        <nav class="flex-1 space-y-2 mt-lg">
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="assistant.html">
+                <span class="material-symbols-outlined">smart_toy</span>
+                <span>Assistant</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="analyzer.html">
+                <span class="material-symbols-outlined">analytics</span>
+                <span>Analyzer</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold font-label-md text-label-md" href="dashboard.html">
+                <span class="material-symbols-outlined">history</span>
+                <span>Dashboard</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="rights.html">
+                <span class="material-symbols-outlined">menu_book</span>
+                <span>Library</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="admin.html">
+                <span class="material-symbols-outlined">settings</span>
+                <span>Admin Panel</span>
+            </a>
+            <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg font-label-md text-label-md" href="emergency.html">
+                <span class="material-symbols-outlined">warning</span>
+                <span>Emergency Help</span>
+            </a>
+        </nav>
+    </div>
+</div>
+
+<!-- Main Content -->
+<main class="flex-grow md:ml-64 min-h-screen pb-24 md:pb-0 flex flex-col">
+    <main class="content-area">
+
+        <h1>Dashboard</h1>
+
+        <!-- ADD HERE -->
+        <div class="glass-card p-6 rounded-xl mb-6">
+            <h2 id="welcomeUser" class="text-2xl font-bold text-primary">
+                Welcome User
+            </h2>
+
+            <p class="text-on-surface-variant mt-2">
+                Here's a quick overview of your LegalEase AI activity.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3>Total Documents</h3>
+                <h1 id="totalDocuments">0</h1>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3>Total Chats</h3>
+                <h1 id="totalChats">0</h1>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3>Latest Document</h3>
+                <p id="latestDocument">None</p>
+            </div>
+
+            <div class="glass-card p-6 rounded-xl">
+                <h3>Latest Chat</h3>
+                <p id="latestChat">None</p>
+            </div>
+
+        </div>
+
+    </main>
+    <!-- TopNavBar (Mobile) -->
+    <header class="md:hidden sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm shrink-0">
+        <div class="flex items-center space-x-sm">
+            <span class="material-symbols-outlined text-primary text-2xl">balance</span>
+            <span class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-primary"><a href="index.html">LegalEase AI</a></span>
+        </div>
+        <div class="flex items-center space-x-md text-primary">
+            <button class="p-1 rounded-full relative" id="mobile-notifications-btn">
+                <span class="material-symbols-outlined">notifications</span>
+                <span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full"></span>
+            </button>
+            <button class="p-1 rounded-full" id="mobile-menu-toggle">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Top Area (Desktop) -->
+    <div class="hidden md:flex justify-end items-center p-lg space-x-md shrink-0">
+        <!-- Desktop Notifications -->
+        <div class="relative">
+            <span id="notifications-trigger" class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-primary transition-colors text-2xl">notifications</span>
+            <span class="absolute top-0 right-0 w-2 h-2 bg-error rounded-full pointer-events-none"></span>
+            <!-- Notifications Dropdown -->
+            <div id="notifications-dropdown" class="absolute right-0 top-full mt-2 w-64 bg-surface-container-high border border-outline-variant rounded-lg p-2 hidden flex-col shadow-lg z-30">
+                <div class="px-2 py-1 text-xs font-bold text-outline border-b border-outline-variant/30 uppercase tracking-wide">Alert Notifications</div>
+                <button class="text-left p-2 hover:bg-surface-container rounded text-xs text-on-surface font-semibold flex flex-col gap-1 notif-item" data-target="analyzer.html?doc=Master_Services_Agreement_Draft_v2.docx">
+                    <span>Document Reviewed</span>
+                    <span class="text-[10px] text-on-surface-variant">Master_Services_Agreement analyzed successfully.</span>
+                </button>
+                <button class="text-left p-2 hover:bg-surface-container rounded text-xs text-on-surface border-t border-outline-variant/20 font-semibold flex flex-col gap-1 notif-item" data-target="navigator.html">
+                    <span>LLC Registration</span>
+                    <span class="text-[10px] text-on-surface-variant">Your Delaware LLC process tracker has updated steps.</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center space-x-sm cursor-pointer hover:bg-surface-container-low p-2 rounded-lg transition-colors">
+            <img class="w-10 h-10 rounded-full object-cover border border-outline-variant" data-alt="A professional headshot of a user, modern corporate minimalism, well-lit, shallow depth of field, high resolution." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqxRxo9lF_vfvyPQR0pe8JlOUc5G5K9zUZ4Gs97ivTlSNU_DzDMsyf_4C_zOsa9Q126zyu5N-7OQlizo8aqAwPykWEMxv0vH8w8MiA5aTKr_4Aql5keNG_rQjDgEFGkgwHwMuRnIgfKRIXc-X9qFy4BMnqW_wxwtB7VQS31HWpKfDt3isvJNAWuzEo1qkNRGkfTb2Lts7PKpeIXETZYCDViTfs0PfcKszVOvA05YkY87YAPWaUCrAU4hi-Qzb3qObT_E3xWeiB-evl"
+            />
+            <div class="flex flex-col">
+                <span class="font-label-md text-label-md text-on-surface font-semibold">Alex Carter</span>
+                <span class="font-label-sm text-label-sm text-on-surface-variant">Standard Tier</span>
+            </div>
+            <span class="material-symbols-outlined text-on-surface-variant text-sm">expand_more</span>
+        </div>
+    </div>
+
+    <div class="p-lg md:p-xl max-w-container-max mx-auto space-y-xl w-full flex-grow">
+        <section>
+            <h2 class="font-headline-lg text-headline-lg md:text-display-lg font-bold text-on-surface mb-sm">Welcome back, Alex.</h2>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-lg">Here is your intelligence overview for today.</p>
+        </section>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-lg">
+
+            <!-- Recent Queries (Spans 8 cols) -->
+            <div class="glass-card rounded-xl p-lg md:col-span-8 flex flex-col">
+                <div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+                    <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-primary">manage_search</span> Recent Queries
+                    </h3>
+                    <a class="font-label-md text-label-md text-primary hover:underline" href="assistant.html">View Assistant</a>
+                </div>
+                <div class="space-y-sm flex-grow" id="recent-queries-list">
+                    <!-- Query item 1 -->
+                    <a href="analyzer.html?doc=Employment_Agreement_Tech_Corp.docx" class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group">
+                        <div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+                            <span class="material-symbols-outlined">description</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Employment Contract Analysis - Tech Corp</h4>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Reviewing non-compete clauses against current state law.</p>
+                        </div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">2h ago</span>
+                    </a>
+
+                    <!-- Query item 2 -->
+                    <a href="assistant.html?q=What+are+my+rights+if+my+landlord+refuses+to+return+my+security+deposit?" class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group ai-highlight bg-surface-container-lowest/30">
+                        <div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+                            <span class="material-symbols-outlined text-secondary">smart_toy</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">AI Summary: Landlord disputes regarding security deposits</h4>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Automated risk assessment complete. 3 flags found.</p>
+                        </div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Yesterday</span>
+                    </a>
+
+                    <!-- Query item 3 -->
+                    <a href="assistant.html?q=Intellectual+property+precedent+cases+infringement+2023" class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group">
+                        <div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+                            <span class="material-symbols-outlined">gavel</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">Precedent Search: Intellectual Property</h4>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">Software patent infringement cases 2020-2023.</p>
+                        </div>
+                        <span class="font-label-sm text-label-sm text-on-surface-variant whitespace-nowrap">Oct 24</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Progress Tracking (Spans 4 cols) -->
+            <div class="glass-card rounded-xl p-lg md:col-span-4 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm mb-md">
+                        <span class="material-symbols-outlined text-primary">monitoring</span> Active Navigations
+                    </h3>
+                    <p class="font-label-sm text-label-sm text-on-surface-variant mb-lg">Track your ongoing legal compliance workflows.</p>
+                </div>
+                <div class="space-y-md flex-grow">
+                    <!-- Progress Item 1 -->
+                    <a href="navigator.html" class="block hover:bg-surface-container-low/50 p-2 rounded transition-colors group">
+                        <div class="flex justify-between font-label-md text-label-md mb-xs text-on-surface group-hover:text-primary">
+                            <span>Data Privacy Audit</span>
+                            <span class="text-primary font-bold">75%</span>
+                        </div>
+                        <div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+                            <div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+                        </div>
+                    </a>
+                    <!-- Progress Item 2 -->
+                    <a href="navigator.html" class="block hover:bg-surface-container-low/50 p-2 rounded transition-colors group">
+                        <div class="flex justify-between font-label-md text-label-md mb-xs text-on-surface group-hover:text-secondary">
+                            <span>Vendor Agreement Renewal</span>
+                            <span class="text-secondary font-bold">30%</span>
+                        </div>
+                        <div class="w-full bg-surface-variant rounded-full h-2 overflow-hidden">
+                            <div class="bg-secondary-container h-2 rounded-full" style="width: 30%"></div>
+                        </div>
+                    </a>
+                </div>
+                <a href="navigator.html" class="mt-lg w-full py-2 border border-outline-variant text-on-surface rounded-lg font-label-md text-label-md hover:bg-surface-container-low transition-colors block text-center">
+                    View All Workflows
+                </a>
+            </div>
+
+            <!-- Uploaded Documents (Spans 6 cols) -->
+            <div class="glass-card rounded-xl p-lg md:col-span-6">
+                <div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+                    <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-primary">folder_open</span> Recent Documents
+                    </h3>
+                    <a href="analyzer.html" class="text-primary hover:bg-primary-container hover:text-on-primary-container p-1 rounded-md transition-colors">
+                        <span class="material-symbols-outlined text-xl">add</span>
+                    </a>
+                </div>
+                <div class="grid grid-cols-3 gap-md" id="recent-docs-grid">
+                    <!-- Doc 1 -->
+                    <a href="analyzer.html?doc=Q3_Financial_Audit.pdf" class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-sm" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                        <span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">Q3_Financial_Audit.pdf</span>
+                    </a>
+                    <!-- Doc 2 -->
+                    <a href="analyzer.html?doc=Master_Services_Agreement_Draft_v2.docx" class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+                        <span class="material-symbols-outlined text-4xl text-primary mb-sm" style="font-variation-settings: 'FILL' 1;">article</span>
+                        <span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">Master_Services_Agreement.docx</span>
+                    </a>
+                    <!-- Doc 3 -->
+                    <a href="analyzer.html?doc=Employee_Handbook_2024.pdf" class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-sm" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                        <span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">Employee_Handbook_2024.pdf</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Saved Guides (Spans 6 cols) -->
+            <div class="glass-card rounded-xl p-lg md:col-span-6">
+                <div class="flex justify-between items-center mb-md border-b border-outline-variant/30 pb-sm">
+                    <h3 class="font-headline-md text-headline-md text-on-surface flex items-center gap-sm">
+                        <span class="material-symbols-outlined text-primary">bookmark</span> Saved Guides &amp; Schemes
+                    </h3>
+                </div>
+                <ul class="space-y-sm flex-grow">
+                    <!-- Saved 1 -->
+                    <li class="flex items-center gap-md p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+                        <div class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm">account_balance</span>
+                        </div>
+                        <a href="rights.html" class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors flex-grow">Corporate Structuring Best Practices</a>
+                        <span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
+                    </li>
+                    <!-- Saved 2 -->
+                    <li class="flex items-center gap-md p-2 hover:bg-surface-container-low rounded-lg cursor-pointer transition-colors group">
+                        <div class="w-8 h-8 rounded bg-tertiary-container text-on-tertiary-container flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm">public</span>
+                        </div>
+                        <a href="rights.html" class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors flex-grow">GDPR Data Privacy Guidelines 2026</a>
+                        <span class="material-symbols-outlined text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity text-sm">arrow_forward</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant mt-auto shrink-0">
+        <div class="font-headline-md text-headline-md font-black text-on-surface">LegalEase AI</div>
+        <div class="font-label-sm text-label-sm text-primary-fixed-dim">© 2026 LegalEase AI. Professional Legal Intelligence.</div>
+        <div class="flex space-x-md font-label-sm text-label-sm text-on-surface-variant">
+            <a class="hover:text-primary hover:underline transition-all" href="rights.html">Library Resources</a>
+            <a class="hover:text-primary hover:underline transition-all" href="emergency.html">Emergency Support</a>
+        </div>
+    </footer>
+</main>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // Mobile Navigation drawer
+        const drawerToggle = document.getElementById('mobile-menu-toggle');
+        const drawerClose = document.getElementById('mobile-drawer-close');
+        const drawer = document.getElementById('mobile-drawer');
+        if (drawerToggle && drawer && drawerClose) {
+            drawerToggle.addEventListener('click', () => drawer.classList.remove('hidden'));
+            drawerClose.addEventListener('click', () => drawer.classList.add('hidden'));
+            drawer.addEventListener('click', (e) => {
+                if (e.target === drawer) drawer.classList.add('hidden');
+            });
+        }
+
+        // ── Auth guard + inject user name ────────────────────────────────────
+        API.requireAuth();
+        const user = API.getUser();
+        if (user) {
+            // Update greeting
+            const greetEl = document.querySelector('h2.font-headline-lg, h2.font-display-lg');
+            if (greetEl) greetEl.textContent = `Welcome back, ${user.name.split(' ')[0]}.`;
+            // Update desktop user panel
+            const userNameEl = document.querySelector('.font-label-md.font-semibold');
+            if (userNameEl) userNameEl.textContent = user.name;
+            const userTierEl = document.querySelector('.font-label-sm.text-on-surface-variant');
+            if (userTierEl) userTierEl.textContent = user.tier || 'Standard Tier';
+        }
+
+        // ── Load real chat history into "Recent Queries" panel ───────────────
+        async function loadRecentChats() {
+            const listEl = document.getElementById('recent-queries-list');
+            if (!listEl) return;
+            try {
+                const chats = await API.getChatHistory();
+                if (chats.length === 0) return; // Keep placeholder content
+                listEl.innerHTML = chats.slice(0, 5).map(chat => `
+                    <a href="assistant.html" data-chat-id="${chat._id}"
+                       class="flex items-start gap-md p-md hover:bg-surface-container-lowest/50 rounded-lg transition-colors cursor-pointer group load-chat-link">
+                        <div class="bg-surface-container p-sm rounded-lg group-hover:bg-primary-container group-hover:text-on-primary-container transition-colors">
+                            <span class="material-symbols-outlined">smart_toy</span>
+                        </div>
+                        <div class="flex-grow">
+                            <h4 class="font-label-md text-label-md text-on-surface group-hover:text-primary transition-colors">${escapeHtml(chat.topic)}</h4>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">${new Date(chat.updatedAt).toLocaleDateString()}</p>
+                        </div>
+                    </a>`).join('');
+            } catch (e) {
+                console.warn('Could not load chat history:', e.message);
+            }
+        }
+
+        // ── Load real documents into "Recent Documents" panel ────────────────
+        async function loadRecentDocuments() {
+            const docsEl = document.getElementById('recent-docs-grid');
+            if (!docsEl) return;
+            try {
+                const docs = await API.getDocuments();
+                if (docs.length === 0) return;
+                docsEl.innerHTML = docs.slice(0, 3).map(doc => `
+                    <a href="analyzer.html" class="flex flex-col items-center p-sm hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/50">
+                        <span class="material-symbols-outlined text-4xl text-on-surface-variant mb-sm" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                        <span class="font-label-sm text-label-sm text-center text-on-surface line-clamp-2">${escapeHtml(doc.fileName)}</span>
+                        <span class="font-label-sm text-label-sm text-outline mt-xs">${doc.docType}</span>
+                    </a>`).join('');
+            } catch (e) {
+                console.warn('Could not load documents:', e.message);
+            }
+        }
+
+        loadRecentChats();
+        loadRecentDocuments();
+
+        // ── Desktop Notifications ────────────────────────────────────────────
+        const notifTrigger = document.getElementById('notifications-trigger');
+        const notifDropdown = document.getElementById('notifications-dropdown');
+        if (notifTrigger && notifDropdown) {
+            notifTrigger.addEventListener('click', (e) => {
+                e.stopPropagation();
+                notifDropdown.classList.toggle('hidden');
+            });
+            document.addEventListener('click', () => notifDropdown.classList.add('hidden'));
+            document.querySelectorAll('.notif-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    const target = item.getAttribute('data-target');
+                    if (target) window.location.href = target;
+                });
+            });
+        }
+
+        const mobileNotifBtn = document.getElementById('mobile-notifications-btn');
+        if (mobileNotifBtn) {
+            mobileNotifBtn.addEventListener('click', () => {
+                showToast("Check your recent queries and documents above.");
+            });
+        }
+
+        function escapeHtml(t) {
+            return String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary border border-outline-variant font-label-md text-xs py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => toast.remove(), 300);
+            }, 2500);
+        }
+    });
+    document.addEventListener("DOMContentLoaded", async() => {
+
+        try {
+
+            const chats = await API.getChatHistory();
+            const documents = await API.getDocuments();
+
+            document.getElementById("totalChats").innerText =
+                chats.length;
+
+            document.getElementById("totalDocuments").innerText =
+                documents.length;
+
+            if (documents.length > 0) {
+                document.getElementById("latestDocument").innerText =
+                    documents[0].fileName;
+            }
+
+            if (chats.length > 0) {
+                document.getElementById("latestChat").innerText =
+                    chats[0].topic;
+            }
+
+            const user = API.getUser();
+
+            if (user) {
+                const welcome = document.getElementById("welcomeUser");
+                if (welcome) {
+                    welcome.innerText = `Welcome, ${user.name}`;
+                }
+            }
+
+        } catch (err) {
+            console.error("Dashboard Error:", err);
+        }
+
+    });
+</script>
+</body>
+
+</html>
+const notifDropdown = document.getElementById('notifications-dropdown'); if (notifTrigger && notifDropdown) { notifTrigger.addEventListener('click', (e) => { e.stopPropagation(); notifDropdown.classList.toggle('hidden'); }); document.addEventListener('click',
+() => notifDropdown.classList.add('hidden')); // Notification click redirect document.querySelectorAll('.notif-item').forEach(item => { item.addEventListener('click', () => { const target = item.getAttribute('data-target'); if (target) { window.location.href
+= target; } }); }); } // Mobile Notifications click notice const mobileNotifBtn = document.getElementById('mobile-notifications-btn'); if (mobileNotifBtn) { mobileNotifBtn.addEventListener('click', () => { showToast("You have 2 unread notifications. Check
+dashboard on desktop."); }); } function showToast(msg) { const toast = document.createElement('div'); toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary border border-outline-variant font-label-md text-xs
+py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300'; toast.innerText = msg; document.body.appendChild(toast); setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => document.body.removeChild(toast), 300); }, 2500); } });
+</script>
+</body>
+
+</html>

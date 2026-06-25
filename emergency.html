@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Emergency Legal Help - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Work+Sans:wght@400;500&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#152031",
+                    "on-primary": "#472a00",
+                    "on-secondary-container": "#00302e",
+                    "on-tertiary-fixed": "#001e2d",
+                    "primary-fixed": "#ffddb8",
+                    "surface-container-highest": "#2a3548",
+                    "inverse-surface": "#d8e3fb",
+                    "secondary-fixed-dim": "#66d8d2",
+                    "outline-variant": "#534434",
+                    "on-surface-variant": "#d8c3ad",
+                    "error-container": "#93000a",
+                    "primary-container": "#f59e0b",
+                    "on-tertiary-fixed-variant": "#004c6a",
+                    "primary-fixed-dim": "#ffb95f",
+                    "surface-dim": "#081425",
+                    "on-background": "#d8e3fb",
+                    "secondary-container": "#1ca19b",
+                    "surface-container-lowest": "#040e1f",
+                    "on-secondary-fixed": "#00201e",
+                    "on-tertiary": "#00344a",
+                    "inverse-on-surface": "#263143",
+                    "secondary": "#66d8d2",
+                    "surface-container-low": "#111c2d",
+                    "surface-container-high": "#1f2a3c",
+                    "on-error-container": "#ffdad6",
+                    "secondary-fixed": "#84f5ee",
+                    "inverse-primary": "#855300",
+                    "on-surface": "#d8e3fb",
+                    "tertiary-fixed-dim": "#7fd0ff",
+                    "surface-variant": "#2a3548",
+                    "primary": "#ffc174",
+                    "on-primary-fixed": "#2a1700",
+                    "surface": "#081425",
+                    "on-secondary-fixed-variant": "#00504d",
+                    "on-primary-fixed-variant": "#653e00",
+                    "tertiary": "#8fd5ff",
+                    "on-tertiary-container": "#004966",
+                    "on-error": "#690005",
+                    "on-primary-container": "#613b00",
+                    "surface-tint": "#ffb95f",
+                    "outline": "#a08e7a",
+                    "tertiary-fixed": "#c5e7ff",
+                    "error": "#ffb4ab",
+                    "on-secondary": "#003735",
+                    "background": "#081425",
+                    "surface-bright": "#2f3a4c",
+                    "tertiary-container": "#1abdff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "spacing": {
+                    "sm": "8px",
+                    "base": "4px",
+                    "xl": "40px",
+                    "xs": "4px",
+                    "container-max": "1280px",
+                    "lg": "24px",
+                    "md": "16px",
+                    "gutter": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg-mobile": ["Domine"],
+                    "display-lg": ["Domine"],
+                    "label-md": ["JetBrains Mono"],
+                    "body-lg": ["Work Sans"],
+                    "body-md": ["Work Sans"],
+                    "label-sm": ["JetBrains Mono"],
+                    "headline-md": ["Domine"],
+                    "headline-lg": ["Domine"]
+            },
+            "fontSize": {
+                    "headline-lg-mobile": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "500"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+    <style>
+        .glass-panel {
+            background-color: rgba(31, 42, 60, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(160, 142, 122, 0.2);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        .emergency-btn-pulse {
+            animation: pulse-red 2s infinite;
+        }
+        @keyframes pulse-red {
+            0% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 180, 171, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 180, 171, 0); }
+        }
+        
+        /* Ringing simulation keyframes */
+        @keyframes ring-animation {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .ringing-glow {
+            animation: ring-animation 1s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background antialiased selection:bg-primary-container selection:text-on-primary-container min-h-screen flex flex-col">
+
+<!-- Top Navigation Area -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-lg py-sm max-w-container-max mx-auto bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm">
+    <a class="flex items-center gap-sm text-primary hover:bg-surface-container-low/50 transition-colors py-1 px-2 rounded" href="dashboard.html">
+        <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">arrow_back</span>
+        <span class="font-body-md text-body-md">Return to Dashboard</span>
+    </a>
+    <div class="font-headline-lg text-headline-lg font-bold text-primary"><a href="index.html">LegalEase AI</a></div>
+    <div class="w-[80px]"></div> <!-- Spacer to balance flex-between -->
+</header>
+
+<!-- Main Content Canvas -->
+<main class="flex-grow w-full max-w-container-max mx-auto px-md md:px-lg lg:px-xl pb-2xl flex flex-col items-center">
+    <!-- Hero / Context Section -->
+    <div class="w-full max-w-3xl text-center mt-lg mb-xl md:mb-2xl">
+        <div class="inline-flex items-center gap-sm bg-error-container text-on-error-container px-md py-sm rounded-full mb-md">
+            <span class="material-symbols-outlined text-error" style="font-variation-settings: 'FILL' 1;">warning</span>
+            <span class="font-label-md text-label-md font-bold uppercase tracking-wider">Emergency Legal Assistance</span>
+        </div>
+        <h1 class="font-display-lg text-display-lg font-bold text-on-background mb-md hidden md:block">Immediate Support Needed</h1>
+        <h1 class="font-headline-lg-mobile text-headline-lg-mobile font-bold text-on-background mb-md md:hidden">Immediate Support</h1>
+        <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+            Select your emergency type below for immediate guidance and direct helpline access. If you are in immediate physical danger, call local emergency services (911/112) first.
+        </p>
+    </div>
+    
+    <!-- Emergency Categories Bento Grid -->
+    <div class="w-full grid grid-cols-1 md:grid-cols-2 gap-lg md:gap-xl max-w-5xl mx-auto">
+        <!-- Cyber Crime Card -->
+        <article class="glass-panel rounded-xl p-lg md:p-xl flex flex-col h-full border-t-4 border-t-error">
+            <div class="flex items-start justify-between mb-md">
+                <div class="flex items-center gap-sm">
+                    <div class="p-sm bg-error/10 rounded-lg text-error">
+                        <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">security</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Cyber Crime</h2>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest rounded-lg p-md mb-lg border border-outline-variant/30 flex-grow">
+                <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Immediate Actions</h3>
+                <ul class="space-y-sm text-sm" data-category="cyber">
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Do not delete any emails, messages, or logs related to the incident.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Take screenshots of the offending content or unauthorized transactions immediately.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Change passwords for affected accounts using a different, secure device.</span>
+                    </li>
+                </ul>
+            </div>
+            <button class="w-full bg-error text-on-error font-label-md text-label-md py-md px-lg rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity emergency-btn-pulse call-trigger" data-number="1930" data-name="Cyber Crime Helpline">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+                Call Cyber Helpline (1930)
+            </button>
+        </article>
+        
+        <!-- Domestic Violence Card -->
+        <article class="glass-panel rounded-xl p-lg md:p-xl flex flex-col h-full border-t-4 border-t-error">
+            <div class="flex items-start justify-between mb-md">
+                <div class="flex items-center gap-sm">
+                    <div class="p-sm bg-error/10 rounded-lg text-error">
+                        <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">home_health</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Domestic Violence</h2>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest rounded-lg p-md mb-lg border border-outline-variant/30 flex-grow">
+                <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Immediate Actions</h3>
+                <ul class="space-y-sm text-sm" data-category="domestic">
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Ensure your physical safety first. Move to a secure location if possible.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Keep important documents (ID, passport, bank details) accessible.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Contact a trusted friend or family member about your situation.</span>
+                    </li>
+                </ul>
+            </div>
+            <button class="w-full bg-error text-on-error font-label-md text-label-md py-md px-lg rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity emergency-btn-pulse call-trigger" data-number="1091" data-name="Women Helpline">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+                Call Women Helpline (1091)
+            </button>
+        </article>
+        
+        <!-- Fraud Complaint Card -->
+        <article class="glass-panel rounded-xl p-lg md:p-xl flex flex-col h-full border-t-4 border-t-primary-container">
+            <div class="flex items-start justify-between mb-md">
+                <div class="flex items-center gap-sm">
+                    <div class="p-sm bg-primary-container/10 rounded-lg text-primary-container">
+                        <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Fraud Complaint</h2>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest rounded-lg p-md mb-lg border border-outline-variant/30 flex-grow">
+                <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Immediate Actions</h3>
+                <ul class="space-y-sm text-sm" data-category="fraud">
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Contact your bank immediately to block affected cards and freeze accounts.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Gather all communication, receipts, and transaction IDs related to the fraud.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Do not make any further payments or share OTPs with anyone.</span>
+                    </li>
+                </ul>
+            </div>
+            <button class="w-full bg-primary-container text-on-primary-container font-label-md text-label-md py-md px-lg rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity call-trigger" data-number="1930" data-name="Financial Fraud Helpline">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+                Call Financial Fraud (1930)
+            </button>
+        </article>
+        
+        <!-- Women Safety Card -->
+        <article class="glass-panel rounded-xl p-lg md:p-xl flex flex-col h-full border-t-4 border-t-error">
+            <div class="flex items-start justify-between mb-md">
+                <div class="flex items-center gap-sm">
+                    <div class="p-sm bg-error/10 rounded-lg text-error">
+                        <span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">woman</span>
+                    </div>
+                    <h2 class="font-headline-md text-headline-md font-bold text-on-surface">Women Safety</h2>
+                </div>
+            </div>
+            <div class="bg-surface-container-lowest rounded-lg p-md mb-lg border border-outline-variant/30 flex-grow">
+                <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Immediate Actions</h3>
+                <ul class="space-y-sm text-sm" data-category="safety">
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Move to a well-lit, public area if you feel threatened or are being followed.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Share your live location with trusted contacts immediately.</span>
+                    </li>
+                    <li class="flex items-start gap-sm">
+                        <input type="checkbox" class="mt-1 rounded border-outline-variant bg-surface-container text-primary focus:ring-primary action-check"/>
+                        <span class="font-body-md text-on-surface">Note down details of the perpetrator or vehicle if safe to do so.</span>
+                    </li>
+                </ul>
+            </div>
+            <button class="w-full bg-error text-on-error font-label-md text-label-md py-md px-lg rounded-lg flex items-center justify-center gap-sm hover:opacity-90 transition-opacity emergency-btn-pulse call-trigger" data-number="112" data-name="National Emergency Services">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">call</span>
+                Call Emergency Services (112)
+            </button>
+        </article>
+    </div>
+</main>
+
+<!-- Calling Screen Overlay Simulation -->
+<div id="calling-modal" class="fixed inset-0 bg-black/90 z-50 flex items-center justify-center hidden">
+    <div class="flex flex-col items-center max-w-sm text-center">
+        <h3 class="font-headline-lg text-primary mb-sm font-bold" id="ringing-name">Cyber Helpline</h3>
+        <p class="font-label-md text-on-surface-variant mb-xl tracking-wider text-sm" id="ringing-number">Calling (1930)...</p>
+        
+        <!-- Calling pulse visual -->
+        <div class="w-24 h-24 bg-error/20 border-2 border-error text-error rounded-full flex items-center justify-center mb-2xl ringing-glow">
+            <span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">call</span>
+        </div>
+        
+        <button class="bg-error text-on-error w-16 h-16 rounded-full flex items-center justify-center shadow-lg hover:brightness-90 transition-all" id="end-call-btn">
+            <span class="material-symbols-outlined text-2xl">call_end</span>
+        </button>
+    </div>
+</div>
+
+<!-- Footer Area -->
+<footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md bg-surface-container-lowest border-t border-outline-variant mt-auto">
+    <div class="font-headline-md text-headline-md font-black text-on-surface">LegalEase AI</div>
+    <p class="font-label-sm text-label-sm text-on-surface-variant">© 2026 LegalEase AI. Professional Legal Intelligence. For immediate life-threatening emergencies, always dial local emergency services first.</p>
+</footer>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const callingModal = document.getElementById('calling-modal');
+        const ringingName = document.getElementById('ringing-name');
+        const ringingNumber = document.getElementById('ringing-number');
+        const endCallBtn = document.getElementById('end-call-btn');
+
+        // Calling triggers
+        document.querySelectorAll('.call-trigger').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const name = btn.getAttribute('data-name');
+                const number = btn.getAttribute('data-number');
+                
+                ringingName.innerText = name;
+                ringingNumber.innerText = `Calling (${number})...`;
+                
+                callingModal.classList.remove('hidden');
+            });
+        });
+
+        // End Call Trigger
+        if (endCallBtn) {
+            endCallBtn.addEventListener('click', () => {
+                callingModal.classList.add('hidden');
+                showToast("Call ended.");
+            });
+        }
+
+        // Action items completion toast
+        document.querySelectorAll('.action-check').forEach(box => {
+            box.addEventListener('change', () => {
+                const list = box.closest('ul');
+                const checkboxes = list.querySelectorAll('.action-check');
+                const allChecked = Array.from(checkboxes).every(c => c.checked);
+                
+                if (allChecked) {
+                    const category = list.getAttribute('data-category');
+                    let catName = "Emergency";
+                    if (category === 'cyber') catName = "Cyber Crime";
+                    if (category === 'domestic') catName = "Domestic Violence";
+                    if (category === 'fraud') catName = "Fraud Complaint";
+                    if (category === 'safety') catName = "Women Safety";
+                    
+                    showToast(`All ${catName} safety guidelines checked!`);
+                }
+            });
+        });
+
+        function showToast(msg) {
+            const toast = document.createElement('div');
+            toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest border border-outline-variant text-primary font-label-md text-xs py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300';
+            toast.innerText = msg;
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, 2500);
+        }
+    });
+</script>
+</body>
+</html>

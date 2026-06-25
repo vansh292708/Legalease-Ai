@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Rights Awareness Dashboard - LegalEase AI</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Domine:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Work+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container": "#152031",
+                        "on-primary": "#472a00",
+                        "on-secondary-container": "#00302e",
+                        "on-tertiary-fixed": "#001e2d",
+                        "primary-fixed": "#ffddb8",
+                        "surface-container-highest": "#2a3548",
+                        "inverse-surface": "#d8e3fb",
+                        "secondary-fixed-dim": "#66d8d2",
+                        "outline-variant": "#534434",
+                        "on-surface-variant": "#d8c3ad",
+                        "error-container": "#93000a",
+                        "primary-container": "#f59e0b",
+                        "on-tertiary-fixed-variant": "#004c6a",
+                        "primary-fixed-dim": "#ffb95f",
+                        "surface-dim": "#081425",
+                        "on-background": "#d8e3fb",
+                        "secondary-container": "#1ca19b",
+                        "surface-container-lowest": "#040e1f",
+                        "on-secondary-fixed": "#00201e",
+                        "on-tertiary": "#00344a",
+                        "inverse-on-surface": "#263143",
+                        "secondary": "#66d8d2",
+                        "surface-container-low": "#111c2d",
+                        "surface-container-high": "#1f2a3c",
+                        "on-error-container": "#ffdad6",
+                        "secondary-fixed": "#84f5ee",
+                        "inverse-primary": "#855300",
+                        "on-surface": "#d8e3fb",
+                        "tertiary-fixed-dim": "#7fd0ff",
+                        "surface-variant": "#2a3548",
+                        "primary": "#ffc174",
+                        "on-primary-fixed": "#2a1700",
+                        "surface": "#081425",
+                        "on-secondary-fixed-variant": "#00504d",
+                        "on-primary-fixed-variant": "#653e00",
+                        "tertiary": "#8fd5ff",
+                        "on-tertiary-container": "#004966",
+                        "on-error": "#690005",
+                        "on-primary-container": "#613b00",
+                        "surface-tint": "#ffb95f",
+                        "outline": "#a08e7a",
+                        "tertiary-fixed": "#c5e7ff",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003735",
+                        "background": "#081425",
+                        "surface-bright": "#2f3a4c",
+                        "tertiary-container": "#1abdff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.125rem",
+                        "lg": "0.25rem",
+                        "xl": "0.5rem",
+                        "full": "0.75rem"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Domine"],
+                        "display-lg": ["Domine"],
+                        "label-md": ["JetBrains Mono"],
+                        "body-lg": ["Work Sans"],
+                        "body-md": ["Work Sans"],
+                        "label-sm": ["JetBrains Mono"],
+                        "headline-md": ["Domine"],
+                        "headline-lg": ["Domine"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "600"
+                        }],
+                        "display-lg": ["48px", {
+                            "lineHeight": "56px",
+                            "letterSpacing": "-0.02em",
+                            "fontWeight": "700"
+                        }],
+                        "label-md": ["14px", {
+                            "lineHeight": "20px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "body-lg": ["18px", {
+                            "lineHeight": "28px",
+                            "fontWeight": "400"
+                        }],
+                        "body-md": ["16px", {
+                            "lineHeight": "24px",
+                            "fontWeight": "400"
+                        }],
+                        "label-sm": ["12px", {
+                            "lineHeight": "16px",
+                            "letterSpacing": "0.05em",
+                            "fontWeight": "500"
+                        }],
+                        "headline-md": ["24px", {
+                            "lineHeight": "32px",
+                            "fontWeight": "500"
+                        }],
+                        "headline-lg": ["32px", {
+                            "lineHeight": "40px",
+                            "fontWeight": "600"
+                        }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #081425;
+        }
+        
+        .glass-card {
+            background-color: rgba(21, 32, 49, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(83, 68, 52, 0.5);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.2), 0 2px 4px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .slide-over {
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        
+        .slide-over-closed {
+            transform: translateX(100%);
+        }
+        
+        .slide-over-open {
+            transform: translateX(0);
+        }
+        /* ── CORE LAYOUT FIX ──
+           The sidebar is fixed at w-64 = 256px.
+           The page wrapper uses flex; on md+ the sidebar sits outside flow (fixed),
+           so we push the content area with a left margin equal to the sidebar width.
+           We do NOT apply max-w on the wrapper itself — we let the inner content
+           constrain width — otherwise the wrapper fights the sidebar margin.
+        */
+        
+        .page-shell {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        
+        @media (min-width: 768px) {
+            .content-area {
+                margin-left: 256px;
+                /* matches sidebar w-64 */
+                width: calc(100% - 256px);
+            }
+        }
+    </style>
+</head>
+
+<body class="text-on-background bg-background font-body-md antialiased overflow-x-hidden">
+
+    <div class="page-shell">
+
+        <!-- ── SIDEBAR (Desktop, Fixed) ── -->
+        <nav class="hidden md:flex h-full w-64 fixed left-0 top-0 bg-surface-container border-r border-outline-variant shadow-md flex-col p-4 space-y-4 z-40">
+            <div class="flex items-center gap-3 mb-6 px-2">
+                <span class="material-symbols-outlined text-primary text-[32px]" style="font-variation-settings: 'FILL' 1;">balance</span>
+                <div>
+                    <h1 class="font-bold text-primary text-xl" style="font-family: Domine;"><a href="index.html">LegalEase AI</a></h1>
+                    <p class="text-on-surface-variant" style="font-family: 'JetBrains Mono'; font-size: 12px;">Intelligence Suite</p>
+                </div>
+            </div>
+            <a href="analyzer.html" class="w-full bg-primary-container text-on-primary font-bold py-2 rounded-lg hover:opacity-90 transition-opacity mb-4 flex justify-center items-center gap-2 shadow-sm" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                <span class="material-symbols-outlined text-lg">add</span> New Analysis
+            </a>
+            <div class="flex-grow space-y-1">
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="assistant.html">
+                    <span class="material-symbols-outlined">smart_toy</span>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 14px;">Assistant</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="dashboard.html">
+                    <span class="material-symbols-outlined">history</span>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 14px;">Dashboard</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 bg-primary text-on-primary rounded-lg font-bold transition-all scale-95 duration-150" href="rights.html">
+                    <span class="material-symbols-outlined">menu_book</span>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 14px;">Library</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="admin.html">
+                    <span class="material-symbols-outlined">settings</span>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 14px;">Admin Panel</span>
+                </a>
+            </div>
+            <div class="pt-4 border-t border-outline-variant/30 space-y-1 mt-auto">
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="emergency.html">
+                    <span class="material-symbols-outlined">warning</span>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 14px;">Emergency Help</span>
+                </a>
+                <a class="flex items-center gap-3 px-3 py-2 text-on-surface-variant hover:bg-surface-container-high rounded-lg transition-all" href="index.html">
+                    <span class="material-symbols-outlined">logout</span>
+                    <span style="font-family: 'JetBrains Mono'; font-size: 14px;">Exit Suite</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- ── TOP NAV (Mobile) ── -->
+        <header class="md:hidden sticky top-0 w-full z-50 bg-surface-dim/80 backdrop-blur-xl border-b border-outline-variant shadow-sm flex justify-between items-center px-6 py-3">
+            <div class="flex items-center gap-3">
+                <span class="material-symbols-outlined text-primary text-[28px]" style="font-variation-settings: 'FILL' 1;">balance</span>
+                <span class="font-bold text-primary text-2xl" style="font-family: Domine;"><a href="index.html">LegalEase AI</a></span>
+            </div>
+            <button class="text-on-surface-variant hover:text-primary" id="mobile-menu-toggle">
+        <span class="material-symbols-outlined text-[28px]">menu</span>
+    </button>
+        </header>
+
+        <!-- ── MOBILE DRAWER ── -->
+        <div class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex-col" id="mobile-drawer">
+            <div class="w-64 h-full bg-surface-container border-r border-outline-variant p-4 flex flex-col space-y-4">
+                <div class="flex justify-between items-center px-2">
+                    <span class="font-bold text-primary text-xl" style="font-family: Domine;">LegalEase AI</span>
+                    <button class="text-on-surface-variant" id="mobile-drawer-close">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+                </div>
+                <nav class="flex-1 space-y-2 mt-6">
+                    <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg" style="font-family: 'JetBrains Mono'; font-size: 14px;" href="assistant.html">
+                        <span class="material-symbols-outlined">smart_toy</span><span>Assistant</span>
+                    </a>
+                    <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg" style="font-family: 'JetBrains Mono'; font-size: 14px;" href="dashboard.html">
+                        <span class="material-symbols-outlined">history</span><span>Dashboard</span>
+                    </a>
+                    <a class="flex items-center space-x-3 p-3 bg-primary text-on-primary rounded-lg font-bold" style="font-family: 'JetBrains Mono'; font-size: 14px;" href="rights.html">
+                        <span class="material-symbols-outlined">menu_book</span><span>Library</span>
+                    </a>
+                    <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg" style="font-family: 'JetBrains Mono'; font-size: 14px;" href="admin.html">
+                        <span class="material-symbols-outlined">settings</span><span>Admin Panel</span>
+                    </a>
+                    <a class="flex items-center space-x-3 p-3 text-on-surface-variant hover:bg-surface-container-high rounded-lg" style="font-family: 'JetBrains Mono'; font-size: 14px;" href="emergency.html">
+                        <span class="material-symbols-outlined">warning</span><span>Emergency Help</span>
+                    </a>
+                </nav>
+            </div>
+        </div>
+
+        <!-- ── MAIN CONTENT ── -->
+        <main class="content-area flex-1 p-6 md:p-10">
+
+            <!-- Secondary nav chips -->
+            <div class="flex gap-2 mb-6 flex-wrap justify-end">
+                <a href="rights.html" class="px-3 py-1 bg-primary text-on-primary rounded-full font-bold text-xs" style="font-family: 'JetBrains Mono';">Fundamental Rights</a>
+                <a href="schemes.html" class="px-3 py-1 border border-outline-variant text-on-surface-variant hover:border-primary rounded-full transition-colors text-xs" style="font-family: 'JetBrains Mono';">Social Legal Schemes</a>
+                <a href="locator.html" class="px-3 py-1 border border-outline-variant text-on-surface-variant hover:border-primary rounded-full transition-colors text-xs" style="font-family: 'JetBrains Mono';">Office Locator</a>
+            </div>
+
+            <!-- Header & Search -->
+            <div class="mb-10">
+                <h1 class="font-bold text-on-background mb-2" style="font-family: Domine; font-size: clamp(32px, 4vw, 48px); line-height: 1.15;">Rights Dashboard</h1>
+                <p class="text-on-surface-variant mb-6 max-w-3xl" style="font-family: 'Work Sans'; font-size: 18px; line-height: 28px;">Empower yourself with knowledge. Explore fundamental rights across different categories to understand your legal standing and protections.</p>
+
+                <div class="glass-card p-2 rounded-xl flex items-center gap-2 max-w-2xl">
+                    <span class="material-symbols-outlined text-outline ml-2">search</span>
+                    <input id="search-input" class="w-full bg-transparent border-none focus:ring-0 text-on-surface placeholder:text-outline/70 py-2" style="font-family: 'Work Sans'; font-size: 16px;" placeholder="Search rights, keywords, or categories..." type="text" />
+                    <div class="h-6 w-px bg-outline-variant/50 mx-2"></div>
+                    <button id="reset-filter-btn" class="flex items-center gap-1 px-3 py-1 text-primary hover:bg-surface-container-low rounded-lg transition-colors whitespace-nowrap" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                <span class="material-symbols-outlined text-[20px]">filter_list</span> Reset Filter
+            </button>
+                </div>
+            </div>
+
+            <!-- ── BENTO GRID ── 
+         12-column grid using CSS Grid directly for reliable desktop layout.
+         gap is 24px to match original "gutter" token.
+    -->
+            <div class="grid gap-6" style="grid-template-columns: repeat(12, 1fr);" id="rights-grid">
+
+                <!-- Consumer Rights (Featured — 8 cols) -->
+                <div class="rights-card glass-card rounded-xl p-6 flex flex-col md:flex-row gap-6 group cursor-pointer hover:-translate-y-1 transition-transform duration-300" style="grid-column: span 12;" data-id="consumer" data-cols="8">
+                    <div class="w-16 h-16 rounded-full bg-primary-fixed flex items-center justify-center shrink-0">
+                        <span class="material-symbols-outlined text-primary-container text-[32px]" style="font-variation-settings: 'FILL' 1;">shopping_cart</span>
+                    </div>
+                    <div class="flex-1">
+                        <h2 class="font-bold text-on-background mb-1 card-title" style="font-family: Domine; font-size: 24px; line-height: 32px;">Consumer Rights</h2>
+                        <p class="text-on-surface-variant mb-4" style="font-family: 'Work Sans'; font-size: 16px; line-height: 24px;">Understand your protections against unfair trade practices, defective goods, and your right to safety, information, and redressal in the marketplace.</p>
+                        <button class="inline-flex items-center gap-1 font-bold text-primary group-hover:underline learn-more-trigger" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                    Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+                </button>
+                    </div>
+                    <div class="hidden md:block w-48 rounded-lg bg-surface-container-lowest border border-outline-variant/30 overflow-hidden shrink-0" style="min-height: 160px;">
+                        <img class="w-full h-full object-cover opacity-80" alt="Consumer Rights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDeZbMjRY4ZfML8zodlZLeR3uqfwnnUo1LEEnlWwtGLI-EIIC7vuro0_hZyoqMQohUgf1lcrasE9xtcYsZNDYrS9c_4-6luTHQcpL7hHn2nnFIF-2O5rNKhrHpuI3xAoleo4rmaGe64SDfjAA9PZ6RGueW2Y0LF_eIKWfQfqAbIeXX2IEi2qYkyNBfurf-9ENZK9dsmsCad9XWPjgPjW9zX2wzuXPjY_V8M2l-I6_28FeR_LfxFo6iX_Wdt7VdSE1nNVfvJLqjNHXtS"
+                        />
+                    </div>
+                </div>
+
+                <!-- Labor Rights (4 cols) -->
+                <div class="rights-card glass-card rounded-xl p-6 flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300" style="grid-column: span 12;" data-id="labor" data-cols="4">
+                    <div class="w-12 h-12 rounded-full bg-secondary-fixed flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-secondary-container text-[24px]" style="font-variation-settings: 'FILL' 1;">work</span>
+                    </div>
+                    <h2 class="font-bold text-on-background mb-1 card-title" style="font-family: Domine; font-size: 24px; line-height: 32px;">Labor Rights</h2>
+                    <p class="text-on-surface-variant mb-4 flex-1" style="font-family: 'Work Sans'; font-size: 16px; line-height: 24px;">Explore regulations governing workplace safety, fair wages, working hours, and protection against discrimination and unfair dismissal.</p>
+                    <button class="inline-flex items-center gap-1 font-bold text-primary mt-auto group-hover:underline learn-more-trigger" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+                </div>
+
+                <!-- Women Rights (4 cols) -->
+                <div class="rights-card glass-card rounded-xl p-6 flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300" style="grid-column: span 12;" data-id="women" data-cols="4">
+                    <div class="w-12 h-12 rounded-full bg-tertiary-fixed flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-tertiary-container text-[24px]" style="font-variation-settings: 'FILL' 1;">female</span>
+                    </div>
+                    <h2 class="font-bold text-on-background mb-1 card-title" style="font-family: Domine; font-size: 24px; line-height: 32px;">Women Rights</h2>
+                    <p class="text-on-surface-variant mb-4 flex-1" style="font-family: 'Work Sans'; font-size: 16px; line-height: 24px;">Information on constitutional and legal provisions ensuring equality, protection against domestic violence, and workplace harassment laws.</p>
+                    <button class="inline-flex items-center gap-1 font-bold text-primary mt-auto group-hover:underline learn-more-trigger" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+                </div>
+
+                <!-- Cyber Crime Rights (4 cols) -->
+                <div class="rights-card glass-card rounded-xl p-6 flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300 relative overflow-hidden" style="grid-column: span 12;" data-id="cyber" data-cols="4">
+                    <div class="absolute -right-4 -top-4 w-24 h-24 bg-primary/5 rounded-full blur-xl"></div>
+                    <div class="w-12 h-12 rounded-full bg-surface-variant flex items-center justify-center mb-4 relative z-10">
+                        <span class="material-symbols-outlined text-on-surface-variant text-[24px]" style="font-variation-settings: 'FILL' 1;">security</span>
+                    </div>
+                    <h2 class="font-bold text-on-background mb-1 relative z-10 card-title" style="font-family: Domine; font-size: 24px; line-height: 32px;">Cyber Crime Rights</h2>
+                    <p class="text-on-surface-variant mb-4 flex-1 relative z-10" style="font-family: 'Work Sans'; font-size: 16px; line-height: 24px;">Know your rights regarding data privacy, online harassment, financial fraud, and procedures for reporting digital offenses.</p>
+                    <button class="inline-flex items-center gap-1 font-bold text-primary mt-auto group-hover:underline relative z-10 learn-more-trigger" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+                </div>
+
+                <!-- RTI Information (4 cols) -->
+                <div class="rights-card glass-card rounded-xl p-6 flex flex-col group cursor-pointer hover:-translate-y-1 transition-transform duration-300" style="grid-column: span 12;" data-id="rti" data-cols="4">
+                    <div class="w-12 h-12 rounded-full bg-surface-container-high border border-outline-variant/30 flex items-center justify-center mb-4">
+                        <span class="material-symbols-outlined text-primary text-[24px]" style="font-variation-settings: 'FILL' 1;">info</span>
+                    </div>
+                    <h2 class="font-bold text-on-background mb-1 card-title" style="font-family: Domine; font-size: 24px; line-height: 32px;">RTI Information</h2>
+                    <p class="text-on-surface-variant mb-4 flex-1" style="font-family: 'Work Sans'; font-size: 16px; line-height: 24px;">A guide to the Right to Information Act, detailing how to request public records, track applications, and ensure government transparency.</p>
+                    <button class="inline-flex items-center gap-1 font-bold text-primary mt-auto group-hover:underline learn-more-trigger" style="font-family: 'JetBrains Mono'; font-size: 14px;">
+                Learn More <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </button>
+                </div>
+
+                <!-- AI Insight (full width) -->
+                <div class="glass-card rounded-xl p-6 border-l-4 border-l-primary-container bg-surface-container/40 mt-4" style="grid-column: span 12;">
+                    <div class="flex items-start gap-4">
+                        <span class="material-symbols-outlined text-primary-container text-[24px] mt-1">lightbulb</span>
+                        <div>
+                            <h3 class="font-bold text-on-surface mb-1 uppercase tracking-wider" style="font-family: 'JetBrains Mono'; font-size: 12px;">AI Insight</h3>
+                            <p class="text-on-surface-variant" style="font-family: 'Work Sans'; font-size: 16px; line-height: 24px;">Based on recent legal queries in your region, there is a surge in interest regarding <strong class="text-primary-container">Consumer Rights</strong> related to online purchases. Consider reviewing the updated e-commerce guidelines
+                                to ensure you are fully protected.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            <!-- /grid -->
+        </main>
+
+        <!-- ── SLIDE-OVER PANEL ── -->
+        <div id="slide-over-bg" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden">
+            <div id="slide-over-panel" class="slide-over slide-over-closed fixed inset-y-0 right-0 max-w-lg w-full bg-surface-container border-l border-outline-variant shadow-2xl flex flex-col p-6 md:p-10 h-full">
+                <div class="flex justify-between items-center border-b border-outline-variant/30 pb-3 mb-6 shrink-0">
+                    <h2 class="font-bold text-primary" style="font-family: Domine; font-size: 24px;" id="panel-title">Consumer Rights Details</h2>
+                    <button class="text-on-surface-variant hover:text-primary" id="panel-close-btn">
+                <span class="material-symbols-outlined text-2xl">close</span>
+            </button>
+                </div>
+                <div class="flex-grow overflow-y-auto space-y-6 pr-1" id="panel-body">
+                    <div class="space-y-2">
+                        <h3 class="text-outline uppercase tracking-wider font-semibold" style="font-family: 'JetBrains Mono'; font-size: 12px;">Key Statutory Articles</h3>
+                        <div class="space-y-4" id="panel-articles"></div>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="text-outline uppercase tracking-wider font-semibold" style="font-family: 'JetBrains Mono'; font-size: 12px;">Judicial Precedents</h3>
+                        <div class="p-4 bg-surface-container-lowest border border-outline-variant/30 rounded-lg italic text-on-surface-variant text-sm" id="panel-precedent"></div>
+                    </div>
+                </div>
+                <div class="pt-4 border-t border-outline-variant/30 shrink-0 flex gap-2">
+                    <a href="assistant.html" class="flex-1 bg-primary text-on-primary py-2.5 rounded-lg font-bold text-center hover:bg-primary-container hover:text-on-primary-container transition-colors" id="panel-ask-assistant">Ask AI Assistant</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ── FOOTER ── -->
+        <footer class="content-area py-10 px-6 flex flex-col md:flex-row justify-between items-center gap-4 bg-surface-container-lowest border-t border-outline-variant">
+            <div class="font-black text-on-surface text-xl" style="font-family: Domine;">LegalEase AI</div>
+            <p class="text-on-surface-variant" style="font-family: 'JetBrains Mono'; font-size: 12px;">© 2026 LegalEase AI. Professional Legal Intelligence.</p>
+        </footer>
+
+    </div>
+    <!-- /page-shell -->
+
+    <script>
+        // ── RESPONSIVE GRID COLUMNS ──
+        // Apply actual column spans based on viewport
+        function applyGridCols() {
+            const isDesktop = window.innerWidth >= 768;
+            document.querySelectorAll('.rights-card').forEach(card => {
+                const cols = card.getAttribute('data-cols') || '12';
+                card.style.gridColumn = isDesktop ? `span ${cols}` : 'span 12';
+            });
+        }
+        applyGridCols();
+        window.addEventListener('resize', applyGridCols);
+
+        document.addEventListener("DOMContentLoaded", () => {
+            // Mobile Sidebar toggles
+            const mobileToggle = document.getElementById('mobile-menu-toggle');
+            const mobileClose = document.getElementById('mobile-drawer-close');
+            const mobileDrawer = document.getElementById('mobile-drawer');
+            if (mobileToggle && mobileDrawer && mobileClose) {
+                mobileToggle.addEventListener('click', () => mobileDrawer.classList.remove('hidden'));
+                mobileClose.addEventListener('click', () => mobileDrawer.classList.add('hidden'));
+                mobileDrawer.addEventListener('click', (e) => {
+                    if (e.target === mobileDrawer) mobileDrawer.classList.add('hidden');
+                });
+            }
+
+            // Rights data
+            const detailedRightsData = {
+                consumer: {
+                    title: "Consumer Rights Guidelines",
+                    precedent: '"XYZ Corp vs Consumer Protection Association (2023)" - Supreme Court established that e-commerce intermediaries are strictly liable for selling counterfeit goods without adequate seller verification.',
+                    articles: [{
+                        title: "Right to Safety",
+                        desc: "Protection against goods, production processes, and services that are hazardous to health or life in short- or long-term durations."
+                    }, {
+                        title: "Right to Information",
+                        desc: "The right to be informed about the quality, quantity, potency, purity, standard, and price of goods or services so as to protect the consumer against unfair trade practices."
+                    }, {
+                        title: "Right to Redressal",
+                        desc: "The right to seek legal remedies against unfair trade practices or unscrupulous exploitation of consumers. Includes file access in Consumer Commissions."
+                    }]
+                },
+                labor: {
+                    title: "Labor and Employment Protections",
+                    precedent: '"Miller vs TechCorp Solutions (2022)" - Appellate Court ruled that gig workers must be paid overtime salaries if the company mandates scheduling hours and restricts third-party integrations.',
+                    articles: [{
+                        title: "Workplace Health and Safety",
+                        desc: "Employers must supply employees with environments free from recognized hazards causing physical injuries or toxic exposures."
+                    }, {
+                        title: "Minimum Wage & Overtime",
+                        desc: "Standard statutes guaranteeing a base hourly pay and demanding overtime pay rates of 1.5x for work hours exceeding 40 hours a week."
+                    }, {
+                        title: "Non-Discrimination",
+                        desc: "Protects workers against employment actions (hiring, firing, compensation) based on race, gender, religion, age, disability, or pregnancy."
+                    }]
+                },
+                women: {
+                    title: "Women Legal Protections",
+                    precedent: '"State of NY vs Anderson Corp (2024)" - Court confirmed corporate board liability for failing to establish sexual harassment prevention guidelines and anti-retaliation reporting systems.',
+                    articles: [{
+                        title: "Equal Remuneration Act",
+                        desc: "Mandates equal wages for male and female employees performing the same work or work of similar nature. Prevents gender wage caps."
+                    }, {
+                        title: "Protection Against Harassment",
+                        desc: "Statutes demanding employers establish Internal Complaint Committees (ICC) for resolving sexual harassment allegations at the workplace."
+                    }, {
+                        title: "Maternity Benefit Act",
+                        desc: "Guarantees paid maternity leave of up to 12-26 weeks for female employees, protecting their employment status during postpartum absence."
+                    }]
+                },
+                cyber: {
+                    title: "Cyber Security and Data Privacy",
+                    precedent: '"Federated Retail Data Breach Case (2021)" - Federal court imposed record fines on retail conglomerates for keeping unencrypted customer records without firewalls, leading to credit card frauds.',
+                    articles: [{
+                        title: "Data Protection Statutes",
+                        desc: "Requires corporations to notify citizens of data collection purposes and obtain clear consents before processing sensitive personal information."
+                    }, {
+                        title: "Right to Erasure (Forgotten)",
+                        desc: "Citizens have the legal right to demand companies erase their personal data records from commercial databases."
+                    }, {
+                        title: "Cyber Financial Remedy",
+                        desc: "Banks are liable to reverse fraudulent digital banking transactions if reported by the customer within 3 days of unauthorized debit."
+                    }]
+                },
+                rti: {
+                    title: "Right to Information (RTI) Statutes",
+                    precedent: '"Public Welfare League vs State Registrar (2023)" - High Court held that municipal land records and state treasury distributions cannot be classified as confidential state secrets, mandating RTI release.',
+                    articles: [{
+                        title: "Public Accountability",
+                        desc: "Citizens have the constitutional right to inspect public files, documents, and records of any government department or state institution."
+                    }, {
+                        title: "Filing Timelines",
+                        desc: "Public Information Officers (PIO) are legally bound to supply requested information within 30 days of application receipt."
+                    }, {
+                        title: "Information Exceptions",
+                        desc: "Information affecting national security, sovereignty, or personal privacy of a third-party is legally exempt from disclosure."
+                    }]
+                }
+            };
+
+            // Search filtering
+            const searchInput = document.getElementById('search-input');
+            const cards = document.querySelectorAll('.rights-card');
+            const resetBtn = document.getElementById('reset-filter-btn');
+
+            if (searchInput) {
+                searchInput.addEventListener('input', () => {
+                    const query = searchInput.value.toLowerCase().trim();
+                    cards.forEach(card => {
+                        const title = card.querySelector('.card-title').innerText.toLowerCase();
+                        const text = card.querySelector('p').innerText.toLowerCase();
+                        card.style.display = (title.includes(query) || text.includes(query)) ? '' : 'none';
+                    });
+                });
+            }
+
+            if (resetBtn) {
+                resetBtn.addEventListener('click', () => {
+                    searchInput.value = '';
+                    cards.forEach(card => card.style.display = '');
+                    showToast("Filters reset.");
+                });
+            }
+
+            // Slide-over
+            const slideBg = document.getElementById('slide-over-bg');
+            const slidePanel = document.getElementById('slide-over-panel');
+            const closeBtn = document.getElementById('panel-close-btn');
+            const panelTitle = document.getElementById('panel-title');
+            const panelArticles = document.getElementById('panel-articles');
+            const panelPrecedent = document.getElementById('panel-precedent');
+            const panelBtn = document.getElementById('panel-ask-assistant');
+
+            cards.forEach(card => {
+                card.addEventListener('click', () => {
+                    const id = card.getAttribute('data-id');
+                    const data = detailedRightsData[id];
+                    if (!data) return;
+
+                    panelTitle.innerText = data.title;
+                    panelPrecedent.innerText = data.precedent;
+                    panelBtn.setAttribute('href', `assistant.html?q=${encodeURIComponent("What are the key points of " + data.title + "?")}`);
+
+                    panelArticles.innerHTML = '';
+                    data.articles.forEach(art => {
+                        const artDiv = document.createElement('div');
+                        artDiv.className = 'p-4 bg-surface rounded-lg border border-outline-variant/30';
+                        artDiv.innerHTML = `
+                        <h4 class="font-bold text-primary mb-1" style="font-family: 'JetBrains Mono'; font-size: 14px;">${art.title}</h4>
+                        <p class="text-on-surface-variant text-sm" style="font-family: 'Work Sans';">${art.desc}</p>
+                    `;
+                        panelArticles.appendChild(artDiv);
+                    });
+
+                    slideBg.classList.remove('hidden');
+                    setTimeout(() => {
+                        slidePanel.classList.remove('slide-over-closed');
+                        slidePanel.classList.add('slide-over-open');
+                    }, 50);
+                });
+            });
+
+            const closePanel = () => {
+                slidePanel.classList.remove('slide-over-open');
+                slidePanel.classList.add('slide-over-closed');
+                setTimeout(() => slideBg.classList.add('hidden'), 300);
+            };
+
+            if (closeBtn && slideBg) {
+                closeBtn.addEventListener('click', closePanel);
+                slideBg.addEventListener('click', (e) => {
+                    if (e.target === slideBg) closePanel();
+                });
+            }
+
+            function showToast(msg) {
+                const toast = document.createElement('div');
+                toast.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 bg-surface-container-highest text-primary border border-outline-variant font-bold py-2 px-4 rounded-full shadow-lg z-50 transition-opacity duration-300';
+                toast.style.fontFamily = 'JetBrains Mono';
+                toast.style.fontSize = '12px';
+                toast.innerText = msg;
+                document.body.appendChild(toast);
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    setTimeout(() => document.body.removeChild(toast), 300);
+                }, 2000);
+            }
+        });
+    </script>
+</body>
+
+</html>
