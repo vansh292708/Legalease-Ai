@@ -1,4 +1,3 @@
-console.log("GROQ KEY:", process.env.GROQ_API_KEY);
 const Groq = require('groq-sdk');
 const Chat = require('../models/Chat');
 
