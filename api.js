@@ -10,8 +10,11 @@
  * User profile (name, email, tier, _id) is stored under 'legalease_user'.
  */
 
-(function () {
-    const BASE_URL = 'http://localhost:5000/api';
+(function() {
+    const BASE_URL =
+        window.location.hostname === "localhost" ?
+        "http://localhost:5000/api" :
+        "/api";
 
     // ─── Token helpers ───────────────────────────────────────────────────────
 
@@ -22,10 +25,10 @@
     function saveAuth(data) {
         localStorage.setItem('legalease_token', data.token);
         localStorage.setItem('legalease_user', JSON.stringify({
-            _id:   data._id,
-            name:  data.name,
+            _id: data._id,
+            name: data.name,
             email: data.email,
-            tier:  data.tier,
+            tier: data.tier,
         }));
     }
 
@@ -56,7 +59,7 @@
 
     async function request(path, options = {}) {
         const token = getToken();
-        const headers = { ...(options.headers || {}) };
+        const headers = {...(options.headers || {}) };
 
         // Don't set Content-Type for FormData — browser does it automatically
         if (!(options.body instanceof FormData)) {
